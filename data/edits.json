@@ -40,7 +40,8 @@
     "Étrange",
     "Passionant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Pas pour tout le monde"
    ],
    "tw": [
     "Violence",
@@ -50,6 +51,28 @@
     "Langage Grossier",
     "Violence animal",
     "Suicide"
+   ],
+   "pour": [
+    "Mise en scène époustouflante",
+    "Ultra original",
+    "scénario"
+   ],
+   "mot": "Old Boy est peut-être le meilleur film de Park Chan Wook, immense réalisateur coréen. C'est intrigant, passionnant, retournant et la mise en scène est digne d'un grand chef d’œuvre.",
+   "contre": [
+    "Beaucoup d'avertissements"
+   ]
+  },
+  "m:278": {
+   "tags": [
+    "Culte",
+    "Bouleversant"
+   ],
+   "tw": [
+    "Violence",
+    "Suicide",
+    "Agression sexuelle",
+    "Langage Grossier",
+    "Thèmes sexuels"
    ]
   }
  },
@@ -152,7 +175,8 @@
   "Passionant",
   "Drôle",
   "Suspens",
-  "Grand réalisateur"
+  "Grand réalisateur",
+  "Pas pour tout le monde"
  ],
  "propTw": [
   "Violence",
