@@ -29,7 +29,8 @@
    "tags": [
     "Culte",
     "Drôle",
-    "Suspens"
+    "Suspens",
+    "Grand réalisateur"
    ]
   }
  },
@@ -110,6 +111,14 @@
   },
   "Personne controversée": {
    "i": "attention"
+  },
+  "Suspens": {
+   "i": "flocon",
+   "c": "#9a9a9a"
+  },
+  "Grand réalisateur": {
+   "i": "clap",
+   "c": "#fed801"
   }
  },
  "propTags": [
@@ -123,7 +132,8 @@
   "Étrange",
   "Passionant",
   "Drôle",
-  "Suspens"
+  "Suspens",
+  "Grand réalisateur"
  ],
  "propTw": [
   "Violence",
