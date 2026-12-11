@@ -189,12 +189,12 @@ function vueAccueil(params) {
         <button class="puce${F.masquerVus ? " actif" : ""}" data-f="masquerVus">Masquer vus</button>
       </div>
       ${tags.length ? `<div class="puces" style="margin-bottom:16px">${tags.map((t) => `<button class="puce${F.tags.includes(t) ? " actif" : ""}" data-tag="${h(t)}">${h(t)}</button>`).join("")}</div>` : ""}
-      <div id="resultats">${films.length ? grille(liste, m) : `<p class="vide">La liste est vide pour l'instant.</p>`}</div>
+      <div id="resultats">${films.length ? grille(liste, m) : `<p class="vide">${W.donnees.maj ? "La liste est vide pour l'instant." : "Aucune liste publiée pour l'instant."}</p>`}</div>
     </section>`;
 }
 
 /* ------------------------------------------------------------------ fiche */
-function ouvrirFiche(cle) {
+function ouvrirFiche(cle, edition) {
   const f = W.parCle.get(cle);
   if (!f) return;
   const e = ed(cle), m = modele(), vu = W.vus[cle], pr = vu == null ? predire(f, m) : null;
@@ -222,11 +222,14 @@ function ouvrirFiche(cle) {
         <h2>${h(f.t)}</h2>
         <div class="meta">${[f.a, (f.r || []).join(", "), duree(f.d), (f.g || []).slice(0, 3).join(", ")].filter(Boolean).map(h).join(" · ")}</div>
         <div class="notes">${notes}</div>
+        ${edition ? `<div class="edition-fiche" data-edit-film="${h(cle)}">${champsFilm(cle)}
+          <div class="actions-fiche"><button class="bouton plein" data-enregistrer-fiche>Enregistrer</button><button class="bouton petit" data-annuler-fiche>Fermer l'édition</button></div></div>` : `
         ${(e.tags || []).length ? `<div class="puces">${e.tags.map((t) => `<span class="puce">${h(t)}</span>`).join("")}</div>` : ""}
         ${e.mot || f.cmt ? `<p class="mot">${h(e.mot || f.cmt)}</p>` : ""}
         ${(e.pour || []).length || (e.contre || []).length ? `<div class="pour-contre">
-          <div><h3>Pourquoi c'est bien</h3><ul>${liste(e.pour)}</ul></div>
+          <div><h3>Points forts</h3><ul>${liste(e.pour)}</ul></div>
           <div><h3>Points négatifs</h3><ul>${liste(e.contre)}</ul></div></div>` : ""}
+        ${editeurActif() ? `<p><button class="bouton petit" data-editer-fiche>✎ Points forts, points négatifs, message</button></p>` : ""}`}
         ${f.s ? `<p class="sous" style="margin:10px 0">${h(f.s)}</p>` : ""}
         ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => `<span class="puce tw">${h(t)}</span>`).join("")}</div></div>` : ""}
         ${pf ? `<div class="fournisseurs" style="margin-top:14px">${pf}</div>` : ""}
@@ -240,6 +243,7 @@ function ouvrirFiche(cle) {
     </div></article>`;
   $("#fenetre").hidden = false;
   $("#fenetre").dataset.cle = cle;
+  $("#fenetre").dataset.edition = edition ? "1" : "";
   document.body.style.overflow = "hidden";
 }
 function fermerFiche() { $("#fenetre").hidden = true; $("#fenetre").innerHTML = ""; document.body.style.overflow = ""; rendre(); }
@@ -332,14 +336,29 @@ const ETAPES = `<div class="etapes">
   <div><i>2</i><span>Coche ceux que tu as vus et note-les en étoiles. Ou importe ton historique Letterboxd ou IMDb depuis « Mes films ».</span></div>
   <div><i>3</i><span>Dès trois notes, la liste se classe pour toi : le chiffre sur l'affiche, c'est la note que tu devrais lui donner.</span></div>
   </div>`;
+const AIDE_DEFAUT = `# Comment ça marche
+1. Ouvre un film pour voir pourquoi je le conseille, où le regarder et sa bande-annonce.
+2. Coche ceux que tu as vus et note-les en étoiles. Ou importe ton historique Letterboxd ou IMDb depuis « Mes films ».
+3. Dès trois notes, la liste se classe pour toi : le chiffre sur l'affiche, c'est la note que tu devrais lui donner.
+
+# Tes données
+Tes notes restent dans ce navigateur. Pour les retrouver sur un autre appareil, copie ton code dans « Mes films » et colle-le de l'autre côté.
+
+# Exporter depuis Letterboxd ou IMDb
+**Letterboxd** : Réglages › Données › Exporter tes données (fichier .zip, à importer tel quel).
+**IMDb** : Tes notes › ⋯ › Exporter (fichier .csv).`;
+function miniMarkdown(t) {            // # titre, paragraphes, **gras**, [texte](lien)
+  const enLigne = (x) => h(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a class="lien" href="$2" target="_blank" rel="noopener">$1</a>');
+  return String(t || "").split(/\n\s*\n/).map((bloc) => bloc.split("\n").map((l) => l.startsWith("# ")
+    ? `</p><h2 class="aide-h">${enLigne(l.slice(2))}</h2><p class="sous">` : enLigne(l)).join("<br>"))
+    .map((b) => `<p class="sous">${b}</p>`).join("").replace(/<p class="sous"><\/p>/g, "").replace(/<br><\/p>/g, "</p>").replace(/<p class="sous"><br>/g, '<p class="sous">');
+}
 function vueAide() {
   $("#vue").innerHTML = `<div class="accueil-intro" style="margin-top:0">
-    <h1 class="titre-page">Aide</h1>${ETAPES}
-    <h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 8px">Tes données</h2>
-    <p class="sous">Tes notes restent dans ce navigateur. Pour les retrouver sur un autre appareil, copie ton code dans « Mes films » et colle-le de l'autre côté.</p>
-    <h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 8px">Exporter depuis Letterboxd ou IMDb</h2>
-    <p class="sous">Letterboxd : Réglages › Données › Exporter tes données (fichier .zip, à importer tel quel).<br>
-    IMDb : Tes notes › ⋯ › Exporter (fichier .csv).</p>
+    <h1 class="titre-page">Aide</h1>
+    <div class="aide-texte">${miniMarkdown(W.edits.aide || AIDE_DEFAUT)}</div>
+    ${editeurActif() ? `<p><a class="bouton petit" href="#/editeur?o=reglages">✎ Modifier l'aide</a></p>` : ""}
     <p class="mini" style="margin-top:40px">Liste mise à jour le ${h(W.donnees.maj || "—")} · <a href="#/editeur">Mode éditeur</a></p></div>`;
 }
 function bienvenue() {
@@ -375,15 +394,20 @@ const b64 = (s) => { const o = new TextEncoder().encode(s); let b = ""; o.forEac
 const deb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 
 async function connecterEditeur() {
-  const r = await api("GET", "/contents/data/edits.json");
-  W.sha = r.sha;
-  W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, JSON.parse(deb64(r.content)));
+  try {
+    const r = await api("GET", "/contents/data/edits.json");
+    W.sha = r.sha;
+    W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, JSON.parse(deb64(r.content)));
+  } catch (e) {
+    if (!/introuvable/.test(e.message)) throw e;
+    W.sha = "";                                   // pas encore de fichier : il sera créé au premier enregistrement
+  }
   if (!W.catalogue) W.catalogue = await fetch("data/catalogue.json?t=" + Date.now()).then((x) => x.ok ? x.json() : []).catch(() => []);
 }
 async function enregistrer() {
   W.edits.maj = new Date().toISOString().slice(0, 10);
   const r = await api("PUT", "/contents/data/edits.json", {
-    message: "Weather Advice : modifications", content: b64(JSON.stringify(W.edits, null, 1)), sha: W.sha,
+    message: "Weather Advice : modifications", content: b64(JSON.stringify(W.edits, null, 1)), sha: W.sha || undefined,
   });
   W.sha = r.content.sha; W.modifie = false;
   toast("Enregistré · en ligne d'ici une minute");
@@ -403,11 +427,13 @@ function vueEditeur(params) {
   const onglet = params.get("o") || "films";
   const nav = `<div class="filtres"><a class="puce${onglet === "films" ? " actif" : ""}" href="#/editeur?o=films">Films</a>
     <a class="puce${onglet === "personnes" ? " actif" : ""}" href="#/editeur?o=personnes">Personnes</a>
+    <a class="puce${onglet === "reglages" ? " actif" : ""}" href="#/editeur?o=reglages">Réglages</a>
     <span style="flex:1"></span><button class="bouton petit" data-deconnexion>Se déconnecter</button></div>`;
   const barre = `<div class="barre-edit"><button class="bouton plein" data-enregistrer${W.modifie ? "" : " disabled"}>Enregistrer</button>
     <span class="mini">${W.modifie ? "Modifications non enregistrées" : "Tout est enregistré"}</span></div>`;
   if (params.get("film")) { $("#vue").innerHTML = nav + editeurFilm(params.get("film")) + barre; return; }
   if (params.get("p")) { $("#vue").innerHTML = nav + editeurPersonne(params.get("p")) + barre; return; }
+  if (onglet === "reglages") { $("#vue").innerHTML = nav + editeurReglages() + barre; return; }
   if (onglet === "personnes") {
     const ps = Object.entries(W.edits.personnes);
     $("#vue").innerHTML = nav + `<h1 class="titre-page">Personnes</h1>
@@ -433,18 +459,34 @@ function champListe(nom, valeurs, proposes, etiquette) {
 }
 function editeurFilm(cle) {
   const f = W.parCle.get(cle) || {}, e = ed(cle);
-  const tousTags = [...new Set([...TAGS_DEFAUT, ...(W.edits.tags || []), ...Object.values(W.edits.films).flatMap((x) => x.tags || [])])];
-  const tousTw = [...new Set([...TW_DEFAUT, ...(W.edits.tw || []), ...Object.values(W.edits.films).flatMap((x) => x.tw || [])])];
-  return `<div data-edit-film="${h(cle)}"><h1 class="titre-page">${h(f.t || cle)}</h1>
-    <label class="etiq" for="mot">Un mot (remplace mon annotation Silencio)</label>
-    <textarea class="champ" id="mot" data-champ="mot" placeholder="${h(f.cmt || "")}">${h(e.mot || "")}</textarea>
-    ${champListe("tags", e.tags || [], tousTags, "Étiquettes")}
-    ${champListe("tw", e.tw || [], tousTw, "Avertissements")}
-    <div class="pour-contre">
-      <div><label class="etiq">Pourquoi c'est bien (une idée par ligne)</label><textarea class="champ" data-champ="pour">${h((e.pour || []).join("\n"))}</textarea></div>
-      <div><label class="etiq">Points négatifs (une idée par ligne)</label><textarea class="champ" data-champ="contre">${h((e.contre || []).join("\n"))}</textarea></div>
-    </div><p><a class="bouton petit" href="#/editeur?o=films">‹ Films</a></p></div>`;
+  return `<div data-edit-film="${h(cle)}"><h1 class="titre-page">${h(f.t || cle)}</h1>${champsFilm(cle)}
+    <p><a class="bouton petit" href="#/editeur?o=films">‹ Films</a></p></div>`;
 }
+// les champs d'un film, dans le mode éditeur comme sur la fiche
+function champsFilm(cle) {
+  const f = W.parCle.get(cle) || {}, e = ed(cle);
+  return `<label class="etiq" for="mot-${h(cle)}">Message perso</label>
+    <textarea class="champ" id="mot-${h(cle)}" data-champ="mot" placeholder="${h(f.cmt || "Ce que tu veux dire de ce film")}">${h(e.mot || "")}</textarea>
+    <div class="pour-contre">
+      <div><label class="etiq">Points forts · un par ligne</label><textarea class="champ" data-champ="pour">${h((e.pour || []).join("\n"))}</textarea></div>
+      <div><label class="etiq">Points négatifs · un par ligne</label><textarea class="champ" data-champ="contre">${h((e.contre || []).join("\n"))}</textarea></div>
+    </div>
+    ${champListe("tags", e.tags || [], propTags(), "Étiquettes")}
+    ${champListe("tw", e.tw || [], propTw(), "Avertissements")}`;
+}
+
+function editeurReglages() {
+  const liste = (k, vals) => `<div class="puces" data-prop="${k}">${vals.map((v) => `<span class="puce${k === "propTw" ? " tw" : ""}">${h(v)}
+    <button data-prop-suppr="${h(v)}" aria-label="Retirer ${h(v)}" style="margin-left:6px">×</button></span>`).join("")}
+    <input class="champ" style="width:170px;min-height:30px;padding:4px 10px" placeholder="+ ajouter" data-prop-ajout="${k}"></div>`;
+  return `<h1 class="titre-page">Réglages</h1>
+    <label class="etiq">Étiquettes proposées</label>${liste("propTags", propTags())}
+    <label class="etiq">Avertissements proposés</label>${liste("propTw", propTw())}
+    <label class="etiq" for="aide">Page Aide</label>
+    <textarea class="champ" id="aide" data-aide style="min-height:260px">${h(W.edits.aide ?? AIDE_DEFAUT)}</textarea>
+    <p class="mini"># Titre · une ligne vide entre deux paragraphes · **gras** · [texte](lien). Vide = texte d'origine.</p>`;
+}
+
 function editeurPersonne(slug) {
   const p = W.edits.personnes[slug];
   if (!p) return `<p class="vide">Personne introuvable.</p>`;
@@ -462,6 +504,9 @@ function editeurPersonne(slug) {
     <p style="margin-top:16px" class="flex"><button class="bouton petit" data-copier="${h(slug)}">Copier le lien</button>
     <button class="bouton petit" data-suppr-personne="${h(slug)}">Supprimer</button> <a class="bouton petit" href="#/editeur?o=personnes">‹ Personnes</a></p></div>`;
 }
+const editeurActif = () => !!lire(CLE_JETON) && W.sha != null;
+const propTags = () => W.edits.propTags || TAGS_DEFAUT;      // réglables dans Mode éditeur › Réglages
+const propTw = () => W.edits.propTw || TW_DEFAUT;
 function marquer() { W.modifie = true; const b = $("[data-enregistrer]"); if (b) { b.disabled = false; b.nextElementSibling.textContent = "Modifications non enregistrées"; } }
 const editFilm = (cle) => (W.edits.films[cle] ||= {});
 const slugifier = (s) => norm(s).slice(0, 24) || "ami";
@@ -482,7 +527,10 @@ function rendre() {
 document.addEventListener("click", async (ev) => {
   const t = ev.target.closest("button, [data-cle], a, label") || ev.target;
   const fen = $("#fenetre");
-  if (ev.target === fen && !fen.querySelector("[data-bienvenue]")) return fermerFiche();
+  if (ev.target === fen && !fen.querySelector("[data-bienvenue]")) {
+    if (fen.dataset.edition && W.modifie && !confirm("Fermer sans enregistrer ?")) return;
+    return fermerFiche();
+  }
   if (t.matches("[data-fermer]")) return fermerFiche();
   if (t.matches("[data-bienvenue]")) { poser(CLE_BIENVENUE, "1"); fen.hidden = true; fen.innerHTML = ""; return; }
   if (t.matches(".carte-film") && !location.hash.startsWith("#/editeur")) return ouvrirFiche(t.dataset.cle);
@@ -515,6 +563,16 @@ document.addEventListener("click", async (ev) => {
   }
   if (t.matches("[data-deconnexion]")) { poser(CLE_JETON, ""); W.sha = null; location.hash = "#/"; return; }
   if (t.matches("[data-enregistrer]")) { try { await enregistrer(); } catch (e) { toast(e.message); } return; }
+  if (t.matches("[data-editer-fiche]")) return ouvrirFiche(fen.dataset.cle, true);
+  if (t.matches("[data-annuler-fiche]")) return ouvrirFiche(fen.dataset.cle, false);
+  if (t.matches("[data-enregistrer-fiche]")) {
+    try { await enregistrer(); ouvrirFiche(fen.dataset.cle, false); } catch (e) { toast(e.message); }
+    return;
+  }
+  if (t.matches("[data-prop-suppr]")) {
+    const k = t.closest("[data-prop]").dataset.prop, v = t.dataset.propSuppr;
+    W.edits[k] = (k === "propTw" ? propTw() : propTags()).filter((x) => x !== v); marquer(); return rendre();
+  }
   if (t.matches("[data-bascule]")) {
     const groupe = t.closest("[data-groupe]").dataset.groupe, cle = t.closest("[data-edit-film]").dataset.editFilm;
     const e = editFilm(cle), v = t.dataset.bascule;
@@ -548,15 +606,21 @@ document.addEventListener("click", async (ev) => {
 });
 
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && !$("#fenetre").hidden && !$("[data-bienvenue]")) fermerFiche();
+  if (ev.key === "Escape" && !$("#fenetre").hidden && !$("[data-bienvenue]") && !($("#fenetre").dataset.edition && W.modifie)) fermerFiche();
   if (ev.key === "Enter" && ev.target.matches(".carte-film")) ouvrirFiche(ev.target.dataset.cle);
   if (ev.key === "Enter" && ev.target.matches("[data-libre]")) {
     const v = ev.target.value.trim(); if (!v) return;
     const groupe = ev.target.dataset.libre, cle = ev.target.closest("[data-edit-film]").dataset.editFilm, e = editFilm(cle);
     if (!(e[groupe] ||= []).includes(v)) e[groupe].push(v);
-    const lst = groupe === "tw" ? (W.edits.tw ||= []) : (W.edits.tags ||= []);
-    if (!lst.includes(v)) lst.push(v);
-    marquer(); rendre();
+    const k = groupe === "tw" ? "propTw" : "propTags", prop = k === "propTw" ? propTw() : propTags();
+    if (!prop.includes(v)) W.edits[k] = [...prop, v];             // une étiquette libre rejoint les propositions
+    marquer();
+    if (ev.target.closest("#fenetre")) ouvrirFiche($("#fenetre").dataset.cle, true); else rendre();
+  }
+  if (ev.key === "Enter" && ev.target.matches("[data-prop-ajout]")) {
+    const v = ev.target.value.trim(), k = ev.target.dataset.propAjout, prop = k === "propTw" ? propTw() : propTags();
+    if (v && !prop.includes(v)) { W.edits[k] = [...prop, v]; marquer(); }
+    rendre(); $(`[data-prop-ajout="${k}"]`)?.focus();
   }
 });
 
@@ -572,6 +636,7 @@ document.addEventListener("input", (ev) => {
     const cle = t.closest("[data-edit-film]").dataset.editFilm, e = editFilm(cle), k = t.dataset.champ;
     e[k] = k === "mot" ? t.value : t.value.split("\n").map((x) => x.trim()).filter(Boolean); marquer();
   }
+  if (t.matches("[data-aide]")) { W.edits.aide = t.value.trim() === AIDE_DEFAUT.trim() || !t.value.trim() ? null : t.value; marquer(); }
   if (t.matches("[data-pchamp]")) { W.edits.personnes[t.closest("[data-edit-personne]").dataset.editPersonne][t.dataset.pchamp] = t.value; marquer(); }
 });
 document.addEventListener("change", (ev) => {
@@ -584,7 +649,9 @@ window.addEventListener("beforeunload", (ev) => { if (W.modifie) { ev.preventDef
 
 (async function demarrer() {
   await charger();
-  if (location.hash.startsWith("#/editeur") && lire(CLE_JETON)) { try { await connecterEditeur(); } catch (e) { toast(e.message); } }
+  if (lire(CLE_JETON)) {
+    try { await connecterEditeur(); } catch (e) { if (location.hash.startsWith("#/editeur")) toast(e.message); }
+  }
   rendre();
   if (!lire(CLE_BIENVENUE) && !location.hash.startsWith("#/editeur")) bienvenue();
 })();

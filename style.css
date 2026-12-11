@@ -116,3 +116,7 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; padding: 10px 16px; border-radius: var(--r); background: #fff; color: #121212; font-weight: 600; font-size: 14px; }
 .vide { padding: 40px 0; color: var(--texte-2); text-align: center; }
+.aide-h { font-family: var(--serif); font-size: 20px; margin: 22px 0 8px; }
+.aide-texte .lien { text-decoration: underline; }
+.edition-fiche { border: 1px solid var(--ligne-2); border-radius: var(--r); padding: 4px 14px 12px; margin: 12px 0; background: var(--carte); }
+.puce button { color: inherit; opacity: .7; }
