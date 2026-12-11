@@ -20,6 +20,50 @@ const W = {
   modifie: false,
 };
 
+/* ------------------------------------------------------------------ couleurs et icônes des étiquettes
+   Réglées dans Mode éditeur › Réglages ; enregistrées dans edits.json (styles : { étiquette: { c: couleur, i: icône } }). */
+const COULEURS = ["#e0483e", "#f08a3c", "#f6c85f", "#8fcf6a", "#3fb6a8", "#4fa3e0", "#8b7cf6", "#e070b8", "#c8a27a", "#9a9a9a"];
+const ICONES = {   // traits simples, 24 × 24, couleur du texte
+  etoile: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+  coeur: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  oeil: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  lune: '<path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  nuage: '<path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z"/>',
+  pluie: '<path d="M7 14h10a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+  flocon: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+  eclair: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+  flamme: '<path d="M12 21.5c-4 0-6.5-2.7-6.5-6.2 0-4.3 4-6 4.5-10.8 3 1.8 4.4 4.6 4 7.5 1-.6 1.7-1.6 2-2.8 1.6 1.6 2.5 3.8 2.5 6.1 0 3.5-2.5 6.2-6.5 6.2z"/>',
+  crane: '<path d="M12 3a7.5 7.5 0 0 0-5 13.1V19h10v-2.9A7.5 7.5 0 0 0 12 3z"/><circle cx="9.3" cy="11.3" r="1.5"/><circle cx="14.7" cy="11.3" r="1.5"/><path d="M10.5 19v2M13.5 19v2"/>',
+  film: '<rect x="3.5" y="4" width="17" height="16" rx="1"/><path d="M7.5 4v16M16.5 4v16M3.5 8h4M3.5 12h4M3.5 16h4M16.5 8h4M16.5 12h4M16.5 16h4"/>',
+  clap: '<path d="M4 10h16v9.5H4z"/><path d="M4 10 3.3 6.4l15.6-3 .7 3.6zM8 5.6l2 3.5M12.4 4.8l2 3.5"/>',
+  musique: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  sourire: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><path d="M9.3 9.5h.01M14.7 9.5h.01"/>',
+  larme: '<path d="M12 3.5s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
+  spirale: '<path d="M12 12a1.5 1.5 0 1 1 1.5 1.5 3 3 0 0 1-3-3 4.5 4.5 0 0 1 4.5-4.5 6 6 0 0 1 6 6 7.5 7.5 0 0 1-7.5 7.5A9 9 0 0 1 4.5 12"/>',
+  horloge: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  feuille: '<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19l8-8"/>',
+  masque: '<path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8 9.5h2M14 9.5h2M9 14.5a4 4 0 0 0 6 0"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3 3-3 14 0 17M12 3.5c3 3 3 14 0 17"/>',
+  drapeau: '<path d="M5 21.5V4M5 4.5h11l-2 3.8 2 3.7H5"/>',
+  couronne: '<path d="M4 18.5h16M4.5 16 3.5 7l5 4 3.5-6 3.5 6 5-4-1 9z"/>',
+  maison: '<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  livre: '<path d="M4 5.5A2 2 0 0 1 6 4h14v14H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2"/>',
+  camera: '<path d="M3.5 8h4l1.5-2.5h6L16.5 8h4v11h-17z"/><circle cx="12" cy="13.3" r="3.5"/>',
+  attention: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.01"/>',
+  bulle: '<path d="M4 5h16v11H9l-5 4z"/>',
+  enfant: '<circle cx="12" cy="6" r="2.5"/><path d="M12 9.5v6M8 11.5l4-1.5 4 1.5M9.5 21l2.5-5.5 2.5 5.5"/>',
+  cible: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+};
+const svgIcone = (k, taille = 14) => ICONES[k] ? `<svg class="ic" width="${taille}" height="${taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[k]}</svg>` : "";
+const styleDe = (t) => (W.edits.styles || {})[t] || {};
+// une étiquette ou un avertissement, avec sa couleur et son icône ; balise = "span" ou "button", attrs en plus
+function puce(t, { tw = false, actif = false, balise = "span", attrs = "" } = {}) {
+  const st = styleDe(t);
+  const css = st.c ? ` style="--c:${h(st.c)}"` : "";
+  return `<${balise} class="puce${tw ? " tw" : ""}${actif ? " actif" : ""}${st.c ? " coloree" : ""}"${css} ${attrs}>${svgIcone(st.i)}${h(t)}</${balise}>`;
+}
+
 /* ------------------------------------------------------------------ outils */
 function lireJSON(cle, defaut) { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } }
 function ecrireJSON(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* stockage plein ou interdit */ } }
@@ -40,14 +84,22 @@ function etoiles(n10) { // note sur 10 → ★★★½
 }
 
 /* ------------------------------------------------------------------ données */
+async function lireDistant(chemin, t) {
+  const r = await fetch(chemin + "?t=" + t, { cache: "no-store" });
+  if (!r.ok) throw new Error(`${chemin} introuvable (erreur ${r.status})`);
+  const txt = await r.text();
+  try { return JSON.parse(txt.replace(/([:\[,]\s*)(NaN|-?Infinity)(?=\s*[,\]}])/g, "$1null")); }   // tolère un NaN écrit par Python
+  catch (e) { throw new Error(`${chemin} illisible (${e.message})`); }
+}
 async function charger() {
   const t = Date.now();                              // toujours la dernière version publiée
   const [d, e] = await Promise.all([
-    fetch("data/silencio.json?t=" + t).then((r) => r.ok ? r.json() : null).catch(() => null),
-    fetch("data/edits.json?t=" + t).then((r) => r.ok ? r.json() : null).catch(() => null),
+    lireDistant("data/silencio.json", t).catch((x) => { W.erreurDonnees = x.message; console.error(x); return null; }),
+    lireDistant("data/edits.json", t).catch(() => null),
   ]);
-  if (d) W.donnees = d;
-  if (e) W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, e);
+  if (d && Array.isArray(d.films)) W.donnees = d;
+  else if (d) W.erreurDonnees = "data/silencio.json ne contient pas de films";
+  if (e) W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, e, { films: e.films || {}, personnes: e.personnes || {} });
   W.parCle = new Map(W.donnees.films.map((f) => [f.cle, f]));
 }
 const ed = (cle) => W.edits.films[cle] || {};
@@ -188,8 +240,8 @@ function vueAccueil(params) {
         <select data-f="note" aria-label="Ma note"><option value="">Ma note</option>${[9, 8, 7].map((n) => `<option value="${n}"${+F.note === n ? " selected" : ""}>${n}+</option>`).join("")}</select>
         <button class="puce${F.masquerVus ? " actif" : ""}" data-f="masquerVus">Masquer vus</button>
       </div>
-      ${tags.length ? `<div class="puces" style="margin-bottom:16px">${tags.map((t) => `<button class="puce${F.tags.includes(t) ? " actif" : ""}" data-tag="${h(t)}">${h(t)}</button>`).join("")}</div>` : ""}
-      <div id="resultats">${films.length ? grille(liste, m) : `<p class="vide">${W.donnees.maj ? "La liste est vide pour l'instant." : "Aucune liste publiée pour l'instant."}</p>`}</div>
+      ${tags.length ? `<div class="puces" style="margin-bottom:16px">${tags.map((t) => puce(t, { balise: "button", actif: F.tags.includes(t), attrs: `data-tag="${h(t)}"` })).join("")}</div>` : ""}
+      <div id="resultats">${films.length ? grille(liste, m) : `<p class="vide">${W.donnees.maj ? "La liste est vide pour l'instant." : "Aucune liste publiée pour l'instant."}${W.erreurDonnees ? `<br><span class="mini">${h(W.erreurDonnees)}</span>` : ""}</p>`}</div>
     </section>`;
 }
 
@@ -224,14 +276,14 @@ function ouvrirFiche(cle, edition) {
         <div class="notes">${notes}</div>
         ${edition ? `<div class="edition-fiche" data-edit-film="${h(cle)}">${champsFilm(cle)}
           <div class="actions-fiche"><button class="bouton plein" data-enregistrer-fiche>Enregistrer</button><button class="bouton petit" data-annuler-fiche>Fermer l'édition</button></div></div>` : `
-        ${(e.tags || []).length ? `<div class="puces">${e.tags.map((t) => `<span class="puce">${h(t)}</span>`).join("")}</div>` : ""}
+        ${(e.tags || []).length ? `<div class="puces">${e.tags.map((t) => puce(t)).join("")}</div>` : ""}
         ${e.mot || f.cmt ? `<p class="mot">${h(e.mot || f.cmt)}</p>` : ""}
         ${(e.pour || []).length || (e.contre || []).length ? `<div class="pour-contre">
           <div><h3>Points forts</h3><ul>${liste(e.pour)}</ul></div>
           <div><h3>Points négatifs</h3><ul>${liste(e.contre)}</ul></div></div>` : ""}
         ${editeurActif() ? `<p><button class="bouton petit" data-editer-fiche>✎ Points forts, points négatifs, message</button></p>` : ""}`}
         ${f.s ? `<p class="sous" style="margin:10px 0">${h(f.s)}</p>` : ""}
-        ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => `<span class="puce tw">${h(t)}</span>`).join("")}</div></div>` : ""}
+        ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => puce(t, { tw: true })).join("")}</div></div>` : ""}
         ${pf ? `<div class="fournisseurs" style="margin-top:14px">${pf}</div>` : ""}
         <div class="actions-fiche">${liens}</div>
         <div class="actions-fiche">
@@ -454,7 +506,7 @@ function vueEditeur(params) {
 function champListe(nom, valeurs, proposes, etiquette) {
   const tous = [...new Set([...proposes, ...valeurs])];
   return `<label class="etiq">${etiquette}</label><div class="puces" data-groupe="${nom}">
-    ${tous.map((t) => `<button class="puce${valeurs.includes(t) ? " actif" : ""}${nom === "tw" ? " tw" : ""}" data-bascule="${h(t)}">${h(t)}</button>`).join("")}
+    ${tous.map((t) => puce(t, { balise: "button", tw: nom === "tw", actif: valeurs.includes(t), attrs: `data-bascule="${h(t)}"` })).join("")}
     <input class="champ" style="width:160px;min-height:30px;padding:4px 10px" placeholder="+ autre" data-libre="${nom}"></div>`;
 }
 function editeurFilm(cle) {
@@ -476,12 +528,25 @@ function champsFilm(cle) {
 }
 
 function editeurReglages() {
-  const liste = (k, vals) => `<div class="puces" data-prop="${k}">${vals.map((v) => `<span class="puce${k === "propTw" ? " tw" : ""}">${h(v)}
-    <button data-prop-suppr="${h(v)}" aria-label="Retirer ${h(v)}" style="margin-left:6px">×</button></span>`).join("")}
-    <input class="champ" style="width:170px;min-height:30px;padding:4px 10px" placeholder="+ ajouter" data-prop-ajout="${k}"></div>`;
+  // toutes les étiquettes : proposées et déjà posées sur un film
+  const utilisees = (cle) => Object.values(W.edits.films).flatMap((x) => x[cle] || []);
+  const ligne = (k, v) => {
+    const st = styleDe(v), prop = (k === "propTw" ? propTw() : propTags()).includes(v);
+    return `<div class="ligne-style" data-style="${h(v)}">
+      <span class="apercu">${puce(v, { tw: k === "propTw" })}</span>
+      <span class="nuancier">${COULEURS.map((c) => `<button class="pastille-c${st.c === c ? " choisie" : ""}" style="--c:${c}" data-couleur="${c}" aria-label="Couleur ${c}"></button>`).join("")}
+        <label class="pastille-c libre${st.c && !COULEURS.includes(st.c) ? " choisie" : ""}" style="--c:${h(st.c || "#ffffff")}" title="Autre couleur"><input type="color" data-couleur-libre value="${h(st.c || "#ffffff")}"></label>
+        <button class="pastille-c aucune${st.c ? "" : " choisie"}" data-couleur="" aria-label="Sans couleur"></button></span>
+      <details class="choix-icone"><summary class="icone-btn" aria-label="Icône">${st.i ? svgIcone(st.i, 16) : "<span class=\"mini\">icône</span>"}</summary>
+        <div class="grille-icones"><button data-icone="" class="${st.i ? "" : "choisie"}" aria-label="Sans icône">∅</button>${Object.keys(ICONES).map((i) => `<button data-icone="${i}" class="${st.i === i ? "choisie" : ""}" aria-label="${i}" title="${i}">${svgIcone(i, 18)}</button>`).join("")}</div></details>
+      ${prop ? `<button class="icone-btn" data-prop-suppr="${h(v)}" title="Ne plus proposer" aria-label="Ne plus proposer ${h(v)}">×</button>` : `<span class="mini">posée</span>`}
+    </div>`;
+  };
+  const liste = (k, vals) => `<div class="styles" data-prop="${k}">${[...new Set([...vals, ...utilisees(k === "propTw" ? "tw" : "tags")])].map((v) => ligne(k, v)).join("")}
+    <input class="champ" style="width:200px;min-height:34px;padding:4px 10px;margin-top:8px" placeholder="+ ajouter" data-prop-ajout="${k}"></div>`;
   return `<h1 class="titre-page">Réglages</h1>
-    <label class="etiq">Étiquettes proposées</label>${liste("propTags", propTags())}
-    <label class="etiq">Avertissements proposés</label>${liste("propTw", propTw())}
+    <label class="etiq">Étiquettes · couleur et icône</label>${liste("propTags", propTags())}
+    <label class="etiq">Avertissements · couleur et icône</label>${liste("propTw", propTw())}
     <label class="etiq" for="aide">Page Aide</label>
     <textarea class="champ" id="aide" data-aide style="min-height:260px">${h(W.edits.aide ?? AIDE_DEFAUT)}</textarea>
     <p class="mini"># Titre · une ligne vide entre deux paragraphes · **gras** · [texte](lien). Vide = texte d'origine.</p>`;
@@ -569,6 +634,13 @@ document.addEventListener("click", async (ev) => {
     try { await enregistrer(); ouvrirFiche(fen.dataset.cle, false); } catch (e) { toast(e.message); }
     return;
   }
+  if (t.matches("[data-couleur]") || t.matches("[data-icone]")) {
+    const nom = t.closest("[data-style]").dataset.style, st = { ...styleDe(nom) };
+    if (t.matches("[data-couleur]")) st.c = t.dataset.couleur || undefined; else st.i = t.dataset.icone || undefined;
+    W.edits.styles = { ...(W.edits.styles || {}), [nom]: st };
+    if (!st.c && !st.i) delete W.edits.styles[nom];
+    marquer(); return rendre();
+  }
   if (t.matches("[data-prop-suppr]")) {
     const k = t.closest("[data-prop]").dataset.prop, v = t.dataset.propSuppr;
     W.edits[k] = (k === "propTw" ? propTw() : propTags()).filter((x) => x !== v); marquer(); return rendre();
@@ -641,6 +713,11 @@ document.addEventListener("input", (ev) => {
 });
 document.addEventListener("change", (ev) => {
   const t = ev.target;
+  if (t.matches("[data-couleur-libre]")) {
+    const nom = t.closest("[data-style]").dataset.style;
+    W.edits.styles = { ...(W.edits.styles || {}), [nom]: { ...styleDe(nom), c: t.value } };
+    marquer(); rendre();
+  }
   if (t.matches("select[data-f]")) { W.filtres[t.dataset.f] = t.value; rendre(); }
   if (t.matches("[data-import]") && t.files[0]) importer(t.files[0], t.dataset.import).catch(() => toast("Fichier illisible"));
 });
