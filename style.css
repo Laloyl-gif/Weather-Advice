@@ -141,3 +141,50 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 .grille-icones { position: absolute; right: 0; top: 40px; z-index: 5; display: grid; grid-template-columns: repeat(6, 36px); gap: 4px; padding: 8px; background: var(--carte-2); border: 1px solid var(--ligne-2); border-radius: var(--r); }
 .grille-icones button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r); color: var(--texte-2); }
 .grille-icones button:hover, .grille-icones button.choisie { background: #fff; color: #121212; }
+
+/* v4 : ✓ en un clic, durée, à voir, recos spéciales */
+.affiche .vu-btn { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(0,0,0,.62); border: 1.5px solid rgba(255,255,255,.75); color: #fff; font-size: 16px; font-weight: 700; }
+.affiche .vu-btn:hover { background: #fff; color: #121212; }
+.affiche button.vu-badge { border: 0; cursor: pointer; }
+.bas-aff { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 4px; align-items: center; }
+.duree-aff, .envie-aff { padding: 2px 6px; border-radius: var(--r); background: rgba(0,0,0,.72); font-size: 11.5px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; }
+.envie-aff .ic { margin: 0; }
+.spe-aff { position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: var(--r); background: var(--or); color: #121212; font-size: 11px; font-weight: 700; }
+.carte-film.speciale .affiche { outline: 2px solid var(--or); outline-offset: 2px; }
+.spe-fiche { display: inline-flex; align-items: center; gap: 5px; color: var(--or); font-size: 13px; margin-bottom: 4px; }
+.perso-mot { border-left-color: var(--or); }
+.perso-mot .mini { display: block; font-style: normal; font-family: var(--sans); color: var(--or); }
+
+/* logos des notes */
+.logo-note { height: 16px; width: auto; vertical-align: -3px; margin-right: 5px; }
+.note-src { display: inline-flex; align-items: center; }
+.note-src b { margin-left: 4px; }
+.note-src .logo-note + b { margin-left: 0; }
+.note-src .sur { color: var(--texte-3); font-size: 12px; margin-left: 1px; }
+.lien-logo .logo-note { margin-right: 6px; }
+.fournisseurs .mini { margin-right: 4px; }
+
+/* filtres à cocher */
+.panneau-filtres { margin: 0 0 16px; }
+.panneau-filtres > summary { list-style: none; cursor: pointer; }
+.panneau-filtres > summary::-webkit-details-marker { display: none; }
+.panneau-filtres[open] > summary { margin-bottom: 10px; }
+.groupe-f { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: start; margin: 8px 0; }
+.groupe-f .etiq { margin: 7px 0 0; }
+.case-puce { cursor: pointer; }
+.case-puce input { position: absolute; opacity: 0; pointer-events: none; }
+.case-puce input:focus-visible + .puce { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* menu de note */
+#noteur { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+.noteur-boite { width: min(440px, 100%); background: var(--carte); border: 1px solid var(--ligne-2); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 12px; margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+.etoiles.grande button { width: 44px; height: 44px; font-size: 36px; line-height: 44px; }
+
+/* éditeur : pour qui */
+.pour-qui { display: grid; gap: 6px; }
+.ligne-pour { display: grid; grid-template-columns: minmax(120px, 1fr) auto minmax(160px, 2fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--ligne); }
+.pour-qui .ligne-pour { grid-template-columns: minmax(110px, 1fr) auto minmax(160px, 2fr); }
+@media (max-width: 620px) { .ligne-pour, .pour-qui .ligne-pour { grid-template-columns: 1fr auto; } .ligne-pour .champ { grid-column: 1 / -1; } }
+.case { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
+.case input { accent-color: #fff; width: 16px; height: 16px; }
