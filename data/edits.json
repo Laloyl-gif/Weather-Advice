@@ -83,6 +83,60 @@
     "Suspens",
     "Grand réalisateur"
    ]
+  },
+  "m:10683": {
+   "tags": [
+    "Bouleversant",
+    "Lent",
+    "Étrange",
+    "Pas pour tout le monde",
+    "Choquant",
+    "Original"
+   ],
+   "tw": [
+    "Violence",
+    "Suicide",
+    "Agression sexuelle",
+    "Pédophilie",
+    "Langage Grossier",
+    "Thèmes sexuels"
+   ],
+   "mot": "Peut-être le film le plus difficile à regarder que j'ai vu, c'est choquant, extrémement choquant, mais c'est aussi plein de réflexion, d'émotion contradictoire toujours teinté d'une pointe d'empathie.\n\nC'est clairement pas pour tout le monde mais c'est quelque chose qui marque et qui vient souligné des points importants de notre monde.",
+   "contre": [
+    "Choquant",
+    "C'est VRAIMENT choquant",
+    "NON MAIS GENRE VRAIMENT"
+   ],
+   "pour": [
+    "Personnages complexes",
+    "Émotions complexes",
+    "Réflexions complexes"
+   ]
+  },
+  "m:64690": {
+   "tags": [
+    "Lent",
+    "Contemplatif",
+    "Passionant",
+    "Suspens",
+    "Étrange",
+    "Original",
+    "Mood",
+    "Musiques splendides"
+   ],
+   "tw": [
+    "Violence",
+    "Langage Grossier"
+   ],
+   "mot": "Très immersif avec une ambiance et un mood tout particulier, la musique est superbe, la mise en scène mémorable. Une plénitude brisé par des séquences violentes, c'est probablement le film le plus proche de Hotline Miami que je connaisse.",
+   "contre": [
+    "Plutôt lent, il faut s'y attendre"
+   ],
+   "pour": [
+    "Mise en scène",
+    "Musiques mémorables",
+    "Ambiance"
+   ]
   }
  },
  "personnes": {},
@@ -185,7 +239,11 @@
   "Drôle",
   "Suspens",
   "Grand réalisateur",
-  "Pas pour tout le monde"
+  "Pas pour tout le monde",
+  "Choquant",
+  "Original",
+  "Mood",
+  "Musiques splendides"
  ],
  "propTw": [
   "Violence",
