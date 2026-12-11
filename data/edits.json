@@ -16,7 +16,20 @@
   },
   "m:500": {
    "tw": [
-    "Violence"
+    "Violence",
+    "Langage Grossier"
+   ],
+   "pour": [
+    "- Super scénario",
+    "- Un Huis clos passionnant",
+    "- Suspens"
+   ],
+   "contre": [],
+   "mot": "Reservoir Dogs est un film incontournable, et peut-être le meilleur film de Quentin Tarantino, une excellent introduction de son cinéma et un film absolument prenant.",
+   "tags": [
+    "Culte",
+    "Drôle",
+    "Suspens"
    ]
   }
  },
@@ -109,7 +122,8 @@
   "Lent",
   "Étrange",
   "Passionant",
-  "Drôle"
+  "Drôle",
+  "Suspens"
  ],
  "propTw": [
   "Violence",
@@ -119,7 +133,8 @@
   "Drogues",
   "Pédophilie",
   "Body Horror",
-  "Personne controversée"
+  "Personne controversée",
+  "Langage Grossier"
  ],
  "maj": "2026-12-11"
 }
