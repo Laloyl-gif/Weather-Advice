@@ -2,6 +2,17 @@
  "films": {
   "m:279": {
    "tags": []
+  },
+  "m:1955": {
+   "tags": [
+    "Culte",
+    "Bouleversant",
+    "Étrange"
+   ],
+   "tw": [
+    "Violence",
+    "Body Horror"
+   ]
   }
  },
  "personnes": {},
@@ -68,6 +79,19 @@
   },
   "Horreur": {
    "i": "crane"
+  },
+  "Passionant": {
+   "c": "#e070b8",
+   "i": "coeur"
+  },
+  "Pédophilie": {
+   "i": "attention"
+  },
+  "Body Horror": {
+   "i": "attention"
+  },
+  "Personne controversée": {
+   "i": "attention"
   }
  },
  "propTags": [
@@ -75,13 +99,12 @@
   "Contemplatif",
   "Feel-good",
   "Mindfuck",
-  "Drôle",
   "Bouleversant",
   "Visuellement fou",
   "Lent",
   "Étrange",
-  "Romance",
-  "Horreur"
+  "Passionant",
+  "Drôle"
  ],
  "propTw": [
   "Violence",
@@ -89,7 +112,9 @@
   "Suicide",
   "Agression sexuelle",
   "Drogues",
-  "Réalisateur/Acteur controversé"
+  "Pédophilie",
+  "Body Horror",
+  "Personne controversée"
  ],
  "maj": "2026-12-11"
 }
