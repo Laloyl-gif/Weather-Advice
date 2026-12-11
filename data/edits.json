@@ -1,1 +1,95 @@
-{"films":{},"personnes":{},"tags":[],"tw":[]}
+{
+ "films": {
+  "m:279": {
+   "tags": []
+  }
+ },
+ "personnes": {},
+ "tags": [],
+ "tw": [],
+ "styles": {
+  "Culte": {
+   "c": "#e0483e",
+   "i": "couronne"
+  },
+  "Contemplatif": {
+   "c": "#00ffff",
+   "i": "oeil"
+  },
+  "Feel-good": {
+   "c": "#f08a3c",
+   "i": "sourire"
+  },
+  "Mindfuck": {
+   "c": "#8fcf6a",
+   "i": "spirale"
+  },
+  "Drôle": {
+   "c": "#f6c85f",
+   "i": "soleil"
+  },
+  "Bouleversant": {
+   "i": "pluie",
+   "c": "#4fa3e0"
+  },
+  "Visuellement fou": {
+   "i": "etoile",
+   "c": "#8000ff"
+  },
+  "Lent": {
+   "i": "horloge",
+   "c": "#3fb6a8"
+  },
+  "Étrange": {
+   "c": "#8b7cf6",
+   "i": "drapeau"
+  },
+  "Violence": {
+   "i": "attention"
+  },
+  "Gore": {
+   "i": "attention"
+  },
+  "Romance": {
+   "c": "#e070b8",
+   "i": "coeur"
+  },
+  "Suicide": {
+   "i": "attention"
+  },
+  "Agression sexuelle": {
+   "i": "attention"
+  },
+  "Drogues": {
+   "i": "attention"
+  },
+  "Réalisateur/Acteur controversé": {
+   "i": "attention"
+  },
+  "Horreur": {
+   "i": "crane"
+  }
+ },
+ "propTags": [
+  "Culte",
+  "Contemplatif",
+  "Feel-good",
+  "Mindfuck",
+  "Drôle",
+  "Bouleversant",
+  "Visuellement fou",
+  "Lent",
+  "Étrange",
+  "Romance",
+  "Horreur"
+ ],
+ "propTw": [
+  "Violence",
+  "Gore",
+  "Suicide",
+  "Agression sexuelle",
+  "Drogues",
+  "Réalisateur/Acteur controversé"
+ ],
+ "maj": "2026-12-11"
+}
