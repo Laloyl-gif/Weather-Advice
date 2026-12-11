@@ -277,6 +277,33 @@
     "Humour cringe, ça plait pas à tout le monde",
     "Pas mal de défaut mineur"
    ]
+  },
+  "m:1765072": {
+   "tags": [
+    "Contemplatif",
+    "Mindfuck",
+    "Bouleversant",
+    "Étrange",
+    "Lent",
+    "Passionant",
+    "Suspens",
+    "Drôle",
+    "Pas pour tout le monde",
+    "Mood",
+    "Original"
+   ],
+   "pour": [
+    "Point de vu",
+    "Sujet",
+    "Ambiance",
+    "2 grands étapes",
+    "Unique",
+    "Personne/personnage complexe",
+    "Narration"
+   ],
+   "contre": [
+    "Pas de réponse clair, des biais peuvent exister"
+   ]
   }
  },
  "personnes": {},
