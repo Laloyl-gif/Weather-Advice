@@ -32,6 +32,25 @@
     "Suspens",
     "Grand réalisateur"
    ]
+  },
+  "m:670": {
+   "tags": [
+    "Culte",
+    "Mindfuck",
+    "Étrange",
+    "Passionant",
+    "Suspens",
+    "Grand réalisateur"
+   ],
+   "tw": [
+    "Violence",
+    "Inceste",
+    "Thèmes sexuels",
+    "Violence psychologique",
+    "Langage Grossier",
+    "Violence animal",
+    "Suicide"
+   ]
   }
  },
  "personnes": {},
@@ -144,7 +163,11 @@
   "Pédophilie",
   "Body Horror",
   "Personne controversée",
-  "Langage Grossier"
+  "Langage Grossier",
+  "Inceste",
+  "Thèmes sexuels",
+  "Violence psychologique",
+  "Violence animal"
  ],
  "maj": "2026-12-11"
 }
