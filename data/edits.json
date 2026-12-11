@@ -349,6 +349,30 @@
     "Violence animal",
     "Suicide"
    ]
+  },
+  "m:1755291": {
+   "tags": [
+    "Intérêt publique",
+    "Bouleversant",
+    "Lent",
+    "Suspens",
+    "Pas pour tout le monde",
+    "Choquant"
+   ],
+   "mot": "Si vous n'êtes pas trop sensible et que la cause Palestinienne vous intérèsse vous DEVEZ voir ce documentaire.\n\nSi vous êtes convaincu que Israél est dans son droit/\"gentil\" vous DEVEZ voir ce film\n\nC'est bouleversant de voir ce film, mais important.\n\nIls se comparent à des nazis, je sais pas ce qu'il faut de plus.",
+   "pour": [
+    "Révélation",
+    "Émouvant",
+    "Important",
+    "Conflit Israélo-Palestinien"
+   ],
+   "contre": [
+    "Ce que des humains peuvent faire est HORRIBLE."
+   ],
+   "tw": [
+    "Violence",
+    "Violence psychologique"
+   ]
   }
  },
  "personnes": {},
@@ -455,7 +479,8 @@
   "Choquant",
   "Original",
   "Mood",
-  "Musiques splendides"
+  "Musiques splendides",
+  "Intérêt publique"
  ],
  "propTw": [
   "Violence",
