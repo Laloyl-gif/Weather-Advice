@@ -446,9 +446,29 @@
    "contre": [
     "histoire pas ultra intéressante en soit"
    ]
+  },
+  "m:1807": {
+   "ci": 3
+  },
+  "m:1299655": {
+   "mots": {
+    "test": "C'est un film pour toi"
+   }
   }
  },
- "personnes": {},
+ "personnes": {
+  "test": {
+   "nom": "Test",
+   "films": [
+    "m:1299655"
+   ],
+   "spe": [
+    "m:1299655"
+   ],
+   "salut": "Salut test",
+   "mot": "tu trouveras les films que je te conseil"
+  }
+ },
  "tags": [],
  "tw": [],
  "styles": {
@@ -570,5 +590,5 @@
   "Violence psychologique",
   "Violence animal"
  ],
- "maj": "2026-12-11"
+ "maj": "2026-12-12"
 }
