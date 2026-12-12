@@ -467,6 +467,14 @@
    ],
    "salut": "Salut test",
    "mot": "tu trouveras les films que je te conseil"
+  },
+  "test2": {
+   "nom": "test 2",
+   "films": [
+    "m:238"
+   ],
+   "salut": "salut test 2",
+   "mot": "Test 2"
   }
  },
  "tags": [],
