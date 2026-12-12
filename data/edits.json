@@ -147,7 +147,8 @@
     "Grand réalisateur",
     "Pas pour tout le monde",
     "Choquant",
-    "Original"
+    "Original",
+    "Mindfuck"
    ],
    "tw": [
     "Violence",
@@ -550,7 +551,8 @@
   },
   "m:603": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:98": {
@@ -570,7 +572,8 @@
   },
   "m:149": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:769": {
@@ -601,7 +604,8 @@
   },
   "m:550": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:510": {
@@ -646,7 +650,8 @@
   },
   "m:1124": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:539": {
@@ -694,7 +699,8 @@
   },
   "m:694": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "t:60715": {
@@ -714,7 +720,8 @@
   },
   "m:629": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "t:1100": {
@@ -762,7 +769,8 @@
   },
   "m:745": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:10193": {
@@ -825,7 +833,8 @@
   },
   "m:4977": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:218": {
@@ -913,7 +922,8 @@
   },
   "m:1359": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Mindfuck"
    ]
   },
   "m:4011": {
@@ -1067,7 +1077,8 @@
   },
   "m:11171": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Mindfuck"
    ]
   },
   "m:18329": {
@@ -1123,7 +1134,8 @@
   },
   "m:290": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Mindfuck"
    ]
   },
   "m:3133": {
@@ -1210,7 +1222,8 @@
   },
   "m:985": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Mindfuck"
    ]
   },
   "m:1156125": {
@@ -1311,7 +1324,8 @@
   },
   "m:545611": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Mindfuck"
    ]
   },
   "m:508442": {
@@ -1371,7 +1385,8 @@
   },
   "m:892": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Mindfuck"
    ]
   },
   "m:290250": {
@@ -1447,6 +1462,161 @@
   "m:36593": {
    "tags": [
     "Feel-good"
+   ]
+  },
+  "t:1920": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:1422": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:38": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:77": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:11324": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:641": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:1018": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:21712": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:419430": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:1923": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:141": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:68": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:492": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:638": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:793": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:4550": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:345": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:13363": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:2649": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:21484": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:2291": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:63311": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:470": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:483": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:9540": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:837": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:41428": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:2742": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:8649": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:1946": {
+   "tags": [
+    "Mindfuck"
+   ]
+  },
+  "m:381283": {
+   "tags": [
+    "Mindfuck"
    ]
   }
  },
