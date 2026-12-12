@@ -177,7 +177,8 @@
     "Visuellement fou",
     "Original",
     "Mood",
-    "Musiques splendides"
+    "Musiques splendides",
+    "Contemplatif"
    ],
    "tw": [
     "Suicide"
@@ -408,7 +409,8 @@
     "Visuellement fou",
     "Musiques splendides",
     "Original",
-    "Suspens"
+    "Suspens",
+    "Contemplatif"
    ],
    "tw": [
     "Violence",
@@ -663,7 +665,8 @@
   },
   "m:4935": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Contemplatif"
    ]
   },
   "m:348": {
@@ -768,7 +771,8 @@
   },
   "m:103": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Contemplatif"
    ]
   },
   "m:640": {
@@ -778,7 +782,8 @@
   },
   "m:313369": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Contemplatif"
    ]
   },
   "m:78": {
@@ -823,7 +828,8 @@
   },
   "m:438631": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Contemplatif"
    ]
   },
   "m:1949": {
@@ -929,6 +935,326 @@
   "m:15588": {
    "tags": [
     "Culte"
+   ]
+  },
+  "m:895": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:655": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:80": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:76": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:120467": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:976893": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:439": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:530915": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:11104": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:840430": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:334": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:359940": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:858024": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:329865": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:5910": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:37797": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:10515": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:502033": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:16859": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:149870": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:504253": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:142": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:11171": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:18329": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1026227": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1124566": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:758866": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:660120": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:682012": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:11220": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:152601": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:319": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:5915": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:290": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:3133": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:23606": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:844": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:5708": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:86829": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:51739": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:870": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:8051": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:705996": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:840": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1056360": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:581734": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:568160": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1228682": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1401459": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1495": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:985": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1156125": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:369972": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:8967": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:4148": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:38142": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:878976": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:24163": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1228685": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:718032": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:47747": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:37910": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:21057": {
+   "tags": [
+    "Contemplatif"
+   ]
+  },
+  "m:1989": {
+   "tags": [
+    "Contemplatif"
    ]
   }
  },
