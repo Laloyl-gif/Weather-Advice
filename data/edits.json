@@ -585,7 +585,8 @@
   },
   "t:1668": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:807": {
@@ -666,7 +667,8 @@
   "m:4935": {
    "tags": [
     "Culte",
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:348": {
@@ -686,7 +688,8 @@
   },
   "m:239": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:694": {
@@ -716,12 +719,14 @@
   },
   "t:1100": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:194": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:600": {
@@ -746,7 +751,8 @@
   },
   "m:14160": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:10315": {
@@ -761,7 +767,8 @@
   },
   "m:10193": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:185": {
@@ -839,7 +846,8 @@
   },
   "m:11621": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:597": {
@@ -884,7 +892,8 @@
   },
   "m:15097": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:557": {
@@ -924,17 +933,20 @@
   },
   "m:350": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:15152": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:15588": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Feel-good"
    ]
   },
   "m:895": {
@@ -949,12 +961,14 @@
   },
   "m:80": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:76": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:120467": {
@@ -984,7 +998,8 @@
   },
   "m:840430": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:334": {
@@ -1014,12 +1029,14 @@
   },
   "m:37797": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:10515": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:502033": {
@@ -1029,7 +1046,8 @@
   },
   "m:16859": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:149870": {
@@ -1079,7 +1097,8 @@
   },
   "m:682012": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:11220": {
@@ -1134,7 +1153,8 @@
   },
   "m:51739": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:870": {
@@ -1159,7 +1179,8 @@
   },
   "m:1056360": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:581734": {
@@ -1234,7 +1255,8 @@
   },
   "m:718032": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Feel-good"
    ]
   },
   "m:47747": {
@@ -1255,6 +1277,176 @@
   "m:1989": {
    "tags": [
     "Contemplatif"
+   ]
+  },
+  "m:10681": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:354912": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:508965": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:2062": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:1184918": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:115": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:545611": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:508442": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "t:122781": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:27327": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:162": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:134": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "t:63871": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:137": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:315465": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:14069": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:813": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:11688": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:892": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:290250": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:37136": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:50646": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:15067": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:553600": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:18947": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:1138476": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:301528": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:1175942": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:474331": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:629542": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:2661": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:2978": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:2665": {
+   "tags": [
+    "Feel-good"
+   ]
+  },
+  "m:36593": {
+   "tags": [
+    "Feel-good"
    ]
   }
  },
