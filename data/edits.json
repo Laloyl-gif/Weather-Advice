@@ -99,7 +99,8 @@
     "Pas pour tout le monde",
     "Choquant",
     "Original",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ],
    "tw": [
     "Violence",
@@ -453,7 +454,8 @@
     "Grand réalisateur",
     "Original",
     "Musiques splendides",
-    "Bouleversant"
+    "Bouleversant",
+    "Suspens"
    ],
    "tw": [
     "Violence"
@@ -578,7 +580,8 @@
    "tags": [
     "Culte",
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:98": {
@@ -603,13 +606,15 @@
   "m:149": {
    "tags": [
     "Culte",
-    "Mindfuck"
+    "Mindfuck",
+    "Suspens"
    ]
   },
   "m:769": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:637": {
@@ -628,13 +633,15 @@
   "m:807": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:274": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:550": {
@@ -692,14 +699,16 @@
    "tags": [
     "Culte",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1124": {
    "tags": [
     "Culte",
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:539": {
@@ -732,7 +741,8 @@
   "m:348": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:372058": {
@@ -744,14 +754,16 @@
   },
   "m:832": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Suspens"
    ]
   },
   "m:239": {
    "tags": [
     "Culte",
     "Feel-good",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:694": {
@@ -759,7 +771,8 @@
     "Culte",
     "Mindfuck",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "t:60715": {
@@ -771,21 +784,24 @@
    "tags": [
     "Culte",
     "Visuellement fou",
-    "Lent"
+    "Lent",
+    "Suspens"
    ]
   },
   "m:37165": {
    "tags": [
     "Culte",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:629": {
    "tags": [
     "Culte",
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "t:1100": {
@@ -811,19 +827,22 @@
   "m:15": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:872585": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1578": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:14160": {
@@ -838,7 +857,8 @@
     "Culte",
     "Visuellement fou",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:745": {
@@ -858,7 +878,8 @@
   "m:185": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:103": {
@@ -866,13 +887,15 @@
     "Culte",
     "Contemplatif",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:640": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:313369": {
@@ -888,19 +911,22 @@
    "tags": [
     "Culte",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:393": {
    "tags": [
     "Culte",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:106646": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:197": {
@@ -913,20 +939,23 @@
   "m:36557": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:475557": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:4977": {
    "tags": [
     "Culte",
     "Mindfuck",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Suspens"
    ]
   },
   "m:218": {
@@ -947,7 +976,8 @@
   "m:1949": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:11621": {
@@ -967,13 +997,15 @@
    "tags": [
     "Culte",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:37799": {
    "tags": [
     "Culte",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:601": {
@@ -986,7 +1018,8 @@
    "tags": [
     "Culte",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:558": {
@@ -1023,7 +1056,8 @@
   },
   "m:245891": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Suspens"
    ]
   },
   "m:466272": {
@@ -1037,7 +1071,8 @@
    "tags": [
     "Culte",
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:4011": {
@@ -1049,12 +1084,14 @@
   "m:30497": {
    "tags": [
     "Culte",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Suspens"
    ]
   },
   "m:377": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Suspens"
    ]
   },
   "m:350": {
@@ -1109,7 +1146,8 @@
    "tags": [
     "Contemplatif",
     "Visuellement fou",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:976893": {
@@ -1131,7 +1169,8 @@
    "tags": [
     "Contemplatif",
     "Visuellement fou",
-    "Lent"
+    "Lent",
+    "Suspens"
    ]
   },
   "m:11104": {
@@ -1153,7 +1192,8 @@
    "tags": [
     "Contemplatif",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:359940": {
@@ -1174,7 +1214,8 @@
     "Contemplatif",
     "Lent",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:5910": {
@@ -1245,7 +1286,8 @@
     "Contemplatif",
     "Mindfuck",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:18329": {
@@ -1260,7 +1302,8 @@
    "tags": [
     "Contemplatif",
     "Lent",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1124566": {
@@ -1312,7 +1355,8 @@
    "tags": [
     "Contemplatif",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:5915": {
@@ -1327,7 +1371,8 @@
     "Contemplatif",
     "Mindfuck",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:3133": {
@@ -1359,7 +1404,8 @@
     "Bouleversant",
     "Visuellement fou",
     "Lent",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:86829": {
@@ -1438,7 +1484,8 @@
    "tags": [
     "Contemplatif",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1495": {
@@ -1767,7 +1814,8 @@
   "m:1422": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:38": {
@@ -1775,32 +1823,37 @@
     "Mindfuck",
     "Bouleversant",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:77": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:11324": {
    "tags": [
     "Mindfuck",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:641": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1018": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:21712": {
@@ -1813,14 +1866,16 @@
   "m:419430": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1923": {
    "tags": [
     "Mindfuck",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:141": {
@@ -1829,7 +1884,8 @@
     "Bouleversant",
     "Visuellement fou",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:68": {
@@ -1846,20 +1902,23 @@
     "Mindfuck",
     "Étrange",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:638": {
    "tags": [
     "Mindfuck",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:793": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:4550": {
@@ -1875,7 +1934,8 @@
     "Bouleversant",
     "Visuellement fou",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:13363": {
@@ -1888,13 +1948,15 @@
   "m:2649": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:21484": {
    "tags": [
     "Mindfuck",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:2291": {
@@ -1902,42 +1964,48 @@
     "Mindfuck",
     "Bouleversant",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:63311": {
    "tags": [
     "Mindfuck",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:470": {
    "tags": [
     "Mindfuck",
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:483": {
    "tags": [
     "Mindfuck",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:9540": {
    "tags": [
     "Mindfuck",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:837": {
    "tags": [
     "Mindfuck",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:41428": {
@@ -1965,7 +2033,8 @@
     "Mindfuck",
     "Visuellement fou",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:381283": {
@@ -1973,7 +2042,8 @@
     "Mindfuck",
     "Bouleversant",
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:3782": {
@@ -1991,7 +2061,8 @@
    "tags": [
     "Bouleversant",
     "Lent",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1585239": {
@@ -2036,7 +2107,8 @@
   "m:147": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:144": {
@@ -2050,7 +2122,8 @@
    "tags": [
     "Bouleversant",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:891621": {
@@ -2079,20 +2152,23 @@
   },
   "m:70": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Suspens"
    ]
   },
   "m:14": {
    "tags": [
     "Bouleversant",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:3116": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:901563": {
@@ -2128,7 +2204,8 @@
   "m:453": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:152532": {
@@ -2140,7 +2217,8 @@
   "m:915935": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:219": {
@@ -2160,7 +2238,8 @@
    "tags": [
     "Bouleversant",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:13223": {
@@ -2172,7 +2251,8 @@
   "m:322": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:873": {
@@ -2184,7 +2264,8 @@
    "tags": [
     "Bouleversant",
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:804095": {
@@ -2204,26 +2285,30 @@
    "tags": [
     "Bouleversant",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:1317288": {
    "tags": [
     "Bouleversant",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:1456349": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:782": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:4922": {
@@ -2240,7 +2325,8 @@
   "m:1064213": {
    "tags": [
     "Bouleversant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:594": {
@@ -2314,13 +2400,15 @@
   "m:335984": {
    "tags": [
     "Visuellement fou",
-    "Lent"
+    "Lent",
+    "Suspens"
    ]
   },
   "m:315162": {
    "tags": [
     "Visuellement fou",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:399174": {
@@ -2332,7 +2420,8 @@
   "m:414906": {
    "tags": [
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:281957": {
@@ -2344,19 +2433,22 @@
    "tags": [
     "Visuellement fou",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:1233413": {
    "tags": [
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:45269": {
    "tags": [
     "Visuellement fou",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1248832": {
@@ -2370,7 +2462,8 @@
    "tags": [
     "Visuellement fou",
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:2567": {
@@ -2394,7 +2487,8 @@
    "tags": [
     "Visuellement fou",
     "Lent",
-    "Étrange"
+    "Étrange",
+    "Suspens"
    ]
   },
   "m:284052": {
@@ -2423,7 +2517,8 @@
   "m:600354": {
    "tags": [
     "Lent",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:422": {
@@ -2433,7 +2528,8 @@
   },
   "m:22302": {
    "tags": [
-    "Lent"
+    "Lent",
+    "Suspens"
    ]
   },
   "m:23154": {
@@ -2455,18 +2551,21 @@
   "m:1029955": {
    "tags": [
     "Étrange",
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:12493": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:496243": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "t:342451": {
@@ -2476,23 +2575,27 @@
   },
   "m:103663": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:6977": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:10494": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:627": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:7984": {
@@ -2502,7 +2605,8 @@
   },
   "m:548": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:2011": {
@@ -2512,7 +2616,8 @@
   },
   "m:314365": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:44214": {
@@ -2547,18 +2652,21 @@
   },
   "m:31589": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:242582": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1339713": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:522": {
@@ -2568,27 +2676,32 @@
   },
   "m:273248": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:10843": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1054867": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:205596": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:639988": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:286217": {
@@ -2598,17 +2711,20 @@
   },
   "m:161": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:2252": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:462": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1677": {
@@ -2618,7 +2734,8 @@
   },
   "m:974576": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:184": {
@@ -2634,7 +2751,8 @@
   },
   "m:180": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:612": {
@@ -2644,7 +2762,8 @@
   },
   "m:701387": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:923939": {
@@ -2655,12 +2774,14 @@
   },
   "m:176": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:3131": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:4538": {
@@ -2670,18 +2791,21 @@
   },
   "m:296098": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1110358": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:11873": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:661539": {
@@ -2691,13 +2815,15 @@
   },
   "m:44115": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:179150": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:802": {
@@ -2707,7 +2833,8 @@
   },
   "m:399121": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:11831": {
@@ -2717,7 +2844,8 @@
   },
   "m:446354": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:22954": {
@@ -2728,12 +2856,14 @@
   "m:4944": {
    "tags": [
     "Passionant",
-    "Drôle"
+    "Drôle",
+    "Suspens"
    ]
   },
   "m:1375441": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:1318864": {
@@ -2743,7 +2873,8 @@
   },
   "m:1376415": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:310307": {
@@ -2753,7 +2884,8 @@
   },
   "m:1045770": {
    "tags": [
-    "Passionant"
+    "Passionant",
+    "Suspens"
    ]
   },
   "m:5516": {
@@ -2805,6 +2937,46 @@
   "m:582883": {
    "tags": [
     "Drôle"
+   ]
+  },
+  "m:359724": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:11644": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:9366": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:49538": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:447332": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:473": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:9741": {
+   "tags": [
+    "Suspens"
+   ]
+  },
+  "m:8337": {
+   "tags": [
+    "Suspens"
    ]
   }
  },
