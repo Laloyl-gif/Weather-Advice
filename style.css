@@ -195,3 +195,46 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 .jauge-ci i.plein { background: #fff; border-color: #fff; }
 .ci-ligne { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--texte-2); margin: -4px 0 10px; }
 .nouveau-aff { position: absolute; right: 6px; bottom: 6px; padding: 2px 7px; border-radius: var(--r); background: #fff; color: #121212; font-size: 11px; font-weight: 700; }
+
+/* v6 ---------------------------------------------------------------- */
+/* image de fond de la fiche : une vraie image, recadrée sur les visages */
+.fiche-fond { overflow: hidden; }
+.fiche-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* durée en fourchette */
+.fourchette { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border: 1px solid var(--ligne-2); border-radius: var(--r); color: var(--texte-2); font-size: 14px; }
+.fourchette input { width: 54px; height: 28px; padding: 0 6px; background: rgba(255,255,255,.06); border: 1px solid var(--ligne); border-radius: var(--r); color: var(--texte); }
+.fourchette input:focus { outline: none; border-color: #fff; }
+/* pourquoi cette note prédite */
+.pourquoi { margin-top: 18px; border-top: 1px solid var(--ligne); padding-top: 10px; }
+.pourquoi summary { cursor: pointer; color: var(--texte-2); font-size: 14px; }
+.pourquoi summary:hover { color: #fff; }
+.pourquoi .calcul { margin: 10px 0 6px; padding-left: 20px; color: var(--texte-2); font-size: 14px; }
+.pourquoi .calcul li { margin: 4px 0; }
+.pourquoi .calcul ul { margin: 4px 0; padding-left: 16px; }
+.pourquoi b { color: #fff; }
+/* panneau « peut être dérangeant » et avertissements */
+.puce .panneau { display: inline-flex; margin-left: 5px; color: var(--or); }
+.puce .panneau .ic { margin: 0; }
+.puce.tw .ic { color: #ffb3ad; }
+/* aide : onglets, définitions, captures */
+.onglets-aide { margin: 6px 0 18px; }
+.definitions { display: grid; gap: 14px; margin-top: 14px; }
+.def p { margin: 6px 0 0; color: var(--texte-2); font-size: 14px; max-width: 70ch; }
+.def .panneau-texte { display: flex; gap: 6px; align-items: flex-start; color: var(--or); }
+.aide-img { margin: 14px 0; }
+.aide-img img { max-width: 100%; border-radius: var(--r); border: 1px solid var(--ligne); }
+.aide-img figcaption { margin-top: 6px; font-size: 12px; color: var(--texte-3); }
+.aide-place { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; margin: 12px 0; padding: 22px 16px; border: 1px dashed var(--ligne-2); border-radius: var(--r); color: var(--texte-2); }
+.aide-place:hover { border-color: #fff; color: #fff; }
+.logo-bienvenue { width: 72px; height: 72px; margin: 0 auto 6px; }
+/* sélection de plusieurs films (mode éditeur) */
+.carte-film.choisi .affiche { outline: 3px solid #fff; outline-offset: 2px; }
+.ligne-edit.choisi { background: rgba(255,255,255,.08); }
+#barre-sel { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  max-width: calc(100% - 24px); padding: 10px 12px; background: #1d1d1d; border: 1px solid var(--ligne-2); border-radius: var(--r); box-shadow: 0 14px 40px rgba(0,0,0,.6); }
+#barre-sel select { height: 32px; background: #121212; border: 1px solid var(--ligne-2); border-radius: var(--r); padding: 0 8px; }
+.desc-champ { flex: 1 1 260px; min-height: 30px !important; padding: 4px 10px !important; font-size: 13px; }
+.ligne-style .desc-champ { grid-column: 1 / -1; width: 100%; }
+.fourchette { height: 40px; background: var(--carte); }
+body:has(#barre-sel) #toast { bottom: 150px; }
+@media (min-width: 900px) { #barre-sel { flex-wrap: nowrap; } }

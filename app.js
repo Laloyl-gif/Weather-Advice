@@ -21,15 +21,53 @@ const STYLES_DEFAUT = {
   "À voir au cinéma": { c: "#e0483e", i: "film" }, "Premier film": { c: "#c8a27a", i: "clap" },
   "Pour débuter": { c: "#8fcf6a", i: "drapeau" }, "Court": { c: "#3fb6a8", i: "horloge" },
   "Pas pour tout le monde": { c: "#e070b8", i: "interdit" },
+  "Rapide": { c: "#f08a3c", i: "eclair" }, "Passionnant": { c: "#4fa3e0", i: "livre" }, "Suspense": { c: "#e0483e", i: "sablier" },
+  "Grand réalisateur": { c: "#c8a27a", i: "clap" }, "Choquant": { c: "#e0483e", i: "attention" }, "Original": { c: "#8fcf6a", i: "ampoule" },
+  "Mood": { c: "#8b7cf6", i: "nuage" }, "Musique splendide": { c: "#3fb6a8", i: "musique" }, "Intérêt public": { c: "#4fa3e0", i: "globe" },
   // avertissements
   "Violence": { i: "attention" }, "Gore": { i: "larme" }, "Suicide": { i: "nuage" }, "Agression sexuelle": { i: "attention" },
   "Drogues": { i: "interdit" }, "Mort d'un animal": { i: "patte" }, "Lumières stroboscopiques": { i: "eclair" },
   "Harcèlement": { i: "bulle" }, "Maladie": { i: "horloge" }, "Insectes / araignées": { i: "araignee" },
 };
-const TAGS_DEFAUT = ["Culte", "Chef-d'œuvre", "Superbe photographie", "Visuellement fou", "Musique marquante", "Acteurs incroyables",
-  "Dialogues ciselés", "Fin marquante", "Drôle", "Humour beauf", "Feel-good", "Doudou", "Romantique", "Bouleversant", "Contemplatif",
-  "Lent", "Mindfuck", "Étrange", "Flippant", "Action", "Science-fiction marquante", "Sous-estimé", "À voir au cinéma", "Premier film",
-  "Pour débuter", "Court", "Pas pour tout le monde"];
+const TAGS_DEFAUT = ["Culte", "Contemplatif", "Feel-good", "Mindfuck", "Bouleversant", "Visuellement fou", "Lent", "Rapide", "Étrange",
+  "Passionnant", "Drôle", "Suspense", "Grand réalisateur", "Pas pour tout le monde", "Choquant", "Original", "Mood", "Musique splendide",
+  "Intérêt public", "Humour beauf"];
+// v6 : ce que veut dire chaque mot-clé et chaque avertissement (Aide › Mots-clés, Aide › Avertissements) ; modifiable
+// dans Mode éditeur › Réglages. Clé : le nom, sans accents ni majuscules.
+const DESC_DEFAUT = {
+  "Culte": "Un film culte, iconique, qui a marqué le cinéma et bien au-delà. À voir au moins une fois dans sa vie.",
+  "Contemplatif": "Des images magnifiques, un rythme posé, des relations qui prennent le temps d'exister. On s'y laisse porter comme devant un paysage.",
+  "Feel-good": "Un film qui met de bonne humeur. Rien de lourd ni de perturbant : il se regarde tout seul.",
+  "Mindfuck": "Un film qui retourne le cerveau. Il joue avec la réalité, brouille les pistes et cherche à te perdre.",
+  "Bouleversant": "Un film qui fait pleurer, ou qui provoque des émotions très fortes.",
+  "Visuellement fou": "La photographie, les décors, les costumes ou les effets spéciaux en mettent plein les yeux.",
+  "Lent": "Le rythme est plutôt lent : il prend son temps.",
+  "Rapide": "Le rythme est soutenu : ça avance vite, pas un temps mort.",
+  "Étrange": "Un sujet ou une histoire étrange, souvent plus expérimental. Pas forcément dérangeant, mais ça peut l'être.",
+  "Passionnant": "Une histoire prenante de A à Z.",
+  "Drôle": "Un film vraiment très drôle.",
+  "Suspense": "Du suspense tout du long.",
+  "Grand réalisateur": "Signé par un cinéaste reconnu, à qui l'on doit de très grands films.",
+  "Pas pour tout le monde": "Un très bon film, mais pour un public précis : il peut ne pas plaire à tout le monde.",
+  "Choquant": "Un film qui choque. Il a souvent des avertissements : regarde-les avant.",
+  "Original": "Des idées qu'on n'a jamais vues ailleurs.",
+  "Mood": "Un film d'ambiance : on y va pour l'atmosphère et la sensation qu'il laisse, plus que pour l'histoire.",
+  "Musique splendide": "Une bande originale superbe, qui porte le film.",
+  "Intérêt public": "Un message si important que tout le monde devrait voir ce film.",
+  "Humour beauf": "Un humour gras et assumé, pour rire sans réfléchir.",
+  "Violence": "Coups, combats, blessures montrés à l'écran.",
+  "Gore": "Sang et blessures montrés de près, de façon crue.",
+  "Suicide": "Le suicide est montré ou au cœur de l'histoire.",
+  "Agression sexuelle": "Une agression sexuelle est montrée ou racontée.",
+  "Drogues": "Consommation de drogues montrée à l'écran.",
+  "Mort d'un animal": "Un animal meurt ou souffre à l'écran.",
+  "Lumières stroboscopiques": "Des flashs lumineux rapides, à éviter en cas d'épilepsie photosensible.",
+  "Harcèlement": "Du harcèlement (moral, scolaire, au travail…) est montré.",
+  "Maladie": "Une maladie grave, ses souffrances ou une fin de vie sont montrées.",
+  "Insectes / araignées": "Des insectes ou des araignées en gros plan.",
+};
+// ces mots-clés annoncent des films qui peuvent être plus dérangeants que les autres : petit panneau à côté
+const DERANGEANTS = new Set(["etrange", "mindfuck"]);
 const TW_DEFAUT = ["Violence", "Gore", "Suicide", "Agression sexuelle", "Drogues", "Mort d'un animal",
   "Lumières stroboscopiques", "Harcèlement", "Maladie", "Insectes / araignées"];
 
@@ -38,7 +76,7 @@ const W = {
   edits: { films: {}, personnes: {}, tags: [], tw: [] },
   catalogue: null,
   vus: lireJSON(CLE_VUS, {}),          // cle → note sur 10 (0 = vu sans note)
-  filtres: { q: "", genre: "", duree: "", note: "", niveau: "", tags: [], sans: [], pf: [], tri: "", masquerVus: false, panneau: false },
+  filtres: { q: "", genre: "", dmin: "", dmax: "", niveau: "", tags: [], sans: [], pf: [], tri: "", masquerVus: false, panneau: false },
   sha: null,
   modifie: false,
 };
@@ -94,15 +132,23 @@ const ICONES = {   // traits simples, 24 × 24, couleur du texte
 const svgIcone = (k, taille = 14) => ICONES[k] ? `<svg class="ic" width="${taille}" height="${taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[k]}</svg>` : "";
 const LOGO_IMDB = '<svg class="logo-note" viewBox="0 0 58 28" role="img" aria-label="IMDb"><rect width="58" height="28" rx="4" fill="#f5c518"/><text x="29" y="20" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#000">IMDb</text></svg>';
 const LOGO_LB = '<svg class="logo-note" viewBox="0 0 44 16" role="img" aria-label="Letterboxd"><circle cx="8" cy="8" r="7" fill="#ff8000"/><circle cx="22" cy="8" r="7" fill="#00e054" fill-opacity=".9"/><circle cx="36" cy="8" r="7" fill="#40bcf4" fill-opacity=".9"/></svg>';
-const PF_PRINCIPALES = [["Netflix", /netflix/i], ["Prime Video", /amazon|prime/i], ["Canal+", /canal/i], ["Disney+", /disney/i]];
-const nomPf = (n) => (PF_PRINCIPALES.find(([, r]) => r.test(n || "")) || [n])[0];
-const pfDe = (f) => [...new Set((f.pf || []).map((p) => nomPf(p.n)))];
+// v6 : seulement les plateformes que presque tout le monde a (les autres ne s'affichent plus)
+const PF_PRINCIPALES = [["Netflix", /netflix/i], ["Prime Video", /amazon|prime/i], ["Canal+", /canal/i], ["Disney+", /disney/i],
+  ["Apple TV+", /apple/i], ["YouTube", /youtube/i]];
+const nomPf = (n) => (PF_PRINCIPALES.find(([, r]) => r.test(n || "")) || [""])[0];
+const pfDe = (f) => [...new Set((f.pf || []).map((p) => nomPf(p.n)).filter(Boolean))];
+const pfPrincipales = (f) => (f.pf || []).filter((p, i, a) => nomPf(p.n) && a.findIndex((x) => nomPf(x.n) === nomPf(p.n)) === i);
 const styleDe = (t) => (W.edits.styles || {})[t] ?? STYLES_DEFAUT[t] ?? {};   // {} gardé = « sans style » voulu
+const descDe = (t) => { const n = norm(t); const e = W.edits.desc || {}; const k = Object.keys(e).find((x) => norm(x) === n);
+  return k != null ? e[k] : (Object.entries(DESC_DEFAUT).find(([x]) => norm(x) === n) || [, ""])[1]; };
 // une étiquette ou un avertissement, avec sa couleur et son icône ; balise = "span" ou "button", attrs en plus
+// v6 : un avertissement porte toujours le panneau « attention » ; Étrange et Mindfuck, un petit panneau en plus
 function puce(t, { tw = false, actif = false, balise = "span", attrs = "" } = {}) {
   const st = styleDe(t);
-  const css = st.c ? ` style="--c:${h(st.c)}"` : "";
-  return `<${balise} class="puce${tw ? " tw" : ""}${actif ? " actif" : ""}${st.c ? " coloree" : ""}"${css} ${attrs}>${svgIcone(st.i)}${h(t)}</${balise}>`;
+  const css = st.c && !tw ? ` style="--c:${h(st.c)}"` : "";
+  const der = !tw && DERANGEANTS.has(norm(t)) ? `<span class="panneau" title="Peut être plus dérangeant que les autres films">${svgIcone("attention", 12)}</span>` : "";
+  const titre = descDe(t) && !/title=/.test(attrs) ? ` title="${h(descDe(t))}"` : "";
+  return `<${balise} class="puce${tw ? " tw" : ""}${actif ? " actif" : ""}${st.c && !tw ? " coloree" : ""}"${css}${titre} ${attrs}>${svgIcone(tw ? "attention" : st.i)}${h(t)}${der}</${balise}>`;
 }
 
 /* ------------------------------------------------------------------ outils */
@@ -125,7 +171,25 @@ function etoiles(n10) { // note sur 10 → ★★★½
 }
 
 /* ------------------------------------------------------------------ données */
+// v6 : les données sont lues directement dans le dépôt GitHub (pas d'attente de GitHub Pages) ; la copie du site sert
+// de secours (hors ligne, limite de l'API atteinte, site ouvert ailleurs que sur github.io)
+async function lireGitHub(chemin) {
+  const d = depot();
+  if (!d) throw new Error("pas de dépôt");
+  const ctl = new AbortController(), minuteur = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const r = await fetch(`https://api.github.com/repos/${d}/contents/${chemin}`, { cache: "no-store", signal: ctl.signal,
+      headers: { Accept: "application/vnd.github.raw+json", ...(lire(CLE_JETON) ? { Authorization: "Bearer " + lire(CLE_JETON) } : {}) } });
+    if (!r.ok) throw new Error("GitHub " + r.status);
+    return await r.text();
+  } finally { clearTimeout(minuteur); }
+}
 async function lireDistant(chemin, t) {
+  let direct = null;
+  try { direct = await lireGitHub(chemin); } catch { /* la copie du site prend le relais */ }
+  if (direct != null) {
+    try { return JSON.parse(direct.replace(/([:\[,]\s*)(NaN|-?Infinity)(?=\s*[,\]}])/g, "$1null")); } catch { /* copie du site */ }
+  }
   const r = await fetch(chemin + "?t=" + t, { cache: "no-store" });
   if (!r.ok) throw new Error(`${chemin} introuvable (erreur ${r.status})`);
   const txt = await r.text();
@@ -154,7 +218,8 @@ function noterNouveautes() {
   if (actuels.length) ecrireJSON("wa_connus", actuels);
 }
 const ed = (cle) => W.edits.films[cle] || {};
-const NIVEAUX = ["", "Grand public", "Facile d'accès", "Un peu exigeant", "Pour cinéphiles", "Pour cinéphiles avertis"];
+const NIVEAUX = ["", "Grand public", "Facile d'accès", "Un peu exigeant", "Pour cinéphiles", "Pour cinéphiles confirmés"];
+const nomNote = () => W.edits.nomNote || "Note Louison";
 const niveau = (f) => +(ed(f.cle).ci || f.ci || 0);
 const jauge = (n) => n ? `<span class="jauge-ci" title="${NIVEAUX[n]}">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "plein" : ""}"></i>`).join("")}</span>` : "";
 const pub = (f) => { // note publique sur 10 (IMDb et Letterboxd)
@@ -162,6 +227,16 @@ const pub = (f) => { // note publique sur 10 (IMDb et Letterboxd)
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6.5;
 };
 const filmsGeneraux = () => W.donnees.films.filter((f) => !f.hors);
+async function chargerCatalogue() {
+  if (W.catalogue) return W.catalogue;
+  W.catalogue = await lireDistant("data/catalogue.json", Date.now()).catch(() => []) || [];
+  return W.catalogue;
+}
+// un film choisi pour une personne mais pas encore publié par Silencio : affiche et titre tirés du catalogue
+function filmProvisoire(cle) {
+  const c = (W.catalogue || []).find((x) => x.cle === cle);
+  return c ? { cle, t: c.t, a: c.a, p: c.p, d: c.d, hors: 1, provisoire: 1 } : null;
+}
 
 /* ------------------------------------------------------------------ prédiction (dans le navigateur)
    On part de la note publique, on ajoute ton biais moyen, puis l'écart que tu as eu sur les films les plus proches
@@ -198,34 +273,47 @@ function modele() {
 function predire(f, m) {
   if (!m) return null;
   const base = pub(f) + m.biais;
-  let num = 0, den = 0, meilleur = null;
+  let num = 0, den = 0;
+  const voisins = [];
   for (const x of m.notes) {
     if (x.f.cle === f.cle) continue;
     const s = proximite(f, x.f);
     if (s <= 0.3) continue;
     num += s * (x.n - pub(x.f) - m.biais); den += s;
-    if (!meilleur || s > meilleur.s) meilleur = { s, x };
+    voisins.push({ s, f: x.f, n: x.n });
   }
-  let p = base + (den ? num / (den + 2) : 0);
-  if (f.n && m.accord) p += 0.6 * m.accord * (f.n - pub(f));
-  p = Math.max(1, Math.min(10, p));
-  let pq;
-  if (meilleur && meilleur.s >= 3) pq = "Même réal. que " + meilleur.x.f.t;
-  else if (meilleur && meilleur.s >= 1.2) pq = "Proche de " + meilleur.x.f.t + " (" + etoiles(meilleur.x.n) + ")";
-  else if (m.accord > 0.4 && f.n >= 8) pq = "Tu notes comme moi";
-  else pq = "Bien noté (" + virg(pub(f)) + ")";
-  return { p, pq };
+  const proches = den ? num / (den + 2) : 0;
+  const louison = f.n && m.accord ? 0.6 * m.accord * (f.n - pub(f)) : 0;
+  const p = Math.max(1, Math.min(10, base + proches + louison));
+  voisins.sort((a, b) => b.s - a.s);
+  // de quoi expliquer la note (fiche › « Pourquoi cette note prédite ? »)
+  return { p, detail: { pub: pub(f), biais: m.biais, proches, louison, accord: m.accord, n: m.notes.length, voisins: voisins.slice(0, 4) } };
+}
+const signe = (x) => (x >= 0 ? "+" : "−") + virg(Math.abs(x));
+function pourquoiPredite(f, pr) {
+  const d = pr.detail;
+  const v = d.voisins.map((x) => `<li><b>${h(x.f.t)}</b>${x.f.a ? ` (${h(x.f.a)})` : ""} : tu lui as mis ${etoiles(x.n) || "vu"}${x.s >= 3 ? ", même réalisateur" : ""}</li>`).join("");
+  return `<details class="pourquoi"><summary>Pourquoi cette note prédite ?</summary>
+    <ol class="calcul">
+      <li>On part de la note du public : <b>${virg(d.pub)}</b>/10 (moyenne IMDb et Letterboxd).</li>
+      <li>Tu notes en général ${Math.abs(d.biais) < 0.15 ? "comme le public" : d.biais > 0 ? "plus haut que le public" : "plus bas que le public"} : <b>${signe(d.biais)}</b>.</li>
+      <li>Les films proches de celui-ci que tu as notés (même réalisateur, genres, mots-clés, acteurs) : <b>${signe(d.proches)}</b>.${v ? `<ul>${v}</ul>` : " Aucun pour l'instant."}</li>
+      ${d.louison ? `<li>Tu notes souvent comme ${h(nomNote().replace(/^Note\s+/, "") || "moi")}, qui lui a mis ${virg(f.n)} : <b>${signe(d.louison)}</b>.</li>` : ""}
+    </ol>
+    <p class="mini">Résultat : <b>${virg(pr.p)}</b>/10, calculé à partir de tes ${d.n} notes. Plus tu notes de films, plus c'est juste.</p></details>`;
 }
 
 /* ------------------------------------------------------------------ visiteur : qui il est, ses envies, ses avis, l'envoi à l'auteur */
 const CLE_ENVIES = "wa_envies", CLE_AVIS = "wa_avis", CLE_POUR = "wa_pour", CLE_ETAT = "wa_etat_envoye";
 W.envies = lireJSON(CLE_ENVIES, {});     // cle → 1 (à voir) ou -1 (reco spéciale retirée par le visiteur)
 W.avis = lireJSON(CLE_AVIS, {});         // cle → petit avis
+const POUR_URL = new URLSearchParams(location.search).get("pour") || "";
 (function retenirLien() {                // le lien perso est retenu : la personne reste reconnue si elle revient par l'adresse simple
-  const p = new URLSearchParams(location.search).get("pour");
-  if (p) poser(CLE_POUR, p);
+  if (POUR_URL && !lire(CLE_JETON)) poser(CLE_POUR, POUR_URL);   // v6 : jamais chez l'éditeur (il teste les liens)
+  if (lire(CLE_JETON)) poser(CLE_POUR, "");
 })();
-const quiEst = () => { const s = lire(CLE_POUR); return s && W.edits.personnes[s] ? s : ""; };
+// l'éditeur ne voit la page d'une personne que par son lien ; l'adresse simple lui montre la liste générale
+const quiEst = () => { const s = lire(CLE_JETON) ? POUR_URL : (POUR_URL || lire(CLE_POUR)); return s && W.edits.personnes[s] ? s : ""; };
 const personne = () => W.edits.personnes[quiEst()] || null;
 const speciaux = () => new Set(personne()?.spe || []);
 const estEnvie = (cle) => W.vus[cle] == null && (W.envies[cle] === 1 || (W.envies[cle] !== -1 && speciaux().has(cle)));
@@ -280,8 +368,8 @@ function carte(f, m) {
     ? `<button class="vu-badge" data-renoter="${h(f.cle)}" aria-label="Changer ta note">${W.vus[f.cle] ? etoiles(W.vus[f.cle]) : "✓ Vu"}</button>`
     : `<button class="vu-btn" data-vu-rapide="${h(f.cle)}" aria-label="J'ai vu ${h(f.t)}" title="Vu">✓</button>`;
   const bas = `<span class="bas-aff">${f.d ? `<span class="duree-aff">${duree(f.d)}</span>` : ""}${envie ? `<span class="envie-aff" title="À voir">${svgIcone("signet", 12)}</span>` : ""}</span>`;
-  const sous = pr ? pr.pq : vu ? "" : [f.a, f.r && f.r[0]].filter(Boolean).join(" · ");
-  return `<article class="carte-film${vu ? " vu" : ""}${spe ? " speciale" : ""}" data-cle="${h(f.cle)}" tabindex="0" aria-label="${h(f.t)}">
+  const sous = vu ? "" : [f.a, f.r && f.r[0]].filter(Boolean).join(" · ");
+  return `<article class="carte-film${vu ? " vu" : ""}${spe ? " speciale" : ""}${(W.sel || new Set()).has(f.cle) ? " choisi" : ""}" data-cle="${h(f.cle)}" tabindex="0" aria-label="${h(f.t)}">
     <div class="affiche">${affiche}${pr ? `<span class="pastille">${virg(pr.p)}</span>` : ""}${coin}${bas}${spe ? `<span class="spe-aff">${svgIcone("etoile", 11)}Pour toi</span>` : (W.nouveaux || {})[f.cle] && !vu ? `<span class="nouveau-aff">Nouveau</span>` : ""}</div>
     <b>${h(f.t)}</b>${sous ? `<span class="pq">${h(sous)}</span>` : ""}</article>`;
 }
@@ -298,10 +386,10 @@ function filtrer(films) {
     const e = ed(f.cle);
     if (F.q && !norm(f.t + " " + (f.to || "") + " " + (f.r || []).join(" ")).includes(norm(F.q))) return false;
     if (F.genre && !(f.g || []).includes(F.genre)) return false;
-    if (F.duree === "court" && !(f.d && f.d < 100)) return false;
-    if (F.duree === "moyen" && !(f.d >= 100 && f.d <= 130)) return false;
-    if (F.duree === "long" && !(f.d > 130)) return false;
-    if (F.note && !((f.n || 0) >= +F.note)) return false;
+    const dmin = minutes(F.dmin), dmax = minutes(F.dmax);
+    if ((dmin || dmax) && !f.d) return false;
+    if (dmin && f.d < dmin) return false;
+    if (dmax && f.d > dmax) return false;
     if (F.tags.length && !F.tags.every((t) => (e.tags || []).includes(t))) return false;          // toutes les étiquettes cochées
     if (F.sans.length && F.sans.some((t) => (e.tw || []).includes(t))) return false;              // aucun avertissement exclu
     if (F.pf.length && !F.pf.some((p) => pfDe(f).includes(p))) return false;                      // sur au moins une plateforme cochée
@@ -311,11 +399,20 @@ function filtrer(films) {
   });
 }
 
+// « 1h40 », « 1 h 40 », « 1:40 », « 100 », « 100 min », « 2h » → minutes (0 si vide ou illisible)
+function minutes(t) {
+  const x = String(t || "").toLowerCase().replace(/\s+/g, "");
+  if (!x) return 0;
+  let m = /^(\d{1,2})[h:](\d{0,2})/.exec(x);
+  if (m) return +m[1] * 60 + (+m[2] || 0);
+  m = /^(\d{2,3})/.exec(x);
+  return m ? +m[1] : 0;
+}
 function trier(films, m) {
   const tri = W.filtres.tri || (m ? "pred" : "pub");
   const cle = {
     pred: (f) => W.vus[f.cle] != null ? -1 : (predire(f, m)?.p ?? pub(f)),
-    moi: (f) => f.n || 0, pub, rang: (f) => -(f.rang ?? 999), duree: (f) => -(f.d || 999),
+    moi: (f) => f.n || 0, pub, duree: (f) => -(f.d || 999), niveau: (f) => -(niveau(f) || 3),
   }[tri] || pub;
   return [...films].sort((a, b) => cle(b) - cle(a));
 }
@@ -325,14 +422,14 @@ function panneauFiltres(films) {
   const tags = [...new Set(films.flatMap((f) => ed(f.cle).tags || []))].sort(tri);
   const tws = [...new Set(films.flatMap((f) => ed(f.cle).tw || []))].sort(tri);
   const presentes = new Set(films.flatMap(pfDe));
-  const pfs = [...PF_PRINCIPALES.map(([n]) => n).filter((n) => presentes.has(n)), ...[...presentes].filter((n) => !PF_PRINCIPALES.some(([p]) => p === n)).sort(tri)];
+  const pfs = PF_PRINCIPALES.map(([n]) => n).filter((n) => presentes.has(n));
   const nb = F.tags.length + F.sans.length + F.pf.length;
   const cases = (vals, attr, coches, tw) => vals.map((v) => `<label class="case-puce"><input type="checkbox" ${attr}="${h(v)}"${coches.includes(v) ? " checked" : ""}>${puce(v, { tw, actif: coches.includes(v) })}</label>`).join("");
   if (!tags.length && !tws.length && !pfs.length) return "";
   return `<details class="panneau-filtres"${F.panneau ? " open" : ""}><summary class="bouton" data-panneau>Filtres${nb ? ` · ${nb}` : ""}</summary>
-    ${tags.length ? `<div class="groupe-f"><span class="etiq">Avec</span><div class="puces">${cases(tags, "data-ftag", F.tags)}</div></div>` : ""}
-    ${tws.length ? `<div class="groupe-f"><span class="etiq">Sans</span><div class="puces">${cases(tws, "data-fsans", F.sans, true)}</div></div>` : ""}
-    ${pfs.length ? `<div class="groupe-f"><span class="etiq">Sur</span><div class="puces">${pfs.map((v) => `<label class="case-puce"><input type="checkbox" data-fpf="${h(v)}"${F.pf.includes(v) ? " checked" : ""}><span class="puce${F.pf.includes(v) ? " actif" : ""}">${h(v)}</span></label>`).join("")}</div></div>` : ""}
+    ${tags.length ? `<div class="groupe-f"><span class="etiq">Mots-clés</span><div class="puces">${cases(tags, "data-ftag", F.tags)}</div></div>` : ""}
+    ${tws.length ? `<div class="groupe-f"><span class="etiq">Sans ces avertissements</span><div class="puces">${cases(tws, "data-fsans", F.sans, true)}</div></div>` : ""}
+    ${pfs.length ? `<div class="groupe-f"><span class="etiq">Sur mes plateformes</span><div class="puces">${pfs.map((v) => `<label class="case-puce"><input type="checkbox" data-fpf="${h(v)}"${F.pf.includes(v) ? " checked" : ""}><span class="puce${F.pf.includes(v) ? " actif" : ""}">${h(v)}</span></label>`).join("")}</div></div>` : ""}
     ${nb ? `<button class="bouton petit" data-effacer-filtres>Tout décocher</button>` : ""}
   </details>`;
 }
@@ -343,9 +440,9 @@ function vueAccueil() {
   let haut = "";
   if (perso) {
     const spe = speciaux();
-    const siens = (perso.films || []).map((c) => W.parCle.get(c)).filter(Boolean).sort((a, b) => spe.has(b.cle) - spe.has(a.cle));
-    haut = `<section class="perso"><h1>${h(perso.salut || "Salut " + perso.nom)}</h1>${perso.mot ? `<p class="mot">${h(perso.mot)}</p>` : ""}
-      ${W.donnees.canal ? `<p class="mini">Tes coches et tes notes sont partagées avec ${h(W.donnees.auteur || "l'auteur de la liste")}.</p>` : ""}</section>
+    const siens = (perso.films || []).map((c) => W.parCle.get(c) || filmProvisoire(c)).filter(Boolean).sort((a, b) => spe.has(b.cle) - spe.has(a.cle));
+    if (!W.catalogue && (perso.films || []).some((c) => !W.parCle.has(c))) chargerCatalogue().then(() => rendre());
+    haut = `<section class="perso"><h1>${h(perso.salut || "Salut " + perso.nom)}</h1>${perso.mot ? `<p class="mot">${h(perso.mot)}</p>` : ""}</section>
       ${siens.length ? `<section class="section"><h2>Pour toi</h2>${grille(siens, m)}</section>` : ""}`;
   }
   const films = filmsGeneraux();
@@ -356,22 +453,19 @@ function vueAccueil() {
   const nbNouveaux = films.filter((f) => (W.nouveaux || {})[f.cle]).length;
   $("#vue").innerHTML = `${haut}
     <section class="section">
-      ${perso ? `<h2>${titre}</h2>` : `<h1 class="titre-page">${titre}</h1><p class="sous">${m ? "Classés selon tes notes." : "Coche ✓ les films vus et note-les : la liste se classera pour toi."}</p>`}
+      ${perso ? `<h2>${titre}</h2>` : `<h1 class="titre-page">${titre}</h1>${m ? "" : `<p class="sous">Coche ✓ les films vus et note-les : la liste se classera pour toi.</p>`}`}
       <div class="filtres">
         <input class="recherche" type="search" placeholder="Titre, réalisateur…" value="${h(F.q)}" data-f="q" aria-label="Rechercher">
         <select data-f="tri" aria-label="Trier">
           ${m ? `<option value="pred"${tri === "pred" ? " selected" : ""}>Pour toi</option>` : ""}
           <option value="pub"${tri === "pub" ? " selected" : ""}>IMDb / Letterboxd</option>
-          <option value="moi"${tri === "moi" ? " selected" : ""}>Ma note</option>
-          <option value="rang"${tri === "rang" ? " selected" : ""}>Ordre de la liste</option>
+          <option value="moi"${tri === "moi" ? " selected" : ""}>${h(nomNote())}</option>
+          <option value="niveau"${tri === "niveau" ? " selected" : ""}>Plus accessibles</option>
           <option value="duree"${tri === "duree" ? " selected" : ""}>Plus courts</option>
         </select>
         <select data-f="genre" aria-label="Genre"><option value="">Genres</option>${genres.map((g) => `<option${g === F.genre ? " selected" : ""}>${h(g)}</option>`).join("")}</select>
-        <select data-f="duree" aria-label="Durée">
-          <option value="">Durée</option><option value="court"${F.duree === "court" ? " selected" : ""}>&lt; 1 h 40</option>
-          <option value="moyen"${F.duree === "moyen" ? " selected" : ""}>1 h 40 – 2 h 10</option><option value="long"${F.duree === "long" ? " selected" : ""}>&gt; 2 h 10</option></select>
-        <select data-f="niveau" aria-label="Niveau cinéphile"><option value="">Niveau</option>${[2, 3, 4].map((n) => `<option value="${n}"${+F.niveau === n ? " selected" : ""}>Jusqu'à : ${NIVEAUX[n].toLowerCase()}</option>`).join("")}</select>
-        <select data-f="note" aria-label="Ma note"><option value="">Ma note</option>${[9, 8, 7].map((n) => `<option value="${n}"${+F.note === n ? " selected" : ""}>${n}+</option>`).join("")}</select>
+        <span class="fourchette" title="Durée : par exemple 1h40 et 1h50"><span>Durée</span><input data-fd="dmin" inputmode="text" placeholder="1h30" value="${h(F.dmin || "")}" aria-label="Durée minimum"><span>à</span><input data-fd="dmax" inputmode="text" placeholder="2h" value="${h(F.dmax || "")}" aria-label="Durée maximum"></span>
+        <select data-f="niveau" aria-label="Exigence"><option value="">Exigence</option>${[1, 2, 3, 4].map((n) => `<option value="${n}"${+F.niveau === n ? " selected" : ""}>Jusqu'à : ${NIVEAUX[n].toLowerCase()}</option>`).join("")}</select>
         <button class="puce${F.masquerVus ? " actif" : ""}" data-f="masquerVus">Masquer vus</button>
       </div>
       ${nbNouveaux ? `<p class="mini">${nbNouveaux} nouveau${nbNouveaux > 1 ? "x" : ""} depuis ta dernière visite.</p>` : ""}
@@ -397,11 +491,11 @@ function fermerNoteur() { const z = $("#noteur"); z.hidden = true; z.innerHTML =
 
 /* ------------------------------------------------------------------ fiche */
 function ouvrirFiche(cle, edition) {
-  const f = W.parCle.get(cle);
+  const f = W.parCle.get(cle) || filmProvisoire(cle);
   if (!f) return;
   const e = ed(cle), m = modele(), vu = W.vus[cle], pr = vu == null ? predire(f, m) : null;
   const slug = quiEst(), motPerso = slug && (e.mots || {})[slug], spe = speciaux().has(cle);
-  const pf = (f.pf || []).map((p) => p.l ? `<img src="${IMG}w92${h(p.l)}" alt="${h(p.n)}" title="${h(p.n)}">` : `<span class="puce">${h(p.n)}</span>`).join("");
+  const pf = pfPrincipales(f).map((p) => p.l ? `<img src="${IMG}w92${h(p.l)}" alt="${h(p.n)}" title="${h(p.n)}">` : `<span class="puce">${h(p.n)}</span>`).join("");
   const id = cle.split(":")[1], film = cle.startsWith("m:");
   const liens = [
     f.ba && `<a class="bouton petit" href="https://www.youtube.com/watch?v=${h(f.ba)}" target="_blank" rel="noopener">▶ Bande-annonce</a>`,
@@ -409,15 +503,15 @@ function ouvrirFiche(cle, edition) {
     f.im && `<a class="bouton petit lien-logo" href="https://www.imdb.com/title/${h(f.im)}/" target="_blank" rel="noopener">${LOGO_IMDB}</a>`,
   ].filter(Boolean).join("");
   const notes = [
-    f.n && `<span class="note-src">Moi <b>${virg(f.n)}</b><span class="sur">/10</span></span>`,
-    pr && `<span class="note-src">Pour toi <b>${virg(pr.p)}</b><span class="sur">/10</span> <span class="mini">${h(pr.pq)}</span></span>`,
+    pr && `<span class="note-src">Note prédite <b>${virg(pr.p)}</b><span class="sur">/10</span></span>`,
+    f.n && `<span class="note-src">${h(nomNote())} <b>${virg(f.n)}</b><span class="sur">/10</span></span>`,
     f.ni && `<span class="note-src">${LOGO_IMDB}<b>${virg(f.ni)}</b><span class="sur">/10</span></span>`,
     f.nl && `<span class="note-src">${LOGO_LB}<b>${virg(f.nl, 2)}</b><span class="sur">/5</span></span>`,
   ].filter(Boolean).join("");
   const liste = (a) => (a || []).map((x) => `<li>${h(x)}</li>`).join("");
   $("#fenetre").innerHTML = `<article class="fiche" role="dialog" aria-modal="true" aria-label="${h(f.t)}">
     <button class="fermer" data-fermer aria-label="Fermer">×</button>
-    <div class="fiche-fond" style="${f.b ? `background-image:url('${IMG}w1280${h(f.b)}')` : ""}"></div>
+    <div class="fiche-fond">${f.b ? `<img src="${IMG}w1280${h(f.b)}" alt="" crossorigin="anonymous" data-cadrer>` : ""}</div>
     <div class="fiche-corps">
       <div class="affiche">${f.p ? `<img src="${IMG}w342${h(f.p)}" alt="">` : `<div class="sans">${h(f.t)}</div>`}</div>
       <div>
@@ -436,7 +530,7 @@ function ouvrirFiche(cle, edition) {
           <div><h3>Points négatifs</h3><ul>${liste(e.contre)}</ul></div></div>` : ""}
         ${editeurActif() ? `<p><button class="bouton petit" data-editer-fiche>✎ Modifier (messages, points forts…)</button></p>` : ""}`}
         ${f.s ? `<p class="sous" style="margin:10px 0">${h(f.s)}</p>` : ""}
-        ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => puce(t, { tw: true })).join("")}</div></div>` : ""}
+        ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>${svgIcone("attention")}Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => puce(t, { tw: true })).join("")}</div></div>` : ""}
         ${pf ? `<div class="fournisseurs" style="margin-top:14px"><span class="mini">Sur</span>${pf}</div>` : ""}
         <div class="actions-fiche">${liens}</div>
         <div class="actions-fiche">
@@ -445,6 +539,7 @@ function ouvrirFiche(cle, edition) {
             : `<button class="bouton petit${estEnvie(cle) ? " actif" : ""}" data-envie>${svgIcone("signet", 14)}${estEnvie(cle) ? "À voir ✓" : "À voir"}</button>`}
         </div>
         ${vu != null ? `<input class="champ" data-avis="${h(cle)}" placeholder="Un petit avis ? (facultatif)" maxlength="280" value="${h(W.avis[cle] || "")}">` : ""}
+        ${pr ? pourquoiPredite(f, pr) : ""}
       </div>
     </div></article>`;
   $("#fenetre").hidden = false;
@@ -550,48 +645,123 @@ function lireCode(code) {
   return r;
 }
 
-/* ------------------------------------------------------------------ aide et bienvenue */
+/* ------------------------------------------------------------------ aide et bienvenue
+   v6 : l'aide tient en une page courte, avec des onglets pour le détail (mots-clés, avertissements, note prédite).
+   Les textes se changent en mode éditeur ; « ![légende]() » réserve la place d'une capture d'écran, à ajouter depuis
+   la page Aide en mode éditeur (invisible pour les visiteurs tant qu'elle est vide). */
 const ETAPES = `<div class="etapes">
-  <div><i>1</i><span>Ouvre un film pour voir pourquoi je le conseille, où le regarder et sa bande-annonce.</span></div>
-  <div><i>2</i><span>Coche ceux que tu as vus et note-les en étoiles. Ou importe ton historique Letterboxd ou IMDb depuis « Mes films ».</span></div>
-  <div><i>3</i><span>Dès trois notes, la liste se classe pour toi : le chiffre sur l'affiche, c'est la note que tu devrais lui donner.</span></div>
+  <div><i>1</i><span>Ce sont les films que je conseille. Filtre-les par mots-clés, avertissements, plateformes, durée ou exigence.</span></div>
+  <div><i>2</i><span>Coche ✓ ceux que tu as vus et note-les (ou importe tes notes Letterboxd, IMDb).</span></div>
+  <div><i>3</i><span>Dès trois notes, chaque film affiche ta note prédite : la liste se classe pour toi.</span></div>
   </div>`;
-const AIDE_DEFAUT = `# Comment ça marche
-1. Ouvre un film pour voir pourquoi je le conseille, où le regarder et sa bande-annonce.
-2. Coche ceux que tu as vus et note-les en étoiles. Ou importe ton historique Letterboxd ou IMDb depuis « Mes films ».
-3. Dès trois notes, la liste se classe pour toi : le chiffre sur l'affiche, c'est la note que tu devrais lui donner.
+const AIDE_DEFAUT = `Bienvenue ! Ce site, c'est la liste des films que je vous recommande. Tout est expliqué ici en bref ; les onglets au-dessus donnent le détail (mots-clés, avertissements, note prédite).
 
-# Cocher, noter, mettre de côté
-Touche ✓ sur une affiche quand tu as vu un film : un petit menu s'ouvre pour le noter et dire un mot. « À voir » sur une fiche le met de côté dans « Mes films ».
+# Trouver un film
+Dans l'onglet **Films**, il y a tous les films que je vous conseille. Vous pouvez les filtrer avec les **mots-clés** que j'ai moi-même choisis (l'onglet Mots-clés explique chacun).
+![Les filtres]()
+Vous pouvez aussi écarter les films qui ont des **avertissements** (trigger warnings) qui vous gênent, et ne garder que les films disponibles sur **vos plateformes** de streaming.
+![Les avertissements]()
+Vous pouvez chercher un film, trier la liste selon les notes **IMDb** et **Letterboxd** (des notes données par énormément de monde), ou selon **NOM_NOTE**, pour voir mes préférés en premier. Le filtre **Durée** accepte une fourchette : si vous avez entre 1h40 et 1h50, écrivez-la.
 
-# Tes données
-Tes notes restent dans ce navigateur. Si tu es arrivé par un lien à ton nom, tes coches, notes et petits avis sont aussi envoyés à l'auteur de la liste, et à personne d'autre. Pour les retrouver sur un autre appareil, copie ton code dans « Mes films » et colle-le de l'autre côté.
+# L'exigence
+Certains films de la liste sont plus exigeants, plus « cinéphiles », donc moins faits pour tout le monde. L'**exigence** va de **grand public** à **pour cinéphiles confirmés**, en passant par **facile d'accès**, **un peu exigeant** et **pour cinéphiles**. Pratique si vous ne voulez pas d'un film d'auteur un peu long où il ne se passe pas grand-chose, ou au contraire si vous en avez envie.
 
-# Exporter depuis Letterboxd ou IMDb
+# Noter les films que vous avez vus
+Touchez la **coche ✓** sur une affiche, ou mettez directement une note. Si vous êtes arrivés par un lien à votre nom, les films que vous voyez et notez m'arrivent en notification : j'aime bien savoir ce que vous avez vu, pour en parler avec vous.
+Dès trois notes, une **note prédite** apparaît sur chaque film : la note que vous devriez lui donner, d'après les films que vous avez déjà notés. La liste se classe alors pour vous (l'onglet Note prédite explique le calcul).
+
+# La fiche d'un film
+En touchant un film, vous avez les infos classiques (année, réalisateur, durée, genres), son **exigence**, la **note prédite**, **NOM_NOTE**, la note **IMDb** sur 10 et la note **Letterboxd** sur 5, et un synopsis.
+Vous y trouvez aussi les **mots-clés** que j'ai mis, **mon avis** (pourquoi je le conseille), ses **points forts** et ses **points négatifs**, les **avertissements**, la **bande-annonce** et les pages **IMDb** et **Letterboxd**. « À voir » le met de côté dans vos films à voir.
+![Une fiche de film]()
+
+# Mes films
+L'onglet **Mes films** garde vos films à voir et vos films vus. Si vous avez un compte **Letterboxd** ou **IMDb**, importez-y vos notes d'un coup plutôt que de tout cocher à la main.
 **Letterboxd** : Réglages › Données › Exporter tes données (fichier .zip, à importer tel quel).
-**IMDb** : Tes notes › ⋯ › Exporter (fichier .csv).`;
-function miniMarkdown(t) {            // # titre, paragraphes, **gras**, [texte](lien)
+**IMDb** : Tes notes › ⋯ › Exporter (fichier .csv).
+Vos notes restent dans ce navigateur. Pour les retrouver sur un autre appareil, copiez votre code dans « Mes films » et collez-le de l'autre côté.
+
+J'espère que vous trouverez dans cette liste des films qui vous plairont beaucoup. Bon film !`;
+const AIDE_PRED = `# Comment se calcule la note prédite
+Elle part de la **note du public** (moyenne d'IMDb et de Letterboxd, ramenée sur 10).
+Puis elle tient compte de **ta façon de noter** : si tu notes en général plus haut, ou plus bas, que le public, la note suit.
+Ensuite, elle regarde **les films proches** que tu as notés : même réalisateur, mêmes genres, mêmes mots-clés, mêmes acteurs. Si tu as adoré les films proches, la note monte ; si tu ne les as pas aimés, elle descend.
+Enfin, si tu notes souvent comme moi, **ma note** compte un peu.
+
+# Bon à savoir
+Il faut au moins trois notes pour qu'elle apparaisse, et plus tu notes de films, plus elle est juste.
+Sur chaque fiche, « Pourquoi cette note prédite ? » détaille le calcul pour ce film-là.
+Tout se calcule dans ton navigateur : tes notes ne partent nulle part pour ça.`;
+const AIDE_TW = `Les avertissements (trigger warnings) signalent ce qui peut heurter : violence, suicide, agression… Ils se lisent sur chaque fiche (ils sont repliés, pour ne rien dévoiler) et le filtre « Sans ces avertissements » cache les films concernés.
+**Attention :** il se peut que j'en oublie. J'essaie d'être le plus complet possible pour vous éviter une mauvaise surprise, mais n'hésitez pas à vérifier sur d'autres sources (par exemple doesthedogdie.com) si un sujet vous touche particulièrement.`;
+const texteAide = () => (W.edits.aide || AIDE_DEFAUT).replaceAll("NOM_NOTE", nomNote());
+function miniMarkdown(t) {            // # titre, paragraphes, **gras**, [texte](lien), ![légende](image)
+  const img = (alt, src) => src
+    ? `<figure class="aide-img"><img src="${h(src)}" alt="${h(alt)}" loading="lazy">${alt ? `<figcaption>${h(alt)}</figcaption>` : ""}</figure>`
+    : editeurActif() ? `<button class="aide-place" data-aide-image="${h(alt)}">${svgIcone("camera", 18)}Ajouter la capture : ${h(alt)}</button>` : "";
   const enLigne = (x) => h(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a class="lien" href="$2" target="_blank" rel="noopener">$1</a>');
-  return String(t || "").split(/\n\s*\n/).map((bloc) => bloc.split("\n").map((l) => l.startsWith("# ")
-    ? `</p><h2 class="aide-h">${enLigne(l.slice(2))}</h2><p class="sous">` : enLigne(l)).join("<br>"))
-    .map((b) => `<p class="sous">${b}</p>`).join("").replace(/<p class="sous"><\/p>/g, "").replace(/<br><\/p>/g, "</p>").replace(/<p class="sous"><br>/g, '<p class="sous">');
+  return String(t || "").split(/\n\s*\n/).map((bloc) => bloc.split("\n").map((l) => {
+    const im = /^!\[([^\]]*)\]\(([^)\s]*)\)\s*$/.exec(l.trim());
+    if (im) return `</p>${img(im[1], im[2])}<p class="sous">`;
+    return l.startsWith("# ") ? `</p><h2 class="aide-h">${enLigne(l.slice(2))}</h2><p class="sous">` : enLigne(l);
+  }).join("<br>"))
+    .map((b) => `<p class="sous">${b}</p>`).join("").replace(/<br><\/p>/g, "</p>").replace(/<\/p><br>/g, "</p>").replace(/<p class="sous"><br>/g, '<p class="sous">').replace(/<p class="sous"><\/p>/g, "");
 }
-function vueAide() {
+function vueAide(params) {
+  const o = params?.get("o") || "aide";
+  const onglets = [["aide", "En bref"], ["mots", "Mots-clés"], ["tw", "Avertissements"], ["pred", "Note prédite"]];
+  const nav = `<div class="filtres onglets-aide">${onglets.map(([k, l]) => `<a class="puce${o === k ? " actif" : ""}" href="#/aide?o=${k}">${l}</a>`).join("")}</div>`;
+  const utilises = (k) => [...new Set(Object.values(W.edits.films).flatMap((x) => x[k] || []))];
+  const definitions = (vals, tw) => `<div class="definitions">${vals.map((t) => `<div class="def">${puce(t, { tw })}<p>${h(descDe(t) || (tw ? "" : "Pas encore d'explication."))}</p>
+      ${!tw && DERANGEANTS.has(norm(t)) ? `<p class="panneau-texte">${svgIcone("attention", 14)}Ces films peuvent être plus dérangeants que les autres, souvent plus expérimentaux.</p>` : ""}</div>`).join("")}</div>`;
+  let corps;
+  if (o === "mots") {
+    const vals = [...new Set([...propTags(), ...utilises("tags")])];
+    corps = `<p class="sous">Chaque film porte quelques mots-clés, choisis à la main. Touche-les dans le panneau Filtres pour ne garder que les films qui les ont tous.</p>${definitions(vals, false)}`;
+  } else if (o === "tw") {
+    const vals = [...new Set([...propTw(), ...utilises("tw")])];
+    corps = `<div class="aide-texte">${miniMarkdown(W.edits.aideTw || AIDE_TW)}</div>${definitions(vals, true)}`;
+  } else if (o === "pred") {
+    corps = `<div class="aide-texte">${miniMarkdown(W.edits.aidePred || AIDE_PRED)}</div>`;
+  } else corps = `<div class="aide-texte">${miniMarkdown(texteAide())}</div>`;
   $("#vue").innerHTML = `<div class="accueil-intro" style="margin-top:0">
-    <h1 class="titre-page">Aide</h1>
-    <div class="aide-texte">${miniMarkdown(W.edits.aide || AIDE_DEFAUT)}</div>
-    ${editeurActif() ? `<p><a class="bouton petit" href="#/editeur?o=reglages">✎ Modifier l'aide</a></p>` : ""}
+    <h1 class="titre-page">Aide</h1>${nav}${corps}
+    ${editeurActif() ? `<p><a class="bouton petit" href="#/editeur?o=reglages">✎ Modifier les textes</a></p>` : ""}
     <p class="mini" style="margin-top:40px">Liste mise à jour le ${h(W.donnees.maj || "—")} · <a href="#/editeur">Mode éditeur</a></p></div>`;
 }
+// mode éditeur : une capture d'écran pour l'aide, réduite puis enregistrée dans le dépôt (data/aide/…)
+async function ajouterImageAide(legende) {
+  const choix = document.createElement("input");
+  choix.type = "file"; choix.accept = "image/*";
+  choix.onchange = async () => {
+    const fichier = choix.files[0]; if (!fichier) return;
+    try {
+      toast("Envoi de l'image…");
+      const bmp = await createImageBitmap(fichier);
+      const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", 0.86);
+      const chemin = `data/aide/${slugifier(legende) || "image"}-${Date.now().toString(36)}.jpg`;
+      await api("PUT", "/contents/" + chemin, { message: "Weather Advice : image de l'aide", content: url.split(",")[1] });
+      const lien = `https://raw.githubusercontent.com/${depot()}/HEAD/${chemin}`;
+      const champ = ["aide", "aideTw", "aidePred"].find((k) => (k === "aide" ? texteBrutAide() : W.edits[k] || "").includes(`![${legende}]()`)) || "aide";
+      const base = champ === "aide" ? texteBrutAide() : W.edits[champ];
+      W.edits[champ] = base.replace(`![${legende}]()`, `![${legende}](${lien})`);
+      await enregistrer();
+    } catch (e) { toast("Image non envoyée : " + e.message); }
+  };
+  choix.click();
+}
+const texteBrutAide = () => W.edits.aide || AIDE_DEFAUT;
 function bienvenue() {
   $("#fenetre").innerHTML = `<article class="fiche accueil-intro" style="padding:26px 24px" role="dialog" aria-modal="true">
-    <img src="icones/logo.svg" alt="">
+    <img src="icones/logo.svg" alt="" class="logo-bienvenue">
     <h1 class="titre-page">Weather Advice</h1>
-    <p class="sous">${h(W.donnees.auteur ? "Les films que " + W.donnees.auteur + " conseille" : "Des films conseillés")}, et la note que tu devrais leur donner.</p>
+    <p class="sous">${h(W.donnees.auteur ? "Les films que " + W.donnees.auteur + " vous recommande" : "Des films recommandés")}, et la note que tu devrais leur donner.</p>
     ${ETAPES}
-    <button class="bouton plein" data-bienvenue>Voir les films</button>
-    <p class="mini" style="margin-top:12px">Cette explication reste dans l'onglet Aide.</p></article>`;
+    <div class="actions-fiche"><button class="bouton plein" data-bienvenue>Voir les films</button><a class="bouton" href="#/aide" data-bienvenue>Toute l'aide</a></div></article>`;
   $("#fenetre").hidden = false;
 }
 
@@ -625,7 +795,7 @@ async function connecterEditeur() {
     if (!/introuvable/.test(e.message)) throw e;
     W.sha = "";                                   // pas encore de fichier : il sera créé au premier enregistrement
   }
-  if (!W.catalogue) W.catalogue = await fetch("data/catalogue.json?t=" + Date.now()).then((x) => x.ok ? x.json() : []).catch(() => []);
+  await chargerCatalogue();
 }
 async function enregistrer() {
   W.edits.maj = new Date().toISOString().slice(0, 10);
@@ -633,7 +803,7 @@ async function enregistrer() {
     message: "Weather Advice : modifications", content: b64(JSON.stringify(W.edits, null, 1)), sha: W.sha || undefined,
   });
   W.sha = r.content.sha; W.modifie = false;
-  toast("Enregistré · en ligne d'ici une minute");
+  toast("Enregistré");
   rendre();
 }
 
@@ -669,7 +839,8 @@ function vueEditeur(params) {
   const films = W.donnees.films.filter((f) => !f.hors && (!q || norm(f.t).includes(q)));
   $("#vue").innerHTML = nav + `<h1 class="titre-page">Films de la liste</h1>
     <div class="filtres"><input class="recherche" data-q-editeur placeholder="Chercher" value="${h(params.get("q") || "")}"></div>
-    ${films.map((f) => { const e = ed(f.cle); return `<div class="ligne-edit">${f.p ? `<img src="${IMG}w92${h(f.p)}" alt="">` : "<span></span>"}
+    <p class="mini">Ctrl + clic (ou Maj + clic pour une plage) pour choisir plusieurs films et les modifier d'un coup.</p>
+    ${films.map((f) => { const e = ed(f.cle); return `<div class="ligne-edit${(W.sel || new Set()).has(f.cle) ? " choisi" : ""}" data-sel="${h(f.cle)}">${f.p ? `<img src="${IMG}w92${h(f.p)}" alt="">` : "<span></span>"}
       <div><b>${h(f.t)}</b> <span class="mini">${h(f.a || "")}</span><div class="mini">${[...(e.tags || []), ...(e.tw || []).map((t) => "⚠ " + t)].map(h).join(", ") || "—"}</div></div>
       <a class="bouton petit" href="#/editeur?film=${encodeURIComponent(f.cle)}">Modifier</a></div>`; }).join("")}` + barre;
 }
@@ -723,16 +894,22 @@ function editeurReglages() {
       <details class="choix-icone"><summary class="icone-btn" aria-label="Icône">${st.i ? svgIcone(st.i, 16) : "<span class=\"mini\">icône</span>"}</summary>
         <div class="grille-icones"><button data-icone="" class="${st.i ? "" : "choisie"}" aria-label="Sans icône">∅</button>${Object.keys(ICONES).map((i) => `<button data-icone="${i}" class="${st.i === i ? "choisie" : ""}" aria-label="${i}" title="${i}">${svgIcone(i, 18)}</button>`).join("")}</div></details>
       ${prop ? `<button class="icone-btn" data-prop-suppr="${h(v)}" title="Ne plus proposer" aria-label="Ne plus proposer ${h(v)}">×</button>` : `<span class="mini">posée</span>`}
+      <input class="champ desc-champ" data-desc="${h(v)}" placeholder="Explication (page Aide)" value="${h(descDe(v))}">
     </div>`;
   };
   const liste = (k, vals) => `<div class="styles" data-prop="${k}">${[...new Set([...vals, ...utilisees(k === "propTw" ? "tw" : "tags")])].map((v) => ligne(k, v)).join("")}
     <input class="champ" style="width:200px;min-height:34px;padding:4px 10px;margin-top:8px" placeholder="+ ajouter" data-prop-ajout="${k}"></div>`;
   return `<h1 class="titre-page">Réglages</h1>
-    <label class="etiq">Étiquettes · couleur et icône</label>${liste("propTags", propTags())}
-    <label class="etiq">Avertissements · couleur et icône</label>${liste("propTw", propTw())}
-    <label class="etiq" for="aide">Page Aide</label>
-    <textarea class="champ" id="aide" data-aide style="min-height:260px">${h(W.edits.aide ?? AIDE_DEFAUT)}</textarea>
-    <p class="mini"># Titre · une ligne vide entre deux paragraphes · **gras** · [texte](lien). Vide = texte d'origine.</p>`;
+    <label class="etiq" for="nomnote">Nom de ta note sur les fiches</label><input class="champ" id="nomnote" data-nomnote value="${h(nomNote())}" style="max-width:280px">
+    <label class="etiq">Mots-clés · couleur, icône et explication</label>${liste("propTags", propTags())}
+    <label class="etiq">Avertissements · icône et explication</label>${liste("propTw", propTw())}
+    <label class="etiq" for="aide">Aide › En bref</label>
+    <textarea class="champ" id="aide" data-aide="aide" style="min-height:300px">${h(W.edits.aide ?? AIDE_DEFAUT)}</textarea>
+    <label class="etiq" for="aidetw">Aide › Avertissements (texte d'introduction)</label>
+    <textarea class="champ" id="aidetw" data-aide="aideTw" style="min-height:120px">${h(W.edits.aideTw ?? AIDE_TW)}</textarea>
+    <label class="etiq" for="aidepred">Aide › Note prédite</label>
+    <textarea class="champ" id="aidepred" data-aide="aidePred" style="min-height:160px">${h(W.edits.aidePred ?? AIDE_PRED)}</textarea>
+    <p class="mini"># Titre · une ligne vide entre deux paragraphes · **gras** · [texte](lien) · ![légende]() réserve une capture d'écran, à ajouter depuis la page Aide · NOM_NOTE = le nom de ta note. Vide = texte d'origine.</p>`;
 }
 
 function editeurPersonne(slug) {
@@ -762,6 +939,58 @@ const editFilm = (cle) => (W.edits.films[cle] ||= {});
 const slugifier = (s) => norm(s).slice(0, 24) || "ami";
 function lienPersonne(slug) { return location.origin + location.pathname + "?pour=" + encodeURIComponent(slug); }
 
+/* ------------------------------------------------------------------ sélection de plusieurs films (mode éditeur) */
+let dernierChoisi = null;
+// Maj + clic ne surligne pas le texte de la page
+document.addEventListener("mousedown", (ev) => { if (editeurActif() && (ev.shiftKey || ev.ctrlKey || ev.metaKey) && ev.target.closest("[data-sel], .carte-film")) ev.preventDefault(); });
+function choisirFilm(el, plage) {
+  W.sel ||= new Set();
+  const cle = el.dataset.sel || el.dataset.cle;
+  const tous = $$("[data-sel], .carte-film").map((x) => x.dataset.sel || x.dataset.cle);
+  if (plage && dernierChoisi && tous.includes(dernierChoisi)) {
+    const [a, b] = [tous.indexOf(dernierChoisi), tous.indexOf(cle)].sort((x, y) => x - y);
+    tous.slice(a, b + 1).forEach((c) => W.sel.add(c));
+  } else if (W.sel.has(cle)) W.sel.delete(cle); else W.sel.add(cle);
+  dernierChoisi = cle;
+  $$("[data-sel], .carte-film").forEach((x) => x.classList.toggle("choisi", W.sel.has(x.dataset.sel || x.dataset.cle)));
+  barreSelection();
+}
+function barreSelection() {
+  let b = $("#barre-sel");
+  const n = (W.sel || new Set()).size;
+  if (!n) { b?.remove(); return; }
+  if (!b) { b = document.createElement("div"); b.id = "barre-sel"; document.body.appendChild(b); }
+  const opts = (vals) => vals.map((v) => `<option value="${h(v)}">${h(v)}</option>`).join("");
+  const ps = Object.entries(W.edits.personnes);
+  b.innerHTML = `<b>${n} film${n > 1 ? "s" : ""}</b>
+    <select data-sel-champ="tags"><option value="">+ / − mot-clé</option>${opts(propTags())}</select>
+    <select data-sel-champ="tw"><option value="">+ / − avertissement</option>${opts(propTw())}</select>
+    <select data-sel-champ="ci"><option value="">Exigence</option>${[1, 2, 3, 4, 5].map((i) => `<option value="${i}">${i} · ${NIVEAUX[i]}</option>`).join("")}<option value="0">Revenir au calcul</option></select>
+    ${ps.length ? `<select data-sel-champ="pour"><option value="">Pour…</option>${ps.map(([sl, p]) => `<option value="${h(sl)}">${h(p.nom)}</option>`).join("")}</select>` : ""}
+    <button class="bouton plein petit" data-enregistrer${W.modifie ? "" : " disabled"}>Enregistrer</button><span class="mini">${W.modifie ? "non enregistré" : ""}</span>
+    <button class="bouton petit" data-sel-action="vider">Désélectionner</button>`;
+}
+function appliquerSelection(champ, v) {
+  const cles = [...(W.sel || [])];
+  if (!v || !cles.length) return;
+  if (champ === "ci") cles.forEach((c) => { const e = editFilm(c); if (+v) e.ci = +v; else delete e.ci; });
+  else if (champ === "pour") {
+    const p = W.edits.personnes[v], tous = cles.every((c) => (p.films || []).includes(c));
+    p.films = tous ? (p.films || []).filter((c) => !cles.includes(c)) : [...new Set([...(p.films || []), ...cles])];
+    if (tous) p.spe = (p.spe || []).filter((c) => !cles.includes(c));
+    toast(`${tous ? "Retirés de" : "Ajoutés à"} la page de ${p.nom}`);
+  } else {
+    const tous = cles.every((c) => (ed(c)[champ] || []).includes(v));    // tous l'ont déjà : on l'enlève à tous
+    cles.forEach((c) => { const e = editFilm(c); e[champ] = tous ? (e[champ] || []).filter((x) => x !== v) : [...new Set([...(e[champ] || []), v])]; });
+    toast(`${v} : ${tous ? "retiré de" : "ajouté à"} ${cles.length} film${cles.length > 1 ? "s" : ""}`);
+  }
+  W.modifie = true;
+  barreSelection();
+}
+function agirSelection(a) {
+  if (a === "vider") { W.sel = new Set(); dernierChoisi = null; $$(".choisi").forEach((x) => x.classList.remove("choisi")); barreSelection(); }
+}
+
 /* ------------------------------------------------------------------ routeur et événements */
 function rendre() {
   const [chemin, qs] = (location.hash.slice(1) || "/").split("?");
@@ -769,9 +998,10 @@ function rendre() {
   const page = chemin.replace(/^\//, "") || "accueil";
   $$("#nav a").forEach((a) => a.classList.toggle("actif", a.dataset.nav === page));
   if (page === "vus") vueVus(params);
-  else if (page === "aide") vueAide();
+  else if (page === "aide") vueAide(params);
   else if (page === "editeur") vueEditeur(params);
   else vueAccueil();
+  if (typeof barreSelection === "function") barreSelection();
 }
 
 document.addEventListener("click", async (ev) => {
@@ -801,6 +1031,13 @@ document.addEventListener("click", async (ev) => {
   if (t.matches("[data-effacer-filtres]")) { Object.assign(W.filtres, { tags: [], sans: [], pf: [] }); return rendre(); }
   if (t.matches("[data-panneau]")) { W.filtres.panneau = !t.parentElement.open; return; }
   if (t.matches("[data-bienvenue]")) { poser(CLE_BIENVENUE, "1"); fen.hidden = true; fen.innerHTML = ""; return; }
+  if (t.matches("[data-aide-image]")) return ajouterImageAide(t.dataset.aideImage);
+  // v6 : mode éditeur, Ctrl (ou Cmd) + clic choisit un film, Maj + clic toute une plage ; une barre agit sur tous
+  if (editeurActif() && (ev.ctrlKey || ev.metaKey || ev.shiftKey) && t.closest("[data-sel], .carte-film")) {
+    ev.preventDefault();
+    return choisirFilm(t.closest("[data-sel], .carte-film"), ev.shiftKey);
+  }
+  if (t.matches("[data-sel-action]")) return agirSelection(t.dataset.selAction);
   if (t.matches(".carte-film") && !location.hash.startsWith("#/editeur")) return ouvrirFiche(t.dataset.cle);
   if (t.matches("[data-tw]")) { t.nextElementSibling.hidden = !t.nextElementSibling.hidden; return; }
   if (t.matches("[data-etoile]")) { const cle = fen.dataset.cle; noter(cle, noteDuClic(ev, t)); return ouvrirFiche(cle); }
@@ -923,7 +1160,20 @@ document.addEventListener("input", (ev) => {
     if (!t.value.trim()) delete e.mots[sl];
     marquer();
   }
-  if (t.matches("[data-aide]")) { W.edits.aide = t.value.trim() === AIDE_DEFAUT.trim() || !t.value.trim() ? null : t.value; marquer(); }
+  if (t.matches("[data-aide]")) {
+    const k = t.dataset.aide, def = { aide: AIDE_DEFAUT, aideTw: AIDE_TW, aidePred: AIDE_PRED }[k];
+    W.edits[k] = t.value.trim() === def.trim() || !t.value.trim() ? null : t.value; marquer();
+  }
+  if (t.matches("[data-nomnote]")) { W.edits.nomNote = t.value.trim() && t.value.trim() !== "Note Louison" ? t.value.trim() : null; marquer(); }
+  if (t.matches("[data-desc]")) {
+    const v = t.dataset.desc; W.edits.desc = { ...(W.edits.desc || {}), [v]: t.value };
+    if (t.value === ((Object.entries(DESC_DEFAUT).find(([x]) => norm(x) === norm(v)) || [, ""])[1])) delete W.edits.desc[v];
+    marquer();
+  }
+  if (t.matches("[data-fd]")) {
+    W.filtres[t.dataset.fd] = t.value; clearTimeout(attente);
+    attente = setTimeout(() => { const m = modele(); $("#resultats").innerHTML = grille(trier(filtrer(filmsGeneraux()), m), m); }, 250);
+  }
   if (t.matches("[data-pchamp]")) { W.edits.personnes[t.closest("[data-edit-personne]").dataset.editPersonne][t.dataset.pchamp] = t.value; marquer(); }
 });
 document.addEventListener("change", (ev) => {
@@ -956,9 +1206,23 @@ document.addEventListener("change", (ev) => {
     marquer(); rendre();
   }
   if (t.matches("select[data-f]")) { W.filtres[t.dataset.f] = t.value; rendre(); }
+  if (t.matches("[data-sel-champ]")) { appliquerSelection(t.dataset.selChamp, t.value); t.value = ""; return; }
   if (t.matches("[data-import]") && t.files[0]) importer(t.files[0], t.dataset.import).catch(() => toast("Fichier illisible"));
 });
-window.addEventListener("hashchange", rendre);
+window.addEventListener("hashchange", () => { rendre(); barreSelection(); });
+document.addEventListener("load", (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.matches("[data-cadrer]")) return;
+  try { const p = pointFort(img); img.style.objectPosition = `${p.x}% ${p.y}%`; } catch { img.style.objectPosition = "50% 30%"; }
+}, true);
+// de retour sur le site après un moment : on relit les données (un film ajouté entre-temps apparaît sans recharger)
+let cacheLe = 0;
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden) { cacheLe = Date.now(); return; }
+  if (Date.now() - cacheLe < 60000 || W.modifie || !$("#fenetre").hidden) return;
+  await charger().catch(() => {});
+  rendre();
+});
 window.addEventListener("beforeunload", (ev) => { if (W.modifie) { ev.preventDefault(); ev.returnValue = ""; } });
 
 (async function demarrer() {
@@ -970,3 +1234,34 @@ window.addEventListener("beforeunload", (ev) => { if (W.modifie) { ev.preventDef
   if (lire(CLE_ETAT) !== new Date().toISOString().slice(0, 10)) envoyerEtat(4000);
   if (!lire(CLE_BIENVENUE) && !location.hash.startsWith("#/editeur")) bienvenue();
 })();
+/* Recadrage sur les visages : dans une image recadrée (object-fit: cover ou background-size: cover), on garde le
+   plus important à l'écran, surtout la tête des personnages. Repère les zones couleur peau (règles RVB et YCbCr),
+   prend la fenêtre la plus dense ; sans peau, le tiers haut (là où sont les têtes, d'habitude). */
+function pointFort(img) {
+  const L = 72, H = Math.max(8, Math.round(L * (img.naturalHeight || 1) / (img.naturalWidth || 1)));
+  const c = document.createElement("canvas"); c.width = L; c.height = H;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0, L, H);
+  const d = x.getImageData(0, 0, L, H).data;            // lève une erreur si l'image n'autorise pas la lecture (CORS)
+  const peau = new Float32Array(L * H);
+  let n = 0;
+  for (let i = 0; i < L * H; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const cb = 128 - 0.169 * r - 0.331 * g + 0.5 * b, cr = 128 + 0.5 * r - 0.419 * g - 0.081 * b;
+    if (r > 80 && g > 35 && b > 20 && mx - mn > 15 && r > g && r > b && Math.abs(r - g) > 12 && cb > 77 && cb < 130 && cr > 135 && cr < 175) {
+      const y = Math.floor(i / L);
+      peau[i] = 1 + 0.6 * (1 - y / H);                    // un visage est plus souvent en haut qu'en bas
+      n++;
+    }
+  }
+  if (n < L * H * 0.004) return { x: 50, y: 30 };
+  const R = Math.max(3, Math.round(L / 10));              // fenêtre glissante : la zone de peau la plus dense
+  let best = -1, bx = L / 2, by = H / 3;
+  for (let y = 0; y < H; y += 2) for (let x0 = 0; x0 < L; x0 += 2) {
+    let s = 0;
+    for (let yy = Math.max(0, y - R); yy < Math.min(H, y + R); yy++) for (let xx = Math.max(0, x0 - R); xx < Math.min(L, x0 + R); xx++) s += peau[yy * L + xx];
+    if (s > best) { best = s; bx = x0; by = y; }
+  }
+  return { x: Math.round(bx / L * 100), y: Math.round(Math.max(0, by / H * 100 - 8)) };
+}
