@@ -38,7 +38,7 @@ const W = {
   edits: { films: {}, personnes: {}, tags: [], tw: [] },
   catalogue: null,
   vus: lireJSON(CLE_VUS, {}),          // cle → note sur 10 (0 = vu sans note)
-  filtres: { q: "", genre: "", duree: "", note: "", tags: [], sans: [], pf: [], tri: "", masquerVus: false, panneau: false },
+  filtres: { q: "", genre: "", duree: "", note: "", niveau: "", tags: [], sans: [], pf: [], tri: "", masquerVus: false, panneau: false },
   sha: null,
   modifie: false,
 };
@@ -142,8 +142,21 @@ async function charger() {
   else if (d) W.erreurDonnees = "data/silencio.json ne contient pas de films";
   if (e) W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, e, { films: e.films || {}, personnes: e.personnes || {} });
   W.parCle = new Map(W.donnees.films.map((f) => [f.cle, f]));
+  noterNouveautes();
+}
+function noterNouveautes() {
+  const avant = lireJSON("wa_connus", null), auj = Date.now();
+  const actuels = W.donnees.films.filter((f) => !f.hors).map((f) => f.cle);
+  W.nouveaux = lireJSON("wa_nouveaux", {});
+  if (avant && actuels.length) for (const c of actuels) if (!avant.includes(c) && !W.nouveaux[c]) W.nouveaux[c] = auj;
+  for (const [c, t] of Object.entries(W.nouveaux)) if (auj - t > 10 * 86400000) delete W.nouveaux[c];
+  ecrireJSON("wa_nouveaux", W.nouveaux);
+  if (actuels.length) ecrireJSON("wa_connus", actuels);
 }
 const ed = (cle) => W.edits.films[cle] || {};
+const NIVEAUX = ["", "Grand public", "Facile d'accès", "Un peu exigeant", "Pour cinéphiles", "Pour cinéphiles avertis"];
+const niveau = (f) => +(ed(f.cle).ci || f.ci || 0);
+const jauge = (n) => n ? `<span class="jauge-ci" title="${NIVEAUX[n]}">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "plein" : ""}"></i>`).join("")}</span>` : "";
 const pub = (f) => { // note publique sur 10 (IMDb et Letterboxd)
   const v = [f.ni, f.nl ? f.nl * 2 : null].filter((x) => x);
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6.5;
@@ -269,7 +282,7 @@ function carte(f, m) {
   const bas = `<span class="bas-aff">${f.d ? `<span class="duree-aff">${duree(f.d)}</span>` : ""}${envie ? `<span class="envie-aff" title="À voir">${svgIcone("signet", 12)}</span>` : ""}</span>`;
   const sous = pr ? pr.pq : vu ? "" : [f.a, f.r && f.r[0]].filter(Boolean).join(" · ");
   return `<article class="carte-film${vu ? " vu" : ""}${spe ? " speciale" : ""}" data-cle="${h(f.cle)}" tabindex="0" aria-label="${h(f.t)}">
-    <div class="affiche">${affiche}${pr ? `<span class="pastille">${virg(pr.p)}</span>` : ""}${coin}${bas}${spe ? `<span class="spe-aff">${svgIcone("etoile", 11)}Pour toi</span>` : ""}</div>
+    <div class="affiche">${affiche}${pr ? `<span class="pastille">${virg(pr.p)}</span>` : ""}${coin}${bas}${spe ? `<span class="spe-aff">${svgIcone("etoile", 11)}Pour toi</span>` : (W.nouveaux || {})[f.cle] && !vu ? `<span class="nouveau-aff">Nouveau</span>` : ""}</div>
     <b>${h(f.t)}</b>${sous ? `<span class="pq">${h(sous)}</span>` : ""}</article>`;
 }
 
@@ -292,6 +305,7 @@ function filtrer(films) {
     if (F.tags.length && !F.tags.every((t) => (e.tags || []).includes(t))) return false;          // toutes les étiquettes cochées
     if (F.sans.length && F.sans.some((t) => (e.tw || []).includes(t))) return false;              // aucun avertissement exclu
     if (F.pf.length && !F.pf.some((p) => pfDe(f).includes(p))) return false;                      // sur au moins une plateforme cochée
+    if (F.niveau && niveau(f) > +F.niveau) return false;                                          // pas trop pointu
     if (F.masquerVus && W.vus[f.cle] != null) return false;
     return true;
   });
@@ -339,6 +353,7 @@ function vueAccueil() {
   const F = W.filtres, tri = F.tri || (m ? "pred" : "pub");
   const liste = trier(filtrer(films), m);
   const titre = perso ? "Toute la liste" : (m ? "Pour toi" : "Les mieux notés");
+  const nbNouveaux = films.filter((f) => (W.nouveaux || {})[f.cle]).length;
   $("#vue").innerHTML = `${haut}
     <section class="section">
       ${perso ? `<h2>${titre}</h2>` : `<h1 class="titre-page">${titre}</h1><p class="sous">${m ? "Classés selon tes notes." : "Coche ✓ les films vus et note-les : la liste se classera pour toi."}</p>`}
@@ -355,9 +370,11 @@ function vueAccueil() {
         <select data-f="duree" aria-label="Durée">
           <option value="">Durée</option><option value="court"${F.duree === "court" ? " selected" : ""}>&lt; 1 h 40</option>
           <option value="moyen"${F.duree === "moyen" ? " selected" : ""}>1 h 40 – 2 h 10</option><option value="long"${F.duree === "long" ? " selected" : ""}>&gt; 2 h 10</option></select>
+        <select data-f="niveau" aria-label="Niveau cinéphile"><option value="">Niveau</option>${[2, 3, 4].map((n) => `<option value="${n}"${+F.niveau === n ? " selected" : ""}>Jusqu'à : ${NIVEAUX[n].toLowerCase()}</option>`).join("")}</select>
         <select data-f="note" aria-label="Ma note"><option value="">Ma note</option>${[9, 8, 7].map((n) => `<option value="${n}"${+F.note === n ? " selected" : ""}>${n}+</option>`).join("")}</select>
         <button class="puce${F.masquerVus ? " actif" : ""}" data-f="masquerVus">Masquer vus</button>
       </div>
+      ${nbNouveaux ? `<p class="mini">${nbNouveaux} nouveau${nbNouveaux > 1 ? "x" : ""} depuis ta dernière visite.</p>` : ""}
       ${panneauFiltres(films)}
       <div id="resultats">${films.length ? grille(liste, m) : `<p class="vide">${W.donnees.maj ? "La liste est vide pour l'instant." : "Aucune liste publiée pour l'instant."}${W.erreurDonnees ? `<br><span class="mini">${h(W.erreurDonnees)}</span>` : ""}</p>`}</div>
     </section>`;
@@ -408,6 +425,7 @@ function ouvrirFiche(cle, edition) {
         <h2>${h(f.t)}</h2>
         <div class="meta">${[f.a, (f.r || []).join(", "), duree(f.d), (f.g || []).slice(0, 3).join(", ")].filter(Boolean).map(h).join(" · ")}</div>
         <div class="notes">${notes}</div>
+        ${niveau(f) ? `<div class="ci-ligne">${jauge(niveau(f))}<span>${NIVEAUX[niveau(f)]}</span></div>` : ""}
         ${edition ? `<div class="edition-fiche" data-edit-film="${h(cle)}">${champsFilm(cle)}
           <div class="actions-fiche"><button class="bouton plein" data-enregistrer-fiche>Enregistrer</button><button class="bouton petit" data-annuler-fiche>Fermer l'édition</button></div></div>` : `
         ${(e.tags || []).length ? `<div class="puces">${e.tags.map((t) => puce(t)).join("")}</div>` : ""}
@@ -686,6 +704,8 @@ function champsFilm(cle) {
       <div><label class="etiq">Points forts · un par ligne</label><textarea class="champ" data-champ="pour">${h((e.pour || []).join("\n"))}</textarea></div>
       <div><label class="etiq">Points négatifs · un par ligne</label><textarea class="champ" data-champ="contre">${h((e.contre || []).join("\n"))}</textarea></div>
     </div>
+    <label class="etiq">Niveau cinéphile${f.ci ? ` · calculé : ${f.ci}` : ""}</label>
+    <div class="puces" data-niveau-film>${[1, 2, 3, 4, 5].map((n) => `<button class="puce${(e.ci || f.ci) === n ? " actif" : ""}" data-ci="${n}" title="${NIVEAUX[n]}">${n} · ${NIVEAUX[n]}</button>`).join("")}${e.ci ? `<button class="puce" data-ci="0">Revenir au calcul</button>` : ""}</div>
     ${champListe("tags", e.tags || [], propTags(), "Étiquettes")}
     ${champListe("tw", e.tw || [], propTw(), "Avertissements")}`;
 }
@@ -825,6 +845,13 @@ document.addEventListener("click", async (ev) => {
   if (t.matches("[data-prop-suppr]")) {
     const k = t.closest("[data-prop]").dataset.prop, v = t.dataset.propSuppr;
     W.edits[k] = (k === "propTw" ? propTw() : propTags()).filter((x) => x !== v); marquer(); return rendre();
+  }
+  if (t.matches("[data-ci]")) {
+    const cle = t.closest("[data-edit-film]").dataset.editFilm, e = editFilm(cle), n = +t.dataset.ci;
+    if (n) e.ci = n; else delete e.ci;
+    marquer();
+    if (t.closest("#fenetre")) return ouvrirFiche($("#fenetre").dataset.cle, true);
+    return rendre();
   }
   if (t.matches("[data-bascule]")) {
     const groupe = t.closest("[data-groupe]").dataset.groupe, cle = t.closest("[data-edit-film]").dataset.editFilm;

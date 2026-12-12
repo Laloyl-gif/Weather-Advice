@@ -188,3 +188,10 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 @media (max-width: 620px) { .ligne-pour, .pour-qui .ligne-pour { grid-template-columns: 1fr auto; } .ligne-pour .champ { grid-column: 1 / -1; } }
 .case { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
 .case input { accent-color: #fff; width: 16px; height: 16px; }
+
+/* v5 : niveau cinéphile, nouveautés */
+.jauge-ci { display: inline-flex; gap: 3px; vertical-align: middle; }
+.jauge-ci i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--texte-3); }
+.jauge-ci i.plein { background: #fff; border-color: #fff; }
+.ci-ligne { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--texte-2); margin: -4px 0 10px; }
+.nouveau-aff { position: absolute; right: 6px; bottom: 6px; padding: 2px 7px; border-radius: var(--r); background: #fff; color: #121212; font-size: 11px; font-weight: 700; }
