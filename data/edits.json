@@ -454,6 +454,31 @@
    "mots": {
     "test": "C'est un film pour toi"
    }
+  },
+  "m:238": {
+   "mot": "C'est évidemment un film à voir dans sa vie.",
+   "tags": [
+    "Culte",
+    "Passionant",
+    "Suspens",
+    "Grand réalisateur"
+   ],
+   "pour": [
+    "Ambiance mafia",
+    "Des grands Acteurs",
+    "Un chef d’œuvre d'un grand réalisateur",
+    "Musique mémorable"
+   ],
+   "contre": [
+    "Un peu long"
+   ],
+   "tw": [
+    "Violence",
+    "Langage Grossier",
+    "Violence animal",
+    "Agression sexuelle",
+    "Drogues"
+   ]
   }
  },
  "personnes": {
@@ -470,11 +495,10 @@
   },
   "test2": {
    "nom": "test 2",
-   "films": [
-    "m:238"
-   ],
+   "films": [],
    "salut": "salut test 2",
-   "mot": "Test 2"
+   "mot": "Test 2",
+   "spe": []
   }
  },
  "tags": [],
