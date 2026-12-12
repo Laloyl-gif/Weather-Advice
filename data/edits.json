@@ -13,7 +13,8 @@
     "Bouleversant",
     "Étrange",
     "Passionant",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ],
    "tw": [
     "Violence",
@@ -48,7 +49,8 @@
     "Passionant",
     "Suspens",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ],
    "tw": [
     "Violence",
@@ -309,7 +311,8 @@
     "Pas pour tout le monde",
     "Mood",
     "Original",
-    "Culte"
+    "Culte",
+    "Choquant"
    ],
    "pour": [
     "Point de vu",
@@ -609,7 +612,8 @@
    "tags": [
     "Culte",
     "Passionant",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:149": {
@@ -781,7 +785,8 @@
    "tags": [
     "Culte",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:239": {
@@ -800,7 +805,8 @@
     "Visuellement fou",
     "Passionant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "t:60715": {
@@ -988,7 +994,8 @@
    "tags": [
     "Culte",
     "Passionant",
-    "Suspens"
+    "Suspens",
+    "Choquant"
    ]
   },
   "m:4977": {
@@ -1138,7 +1145,8 @@
     "Culte",
     "Visuellement fou",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:377": {
@@ -1355,7 +1363,8 @@
     "Bouleversant",
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:18329": {
@@ -1967,7 +1976,8 @@
     "Mindfuck",
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:1018": {
@@ -2105,7 +2115,8 @@
     "Étrange",
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:63311": {
@@ -2115,7 +2126,8 @@
     "Passionant",
     "Suspens",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:470": {
@@ -2161,7 +2173,8 @@
     "Mindfuck",
     "Visuellement fou",
     "Étrange",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:2742": {
@@ -2170,7 +2183,8 @@
     "Étrange",
     "Passionant",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:8649": {
@@ -2189,7 +2203,8 @@
     "Passionant",
     "Suspens",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:381283": {
@@ -2199,7 +2214,8 @@
     "Étrange",
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:3782": {
@@ -2211,7 +2227,8 @@
   "m:406": {
    "tags": [
     "Bouleversant",
-    "Passionant"
+    "Passionant",
+    "Choquant"
    ]
   },
   "m:1480382": {
@@ -2299,7 +2316,8 @@
     "Bouleversant",
     "Passionant",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:4995": {
@@ -2328,19 +2346,22 @@
     "Visuellement fou",
     "Passionant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:3116": {
    "tags": [
     "Bouleversant",
     "Passionant",
-    "Suspens"
+    "Suspens",
+    "Choquant"
    ]
   },
   "m:901563": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Choquant"
    ]
   },
   "m:50014": {
@@ -2475,7 +2496,8 @@
    "tags": [
     "Bouleversant",
     "Passionant",
-    "Suspens"
+    "Suspens",
+    "Choquant"
    ]
   },
   "m:782": {
@@ -2503,7 +2525,8 @@
     "Bouleversant",
     "Drôle",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:594": {
@@ -2742,7 +2765,8 @@
   "m:16306": {
    "tags": [
     "Étrange",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:1029955": {
@@ -2750,7 +2774,8 @@
     "Étrange",
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:12493": {
@@ -2778,7 +2803,8 @@
    "tags": [
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:6977": {
@@ -2792,7 +2818,8 @@
    "tags": [
     "Passionant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:627": {
@@ -2938,7 +2965,8 @@
    "tags": [
     "Passionant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:462": {
@@ -2999,7 +3027,8 @@
   "m:176": {
    "tags": [
     "Passionant",
-    "Suspens"
+    "Suspens",
+    "Choquant"
    ]
   },
   "m:3131": {
@@ -3059,7 +3088,8 @@
    "tags": [
     "Passionant",
     "Grand réalisateur",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:399121": {
@@ -3099,7 +3129,8 @@
    "tags": [
     "Passionant",
     "Suspens",
-    "Pas pour tout le monde"
+    "Pas pour tout le monde",
+    "Choquant"
    ]
   },
   "m:1318864": {
@@ -3231,7 +3262,8 @@
   },
   "m:290098": {
    "tags": [
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Choquant"
    ]
   },
   "m:11545": {
