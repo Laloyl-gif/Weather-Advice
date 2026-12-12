@@ -1,7 +1,9 @@
 {
  "films": {
   "m:279": {
-   "tags": []
+   "tags": [
+    "Visuellement fou"
+   ]
   },
   "m:1955": {
    "tags": [
@@ -65,7 +67,8 @@
   "m:278": {
    "tags": [
     "Bouleversant",
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ],
    "tw": [
     "Violence",
@@ -81,7 +84,8 @@
     "Contemplatif",
     "Bouleversant",
     "Suspens",
-    "Grand réalisateur"
+    "Grand réalisateur",
+    "Visuellement fou"
    ]
   },
   "m:10683": {
@@ -122,7 +126,8 @@
     "Étrange",
     "Original",
     "Mood",
-    "Musiques splendides"
+    "Musiques splendides",
+    "Visuellement fou"
    ],
    "tw": [
     "Violence",
@@ -148,7 +153,8 @@
     "Pas pour tout le monde",
     "Choquant",
     "Original",
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ],
    "tw": [
     "Violence",
@@ -540,12 +546,14 @@
   },
   "m:120": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:121": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:280": {
@@ -561,7 +569,8 @@
   },
   "m:98": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:24": {
@@ -653,7 +662,8 @@
   },
   "m:693134": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:1124": {
@@ -669,19 +679,22 @@
   },
   "m:128": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:1091": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:4935": {
    "tags": [
     "Culte",
     "Contemplatif",
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:348": {
@@ -692,7 +705,8 @@
   "m:372058": {
    "tags": [
     "Culte",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:832": {
@@ -709,7 +723,8 @@
   "m:694": {
    "tags": [
     "Culte",
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "t:60715": {
@@ -719,7 +734,8 @@
   },
   "m:62": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:37165": {
@@ -774,7 +790,8 @@
   },
   "m:10315": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:745": {
@@ -797,7 +814,8 @@
   "m:103": {
    "tags": [
     "Culte",
-    "Contemplatif"
+    "Contemplatif",
+    "Visuellement fou"
    ]
   },
   "m:640": {
@@ -809,12 +827,14 @@
    "tags": [
     "Culte",
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:78": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:393": {
@@ -830,7 +850,8 @@
   "m:197": {
    "tags": [
     "Culte",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:36557": {
@@ -846,7 +867,8 @@
   "m:4977": {
    "tags": [
     "Culte",
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:218": {
@@ -857,7 +879,8 @@
   "m:438631": {
    "tags": [
     "Culte",
-    "Contemplatif"
+    "Contemplatif",
+    "Visuellement fou"
    ]
   },
   "m:1949": {
@@ -868,7 +891,8 @@
   "m:11621": {
    "tags": [
     "Culte",
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:597": {
@@ -879,7 +903,8 @@
   },
   "m:37724": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:37799": {
@@ -906,7 +931,8 @@
   "m:1725": {
    "tags": [
     "Culte",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:620": {
@@ -948,7 +974,8 @@
   },
   "m:30497": {
    "tags": [
-    "Culte"
+    "Culte",
+    "Visuellement fou"
    ]
   },
   "m:377": {
@@ -999,30 +1026,35 @@
   },
   "m:120467": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Visuellement fou"
    ]
   },
   "m:976893": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:439": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:530915": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Visuellement fou"
    ]
   },
   "m:11104": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:840430": {
@@ -1057,20 +1089,23 @@
   "m:5910": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:37797": {
    "tags": [
     "Contemplatif",
     "Feel-good",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:10515": {
    "tags": [
     "Contemplatif",
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:502033": {
@@ -1082,25 +1117,29 @@
   "m:16859": {
    "tags": [
     "Contemplatif",
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:149870": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:504253": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:142": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:11171": {
@@ -1113,7 +1152,8 @@
   "m:18329": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:1026227": {
@@ -1136,26 +1176,30 @@
   "m:660120": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:682012": {
    "tags": [
     "Contemplatif",
     "Feel-good",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:11220": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:152601": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:319": {
@@ -1178,7 +1222,8 @@
   "m:3133": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:23606": {
@@ -1190,19 +1235,22 @@
   "m:844": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:5708": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:86829": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:51739": {
@@ -1214,19 +1262,22 @@
   "m:870": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:8051": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:705996": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:840": {
@@ -1244,13 +1295,15 @@
   "m:581734": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:568160": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:1228682": {
@@ -1267,7 +1320,8 @@
   },
   "m:1495": {
    "tags": [
-    "Contemplatif"
+    "Contemplatif",
+    "Visuellement fou"
    ]
   },
   "m:985": {
@@ -1279,7 +1333,8 @@
   "m:1156125": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:369972": {
@@ -1290,7 +1345,8 @@
   "m:8967": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:4148": {
@@ -1302,7 +1358,8 @@
   "m:38142": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:878976": {
@@ -1332,7 +1389,8 @@
   "m:47747": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:37910": {
@@ -1350,22 +1408,26 @@
   "m:1989": {
    "tags": [
     "Contemplatif",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:10681": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:354912": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:508965": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:2062": {
@@ -1375,7 +1437,8 @@
   },
   "m:1184918": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:115": {
@@ -1397,7 +1460,8 @@
   },
   "t:122781": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:27327": {
@@ -1408,7 +1472,8 @@
   "m:162": {
    "tags": [
     "Feel-good",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:134": {
@@ -1474,7 +1539,8 @@
   },
   "m:553600": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:18947": {
@@ -1494,7 +1560,8 @@
   },
   "m:1175942": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:474331": {
@@ -1504,7 +1571,8 @@
   },
   "m:629542": {
    "tags": [
-    "Feel-good"
+    "Feel-good",
+    "Visuellement fou"
    ]
   },
   "m:2661": {
@@ -1540,7 +1608,8 @@
   "m:38": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:77": {
@@ -1550,7 +1619,8 @@
   },
   "m:11324": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:641": {
@@ -1582,12 +1652,14 @@
   "m:141": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:68": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:492": {
@@ -1613,7 +1685,8 @@
   "m:345": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:13363": {
@@ -1652,7 +1725,8 @@
   },
   "m:483": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:9540": {
@@ -1667,7 +1741,8 @@
   },
   "m:41428": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:2742": {
@@ -1682,7 +1757,8 @@
   },
   "m:1946": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Visuellement fou"
    ]
   },
   "m:381283": {
@@ -1723,17 +1799,20 @@
   },
   "m:687163": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:843": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:378064": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:147": {
@@ -1748,7 +1827,8 @@
   },
   "m:76203": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:891621": {
@@ -1778,7 +1858,8 @@
   },
   "m:14": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:3116": {
@@ -1828,7 +1909,8 @@
   },
   "m:219": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:9428": {
@@ -1838,7 +1920,8 @@
   },
   "m:1084736": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:13223": {
@@ -1858,7 +1941,8 @@
   },
   "m:466420": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:804095": {
@@ -1868,7 +1952,8 @@
   },
   "m:792307": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:487558": {
@@ -1918,12 +2003,14 @@
   },
   "m:44826": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:766798": {
    "tags": [
-    "Bouleversant"
+    "Bouleversant",
+    "Visuellement fou"
    ]
   },
   "m:1160360": {
@@ -1934,6 +2021,121 @@
   "m:9613": {
    "tags": [
     "Bouleversant"
+   ]
+  },
+  "m:244786": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:569094": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:324857": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:7345": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:299536": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:335984": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:315162": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:399174": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:414906": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:281957": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:194662": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:1233413": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:45269": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:1248832": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:1574": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:2567": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:11970": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:615777": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:530385": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:284052": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:23150": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:1137350": {
+   "tags": [
+    "Visuellement fou"
+   ]
+  },
+  "m:1022787": {
+   "tags": [
+    "Visuellement fou"
    ]
   }
  },
