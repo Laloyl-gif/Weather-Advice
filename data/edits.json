@@ -482,8 +482,28 @@
   },
   "m:240": {
    "mot": "Vous avez vu le premier ? Bah faut continuer",
-   "pour": [],
-   "contre": []
+   "pour": [
+    "Ambiance mafia",
+    "Des grands Acteurs",
+    "Un chef d’œuvre d'un grand réalisateur",
+    "Musique mémorable"
+   ],
+   "contre": [
+    "Un peu long"
+   ],
+   "tags": [
+    "Culte",
+    "Suspens",
+    "Passionant",
+    "Grand réalisateur"
+   ],
+   "tw": [
+    "Violence",
+    "Agression sexuelle",
+    "Drogues",
+    "Langage Grossier",
+    "Violence animal"
+   ]
   }
  },
  "personnes": {
