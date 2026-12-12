@@ -688,7 +688,8 @@
   "m:1091": {
    "tags": [
     "Culte",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:4935": {
@@ -1094,7 +1095,8 @@
   "m:329865": {
    "tags": [
     "Contemplatif",
-    "Lent"
+    "Lent",
+    "Étrange"
    ]
   },
   "m:5910": {
@@ -1239,7 +1241,8 @@
   "m:290": {
    "tags": [
     "Contemplatif",
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:3133": {
@@ -1357,7 +1360,8 @@
   "m:985": {
    "tags": [
     "Contemplatif",
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:1156125": {
@@ -1553,7 +1557,8 @@
   "m:892": {
    "tags": [
     "Feel-good",
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:290250": {
@@ -1637,7 +1642,8 @@
   },
   "t:1920": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:1422": {
@@ -1675,7 +1681,8 @@
   },
   "m:21712": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:419430": {
@@ -1693,23 +1700,27 @@
    "tags": [
     "Mindfuck",
     "Bouleversant",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:68": {
    "tags": [
     "Mindfuck",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:492": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:638": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:793": {
@@ -1719,20 +1730,23 @@
   },
   "m:4550": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:345": {
    "tags": [
     "Mindfuck",
     "Bouleversant",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:13363": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Étrange"
    ]
   },
   "m:2649": {
@@ -1748,7 +1762,8 @@
   "m:2291": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Étrange"
    ]
   },
   "m:63311": {
@@ -1771,23 +1786,27 @@
   },
   "m:9540": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:837": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:41428": {
    "tags": [
     "Mindfuck",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:2742": {
    "tags": [
-    "Mindfuck"
+    "Mindfuck",
+    "Étrange"
    ]
   },
   "m:8649": {
@@ -1798,13 +1817,15 @@
   "m:1946": {
    "tags": [
     "Mindfuck",
-    "Visuellement fou"
+    "Visuellement fou",
+    "Étrange"
    ]
   },
   "m:381283": {
    "tags": [
     "Mindfuck",
-    "Bouleversant"
+    "Bouleversant",
+    "Étrange"
    ]
   },
   "m:3782": {
@@ -2065,7 +2086,8 @@
   "m:9613": {
    "tags": [
     "Bouleversant",
-    "Lent"
+    "Lent",
+    "Étrange"
    ]
   },
   "m:244786": {
@@ -2162,7 +2184,8 @@
   "m:530385": {
    "tags": [
     "Visuellement fou",
-    "Lent"
+    "Lent",
+    "Étrange"
    ]
   },
   "m:284052": {
@@ -2209,6 +2232,16 @@
   "m:1121914": {
    "tags": [
     "Lent"
+   ]
+  },
+  "m:16306": {
+   "tags": [
+    "Étrange"
+   ]
+  },
+  "m:1029955": {
+   "tags": [
+    "Étrange"
    ]
   }
  },
