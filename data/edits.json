@@ -1171,7 +1171,12 @@
     "Grand réalisateur",
     "Original",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Thèmes sexuels"
+   ],
+   "rev": 1
   },
   "m:197": {
    "tags": [
@@ -4336,7 +4341,8 @@
     "Suspense",
     "Grand réalisateur",
     "Original"
-   ]
+   ],
+   "rev": 1
   },
   "m:661539": {
    "tags": [
@@ -4625,8 +4631,17 @@
   },
   "m:359724": {
    "tags": [
-    "Suspense"
-   ]
+    "Suspense",
+    "Original",
+    "Bouleversant"
+   ],
+   "non": [
+    "Grand réalisateur"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:11644": {
    "tags": [
