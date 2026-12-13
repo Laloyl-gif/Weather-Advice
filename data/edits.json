@@ -81,7 +81,10 @@
    "contre": [
     "Beaucoup d'avertissements"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, je te vois bien aimé ce film parcontre c'est pas dans ce que tu m'as demandé"
+   }
   },
   "m:278": {
    "tags": [
@@ -308,7 +311,10 @@
     "Trop d'action",
     "Quelques longueurs (IMO)"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P"
+   }
   },
   "t:2316": {
    "tags": [
@@ -813,7 +819,8 @@
     "Agression sexuelle",
     "Violence psychologique"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {}
   },
   "m:550": {
    "tags": [
@@ -936,7 +943,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M"
+   }
   },
   "m:1124": {
    "tags": [
@@ -975,7 +985,10 @@
     "Étrange",
     "Grand réalisateur"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, un des meilleurs films d'horreur"
+   }
   },
   "m:4935": {
    "tags": [
@@ -1047,7 +1060,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, le meilleur film d'horreur de l'histoire?"
+   }
   },
   "t:60715": {
    "tags": [
@@ -1286,7 +1302,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M pour des raisons évidentes"
+   }
   },
   "m:393": {
    "tags": [
@@ -1336,7 +1355,10 @@
     "Violence psychologique",
     "Thèmes sexuels"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, Le meilleur James Bond"
+   }
   },
   "m:475557": {
    "tags": [
@@ -1393,7 +1415,10 @@
     "Violence",
     "Drogues"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M"
+   }
   },
   "m:1949": {
    "tags": [
@@ -1442,7 +1467,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, le deuxième meilleur James Bond"
+   }
   },
   "m:37799": {
    "tags": [
@@ -1475,7 +1503,10 @@
    "tw": [
     "Violence",
     "Gore"
-   ]
+   ],
+   "mots": {
+    "paul": "P et M, hilarant comme film"
+   }
   },
   "m:558": {
    "tags": [
@@ -1599,7 +1630,10 @@
     "Gore",
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, étonnament c'est vraiment un des meilleurs films d'horreur"
+   }
   },
   "m:377": {
    "tags": [
@@ -1612,7 +1646,10 @@
    "tw": [
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, Classique mais fort sympathique"
+   }
   },
   "m:350": {
    "tags": [
@@ -1811,7 +1848,10 @@
     "Original",
     "Mood"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, un peu lent mais passionant"
+   }
   },
   "m:5910": {
    "tags": [
@@ -2200,7 +2240,10 @@
     "Original",
     "Mood"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M un des meilleurs films d'alien"
+   }
   },
   "m:1056360": {
    "tags": [
@@ -2502,7 +2545,10 @@
     "Thèmes sexuels",
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, fait pour toi ça"
+   }
   },
   "m:545611": {
    "tags": [
@@ -2518,7 +2564,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, ils ont des doigts saucisses"
+   }
   },
   "m:508442": {
    "tags": [
@@ -2544,7 +2593,10 @@
     "Pas pour tout le monde",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, pas un monde ou c'est pas ta came IMO"
+   }
   },
   "m:162": {
    "tags": [
@@ -2637,7 +2689,10 @@
    "non": [
     "Grand réalisateur"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P (et M?), bien barré comme film ça, sacré dystopie"
+   }
   },
   "m:290250": {
    "tags": [
@@ -2649,7 +2704,10 @@
    "non": [
     "Grand réalisateur"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, complétement con comme film"
+   }
   },
   "m:37136": {
    "tags": [
@@ -2680,7 +2738,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, parodie complétement barré du bon la bête et le truand"
+   }
   },
   "m:553600": {
    "tags": [
@@ -2700,7 +2761,10 @@
    "tw": [
     "Thèmes sexuels"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, des gros beaufs qui écoute du rock sur un bateau, ça te va comme pitch?"
+   }
   },
   "m:1138476": {
    "tags": [
@@ -2727,7 +2791,10 @@
     "Drôle",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, faut voir la suite"
+   }
   },
   "m:474331": {
    "tags": [
@@ -2746,7 +2813,10 @@
     "Drôle",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, un des meilleurs films d'actions réçent"
+   }
   },
   "m:2661": {
    "tags": [
@@ -2844,7 +2914,10 @@
     "Grand réalisateur",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M"
+   }
   },
   "m:11324": {
    "tags": [
@@ -2859,7 +2932,10 @@
     "Violence psychologique",
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M"
+   }
   },
   "m:641": {
    "tags": [
@@ -2948,7 +3024,10 @@
     "Suicide",
     "Langage Grossier"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, excellent film, probablement un de mes films préférés"
+   }
   },
   "m:68": {
    "tags": [
@@ -2964,7 +3043,10 @@
     "Violence",
     "Violence psychologique"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, Une comédie dans un univers dystopique absolument génial"
+   }
   },
   "m:492": {
    "tags": [
@@ -2976,7 +3058,10 @@
     "Pas pour tout le monde",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, complétement barré comme concept mais un des meilleurs concepts que je connaisse également"
+   }
   },
   "m:638": {
    "tags": [
@@ -3034,7 +3119,10 @@
     "Agression sexuelle",
     "Violence psychologique"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, peut-être le film le plus psychologique de Kubrick"
+   }
   },
   "m:13363": {
    "tags": [
@@ -3061,7 +3149,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M"
+   }
   },
   "m:21484": {
    "tags": [
@@ -3080,7 +3171,10 @@
    "non": [
     "Grand réalisateur"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, du psycholoique du body horror et une ambiance complétement folle"
+   }
   },
   "m:2291": {
    "tags": [
@@ -3185,7 +3279,10 @@
     "Choquant",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, assez expérimental comme film d'horreur mais tente (au pire t'aimes pas ça fait qu'une heure) mais c'est vraiment cool comme film"
+   }
   },
   "m:2742": {
    "tags": [
@@ -3234,7 +3331,10 @@
     "Thèmes sexuels",
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, un de mes films préférés"
+   }
   },
   "m:381283": {
    "tags": [
@@ -3313,7 +3413,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M faites moi confiance"
+   }
   },
   "m:1317149": {
    "tags": [
@@ -3345,7 +3448,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, Le gros film de SF de l'année"
+   }
   },
   "m:843": {
    "tags": [
@@ -3427,7 +3533,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, Si tu veux un truc un peu différent, un gros réac et de bonne blague dans un de mes films préféré de 2026"
+   }
   },
   "m:16": {
    "tags": [
@@ -3728,7 +3837,10 @@
     "Violence",
     "Thèmes sexuels"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, rythmé et déjanté"
+   }
   },
   "m:1456349": {
    "tags": [
@@ -3858,7 +3970,10 @@
     "Violence",
     "Violence psychologique"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, sacré perf d'actrice"
+   }
   },
   "m:9613": {
    "tags": [
@@ -3899,7 +4014,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, certaines des plus belles scènes d'actions du monde"
+   }
   },
   "m:324857": {
    "tags": [
@@ -3915,7 +4033,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, une révolution du cinéma d'animation"
+   }
   },
   "m:7345": {
    "tags": [
@@ -3956,7 +4077,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M après avoir vu le premier (peut être vu sans) un des plus beaux films que j'ai vu"
+   }
   },
   "m:315162": {
    "tags": [
@@ -3968,7 +4092,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, dinguo l'animation"
+   }
   },
   "m:399174": {
    "tags": [
@@ -3988,7 +4115,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P"
+   }
   },
   "m:281957": {
    "tags": [
@@ -3998,7 +4128,10 @@
     "Musiques splendides",
     "Grandes performances d'acteurs"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, des scènes assez gore, visuellement un des plus gros chef d'oeuvre que j'ai vu"
+   }
   },
   "m:194662": {
    "tags": [
@@ -4032,7 +4165,10 @@
     "Violence",
     "Thèmes sexuels"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, ça passe toujours"
+   }
   },
   "m:45269": {
    "tags": [
@@ -4589,7 +4725,10 @@
     "Grand réalisateur",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, c'est un mec qui cherche un job ducoup il tue ses concurents"
+   }
   },
   "m:286217": {
    "tags": [
@@ -4678,7 +4817,10 @@
     "Culte",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M"
+   }
   },
   "m:612": {
    "tags": [
@@ -4689,7 +4831,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P"
+   }
   },
   "m:701387": {
    "tags": [
@@ -4725,7 +4870,10 @@
    "tw": [
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, gros classique évidemment"
+   }
   },
   "m:3131": {
    "tags": [
@@ -4775,7 +4923,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P"
+   }
   },
   "m:11873": {
    "tags": [
@@ -4817,7 +4968,10 @@
     "Suspense",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, globalement les films de Quentin Dupieux devrait tous te plaire"
+   }
   },
   "m:802": {
    "tags": [
@@ -4955,7 +5109,10 @@
     "Pas pour tout le monde",
     "Original"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, Dupieux"
+   }
   },
   "m:5516": {
    "tags": [
@@ -5029,7 +5186,10 @@
     "Gore",
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M mais surtout P, la suite un peu imprévisible"
+   }
   },
   "m:2899": {
    "tags": [
@@ -5075,7 +5235,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, Jean dujardin tue des gens parcequ'ils portent des vestes, FONCE, c'est HILARANT"
+   }
   },
   "m:359724": {
    "tags": [
@@ -5148,7 +5311,10 @@
     "Violence",
     "Suicide"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M"
+   }
   },
   "m:9741": {
    "tags": [
@@ -5177,7 +5343,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M bien anti capitaliste en plus"
+   }
   },
   "m:290098": {
    "tags": [
@@ -5301,7 +5470,10 @@
     "Gore",
     "Thèmes sexuels"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, aucun monde ou c'est pas ta came"
+   }
   },
   "m:8009": {
    "tags": [
@@ -5323,7 +5495,10 @@
     "Gore",
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, CLASSIQUE (et drôle)"
+   }
   },
   "m:104287": {
    "tags": [
@@ -5387,7 +5562,10 @@
    "tw": [
     "Violence"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P, toujours aussi bien, après faut pas s'arréter à l'année"
+   }
   },
   "m:284054": {
    "tags": [
@@ -5426,7 +5604,10 @@
    "tw": [
     "Gore"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "M, un délire un peu horreur fantastique, ça me parrait accurate"
+   }
   },
   "m:791373": {
    "tags": [
@@ -5465,7 +5646,10 @@
     "Gore",
     "Body Horror"
    ],
-   "rev": 1
+   "rev": 1,
+   "mots": {
+    "paul": "P et M, CLASSIQUE"
+   }
   },
   "m:1002155": {
    "non": [
@@ -5523,6 +5707,101 @@
     "Original"
    ],
    "rev": 1
+  },
+  "m:496": {
+   "mots": {
+    "paul": "P, L'humour bien dégueu"
+   }
+  },
+  "m:515001": {
+   "mots": {
+    "paul": "P, ça s'éloigne de ce que tu m'as demandé mais c'est un peu marrant, c'est un gosse avec un ami imaginaire sauf que l'ami imaginaire c'est Hitler"
+   }
+  },
+  "m:473033": {
+   "mots": {
+    "paul": "P, un film un peu déganté et imprévisible"
+   }
+  },
+  "m:1058424": {
+   "mots": {
+    "paul": "Sacré film d'action, j'aime pas trop perso mais ça a fait pas mal de bruit (les effets spéciaux sont pas fou parcontre)"
+   }
+  },
+  "m:170": {
+   "mots": {
+    "paul": "P, ça devrait être ta came ça"
+   }
+  },
+  "m:901405": {
+   "mots": {
+    "paul": "P, Un des films les plus cons que j'ai vu"
+   }
+  },
+  "m:64635": {
+   "mots": {
+    "paul": "P, SF + Action, je suis pas fan mais on sait jamais, regarde le total recall original aussi apparemment c'est vraiment bien"
+   }
+  },
+  "m:9003": {
+   "mots": {
+    "paul": "P et M, Un des films d'horreur avec les effets les plus stylés que j'ai vu"
+   }
+  },
+  "m:181886": {
+   "mots": {
+    "paul": "M, Horreur psychologique qui se regarde très bien sans être une grosse claque, faut s'attendre à voir un bon film sans plus"
+   }
+  },
+  "m:5236": {
+   "mots": {
+    "paul": "P, comédie bien conne"
+   }
+  },
+  "m:75": {
+   "mots": {
+    "paul": "P, est ce que j'ai besoin de dire pourquoi?"
+   }
+  },
+  "m:1423191": {
+   "mots": {
+    "paul": "P et M, Pas fan perso mais les gens ont kiffés"
+   }
+  },
+  "m:25253": {
+   "mots": {
+    "paul": "P, une comédie à voir un jour"
+   }
+  },
+  "m:846867": {
+   "mots": {
+    "paul": "P et M, film d'horreur muet en stop motion, visuellement époustouflant"
+   }
+  },
+  "m:5548": {
+   "mots": {
+    "paul": "P, évidemment"
+   }
+  },
+  "m:4553": {
+   "mots": {
+    "paul": "M, Christian Bale a perdu 30kg pour ce film, vraiment sympa (un peu décevant pour moi) mais supr film d'horreur psychologique"
+   }
+  },
+  "m:662": {
+   "mots": {
+    "paul": "P et M, un des courts métrages de SF les plus influents de l'histoire"
+   }
+  },
+  "m:1325734": {
+   "mots": {
+    "paul": "M, humour cringe parcontre"
+   }
+  },
+  "m:933260": {
+   "mots": {
+    "paul": "M, body horror"
+   }
   }
  },
  "personnes": {
@@ -5531,6 +5810,175 @@
    "films": [],
    "salut": "Salutation compagnon chercheur de bon film !",
    "mot": "Hésite pas à me solliciter si tu cherches des films en particulier pour que je puisse te faire des recommandations personnalisés."
+  },
+  "paul": {
+   "nom": "Paul",
+   "films": [
+    "m:290250",
+    "m:496",
+    "m:515001",
+    "m:473033",
+    "m:41428",
+    "m:1058424",
+    "m:891621",
+    "m:1091",
+    "m:170",
+    "m:901405",
+    "m:670",
+    "m:892",
+    "m:64635",
+    "m:653",
+    "m:176",
+    "m:377",
+    "m:9003",
+    "m:36557",
+    "m:37724",
+    "m:181886",
+    "m:5236",
+    "m:75",
+    "m:141",
+    "m:1423191",
+    "m:18947",
+    "m:25253",
+    "m:68",
+    "m:27327",
+    "m:846867",
+    "m:5548",
+    "m:4553",
+    "m:492",
+    "m:662",
+    "m:78",
+    "m:335984",
+    "m:345",
+    "m:694",
+    "m:179150",
+    "m:1045770",
+    "m:281957",
+    "m:582883",
+    "m:15067",
+    "m:21484",
+    "m:1417",
+    "m:545611",
+    "m:629542",
+    "m:1175942",
+    "m:315162",
+    "m:324857",
+    "m:569094",
+    "m:4232",
+    "m:155",
+    "m:414906",
+    "m:612",
+    "m:1325734",
+    "m:687163",
+    "m:1317288",
+    "m:1160360",
+    "m:639988",
+    "m:1233413",
+    "m:11324",
+    "m:77",
+    "m:764",
+    "m:765",
+    "m:766",
+    "m:840",
+    "m:180",
+    "m:329865",
+    "m:933260",
+    "m:563",
+    "m:438631",
+    "m:693134",
+    "m:1110358",
+    "m:73",
+    "m:8337",
+    "m:30497",
+    "m:115",
+    "m:1946",
+    "m:473",
+    "m:2649"
+   ],
+   "salut": "Salutation le mec qui me dit que j'aime rien",
+   "mot": "Je fais les recommandations pour vous 2.\nsur la fiche film: P pour toi et M pour ta copine. (par rapport à ce que tu m'as demandé)",
+   "spe": [
+    "m:290250",
+    "m:496",
+    "m:515001",
+    "m:473033",
+    "m:41428",
+    "m:1058424",
+    "m:891621",
+    "m:1091",
+    "m:170",
+    "m:901405",
+    "m:670",
+    "m:892",
+    "m:64635",
+    "m:653",
+    "m:176",
+    "m:377",
+    "m:9003",
+    "m:36557",
+    "m:37724",
+    "m:181886",
+    "m:5236",
+    "m:75",
+    "m:141",
+    "m:1423191",
+    "m:18947",
+    "m:25253",
+    "m:68",
+    "m:27327",
+    "m:846867",
+    "m:5548",
+    "m:4553",
+    "m:492",
+    "m:662",
+    "m:78",
+    "m:335984",
+    "m:345",
+    "m:694",
+    "m:179150",
+    "m:1045770",
+    "m:281957",
+    "m:582883",
+    "m:15067",
+    "m:21484",
+    "m:1417",
+    "m:545611",
+    "m:629542",
+    "m:1175942",
+    "m:315162",
+    "m:324857",
+    "m:569094",
+    "m:4232",
+    "m:155",
+    "m:414906",
+    "m:612",
+    "m:1325734",
+    "m:687163",
+    "m:1317288",
+    "m:1160360",
+    "m:639988",
+    "m:1233413",
+    "m:11324",
+    "m:77",
+    "m:764",
+    "m:765",
+    "m:766",
+    "m:840",
+    "m:180",
+    "m:329865",
+    "m:933260",
+    "m:563",
+    "m:438631",
+    "m:693134",
+    "m:1110358",
+    "m:73",
+    "m:8337",
+    "m:30497",
+    "m:115",
+    "m:1946",
+    "m:473",
+    "m:2649"
+   ]
   }
  },
  "tags": [],
