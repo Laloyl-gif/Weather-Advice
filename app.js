@@ -23,7 +23,8 @@ const STYLES_DEFAUT = {
   "Pas pour tout le monde": { c: "#e070b8", i: "interdit" },
   "Rapide": { c: "#f08a3c", i: "eclair" }, "Passionnant": { c: "#4fa3e0", i: "livre" }, "Suspense": { c: "#e0483e", i: "sablier" },
   "Grand réalisateur": { c: "#c8a27a", i: "clap" }, "Choquant": { c: "#e0483e", i: "attention" }, "Original": { c: "#8fcf6a", i: "ampoule" },
-  "Mood": { c: "#8b7cf6", i: "nuage" }, "Musique splendide": { c: "#3fb6a8", i: "musique" }, "Intérêt public": { c: "#4fa3e0", i: "globe" },
+  "Mood": { c: "#8b7cf6", i: "nuage" }, "Réconfortant": { c: "#f0a35c", i: "coeur" }, "Mélancolique": { c: "#7c93c8", i: "lune" },
+  "Court": { c: "#8fcf6a", i: "horloge" }, "Long": { c: "#c8a27a", i: "horloge" }, "Musique splendide": { c: "#3fb6a8", i: "musique" }, "Intérêt public": { c: "#4fa3e0", i: "globe" },
   // avertissements
   "Violence": { i: "attention" }, "Gore": { i: "larme" }, "Suicide": { i: "nuage" }, "Agression sexuelle": { i: "attention" },
   "Drogues": { i: "interdit" }, "Mort d'un animal": { i: "patte" }, "Lumières stroboscopiques": { i: "eclair" },
@@ -31,7 +32,7 @@ const STYLES_DEFAUT = {
 };
 const TAGS_DEFAUT = ["Culte", "Contemplatif", "Feel-good", "Mindfuck", "Bouleversant", "Visuellement fou", "Lent", "Rapide", "Étrange",
   "Passionnant", "Drôle", "Suspense", "Grand réalisateur", "Pas pour tout le monde", "Choquant", "Original", "Mood", "Musique splendide",
-  "Intérêt public", "Humour beauf"];
+  "Intérêt public", "Humour beauf", "Réconfortant", "Mélancolique", "Court", "Long"];
 // v6 : ce que veut dire chaque mot-clé et chaque avertissement (Aide › Mots-clés, Aide › Avertissements) ; modifiable
 // dans Mode éditeur › Réglages. Clé : le nom, sans accents ni majuscules.
 const DESC_DEFAUT = {
@@ -55,6 +56,10 @@ const DESC_DEFAUT = {
   "Musique splendide": "Une bande originale superbe, qui porte le film.",
   "Intérêt public": "Un message si important que tout le monde devrait voir ce film.",
   "Humour beauf": "Un humour gras et assumé, pour rire sans réfléchir.",
+  "Réconfortant": "Un film doudou, qui fait du bien quand ça ne va pas, à revoir sans se lasser.",
+  "Mélancolique": "Beau et triste à la fois : il laisse une douce nostalgie.",
+  "Court": "Moins d'1 h 30 : parfait quand on a peu de temps.",
+  "Long": "Plus de 2 h 30 : à garder pour une soirée tranquille.",
   "Violence": "Coups, combats, blessures montrés à l'écran.",
   "Gore": "Sang et blessures montrés de près, de façon crue.",
   "Suicide": "Le suicide est montré ou au cœur de l'histoire.",
@@ -205,6 +210,7 @@ async function charger() {
   if (d && Array.isArray(d.films)) W.donnees = d;
   else if (d) W.erreurDonnees = "data/silencio.json ne contient pas de films";
   if (e) W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, e, { films: e.films || {}, personnes: e.personnes || {} });
+  if (e && corrigerNoms() && lire(CLE_JETON)) W.modifie = true;     // l'éditeur enregistrera l'orthographe corrigée
   W.parCle = new Map(W.donnees.films.map((f) => [f.cle, f]));
   noterNouveautes();
 }
@@ -218,6 +224,80 @@ function noterNouveautes() {
   if (actuels.length) ecrireJSON("wa_connus", actuels);
 }
 const ed = (cle) => W.edits.films[cle] || {};
+/* v7 ---------------------------------------------------------------- mots-clés et avertissements automatiques
+   Silencio publie, pour chaque film, ses genres, sa durée et ses mots-clés TMDB (en anglais). On en déduit des
+   mots-clés et des avertissements, visibles tout de suite ; l'éditeur les corrige (Mode éditeur › À relire) :
+   un mot-clé auto refusé va dans e.non (e.twNon pour les avertissements), un mot-clé gardé passe dans e.tags. */
+const mcDe = (f) => (f.mc || []).map((x) => String(x).toLowerCase());
+const aMot = (f, ...mots) => mcDe(f).some((k) => mots.some((m) => k.includes(m)));
+const aGenre = (f, ...gs) => (f.g || []).some((g) => gs.some((x) => norm(g).includes(norm(x))));
+const GRANDS = ["lynch", "kubrick", "tarkovsk", "kurosawa", "bergman", "fellini", "hitchcock", "scorsese", "coppola", "nolan", "villeneuve",
+  "fincher", "wong kar", "miyazaki", "kieslowski", "kieślowski", "cronenberg", "haneke", "bong joon", "park chan", "tarantino", "paul thomas anderson",
+  "wes anderson", "spielberg", "leone", "godard", "truffaut", "malick", "ozu", "wilder", "lean", "melville", "polanski", "almodóvar", "almodovar",
+  "kitano", "lynne ramsay", "jane campion", "sofia coppola", "agnès varda", "agnes varda", "chaplin", "keaton", "eastwood", "coen", "linklater",
+  "jarmusch", "kaurismäki", "kaurismaki", "tati", "renoir", "bresson", "antonioni", "visconti", "pasolini", "herzog", "fassbinder", "wenders"];
+const REGLES_TAGS = [
+  ["Court", (f) => f.d && f.d < 90],
+  ["Long", (f) => f.d > 150],
+  ["Drôle", (f) => aGenre(f, "comedie") && !aGenre(f, "drame", "horreur")],
+  ["Suspense", (f) => aGenre(f, "thriller") || aMot(f, "suspense")],
+  ["Mindfuck", (f) => aMot(f, "mindfuck", "mind-bending", "nonlinear", "non-linear", "dream world", "alternate reality", "time loop", "unreliable narrator")],
+  ["Étrange", (f) => aMot(f, "surreal", "absurd", "experimental", "avant-garde", "bizarre")],
+  ["Bouleversant", (f) => aMot(f, "tearjerker", "grief", "terminal illness", "loss of loved one", "heartbreak")],
+  ["Culte", (f) => aMot(f, "cult film", "cult classic") || (f.ni >= 8.3 && f.a && f.a < 2005)],
+  ["Contemplatif", (f) => aMot(f, "slow cinema", "contemplative", "meditative", "minimalism")],
+  ["Lent", (f) => aMot(f, "slow cinema", "slow burn")],
+  ["Rapide", (f) => aGenre(f, "action") && f.d && f.d < 125],
+  ["Grand réalisateur", (f) => (f.r || []).some((r) => GRANDS.some((g) => norm(r).includes(norm(g))))],
+  ["Pas pour tout le monde", (f) => +(ed(f.cle).ci || f.ci || 0) >= 4],
+  ["Choquant", (f) => aMot(f, "gore", "rape", "incest", "torture", "extreme violence", "disturbing", "body horror")],
+  ["Réconfortant", (f) => (aGenre(f, "familial", "animation") || aMot(f, "feel-good", "heartwarming", "friendship")) && !aGenre(f, "horreur", "guerre")],
+  ["Mélancolique", (f) => aMot(f, "melancholy", "loneliness", "nostalgia", "nostalgic", "solitude", "regret")],
+  ["Feel-good", (f) => aMot(f, "feel-good", "heartwarming", "uplifting")],
+  ["Musique splendide", (f) => aGenre(f, "musique") || aMot(f, "musical", "music score")],
+  ["Original", (f) => aMot(f, "original story", "unique", "high concept")],
+];
+const REGLES_TW = [
+  ["Violence", (f) => aGenre(f, "guerre") || aMot(f, "violence", "murder", "massacre", "shootout", "torture", "brutality")],
+  ["Gore", (f) => aMot(f, "gore", "splatter", "dismemberment", "graphic violence")],
+  ["Body Horror", (f) => aMot(f, "body horror", "mutation", "transformation")],
+  ["Suicide", (f) => aMot(f, "suicide")],
+  ["Agression sexuelle", (f) => aMot(f, "rape", "sexual assault", "sexual abuse", "sexual violence")],
+  ["Drogues", (f) => aMot(f, "drug", "heroin", "cocaine", "addiction", "overdose", "meth")],
+  ["Inceste", (f) => aMot(f, "incest")],
+  ["Pédophilie", (f) => aMot(f, "pedophil", "child abuse", "child molest")],
+  ["Thèmes sexuels", (f) => aMot(f, "sex", "nudity", "erotic", "prostitut", "pornograph")],
+  ["Violence animal", (f) => aMot(f, "animal cruelty", "animal abuse", "animal death", "killing an animal", "dog dies")],
+  ["Violence psychologique", (f) => aMot(f, "psychological abuse", "gaslighting", "manipulation", "domestic abuse", "domestic violence", "emotional abuse", "bullying")],
+  ["Langage Grossier", (f) => aMot(f, "profanity", "foul language", "swearing")],
+];
+// le nom tel qu'il est utilisé sur le site (« Langage Grossier » chez toi, « Langage grossier » ailleurs)
+const nomLocal = (nom, liste) => liste.find((x) => norm(x) === norm(nom)) || nom;
+function autoDe(f, quoi) {
+  const e = ed(f.cle);
+  const regles = quoi === "tw" ? REGLES_TW : REGLES_TAGS, liste = quoi === "tw" ? propTw() : propTags();
+  const non = (quoi === "tw" ? e.twNon : e.non) || [], deja = e[quoi] || [];
+  const r = [];
+  for (const [nom, test] of regles) {
+    const n = nomLocal(nom, liste);
+    try { if (test(f) && !non.some((x) => norm(x) === norm(n)) && !deja.some((x) => norm(x) === norm(n))) r.push(n); } catch { /* donnée absente */ }
+  }
+  return r;
+}
+// ce que voient les visiteurs : les mots-clés posés à la main, plus les automatiques pas refusés
+const tagsDe = (f) => [...(ed(f.cle).tags || []), ...autoDe(f, "tags")];
+const twDe = (f) => [...(ed(f.cle).tw || []), ...autoDe(f, "tw")];
+// v7 : orthographe corrigée (les films gardent leurs mots-clés)
+const RENOMMES = { "Passionant": "Passionnant", "Intérêt publique": "Intérêt public", "Suspens": "Suspense" };
+function corrigerNoms() {
+  const e = W.edits; let n = 0;
+  const r = (x) => { if (RENOMMES[x]) { n++; return RENOMMES[x]; } return x; };
+  const uniq = (l) => [...new Set(l)];
+  if (e.propTags) e.propTags = uniq(e.propTags.map(r));
+  for (const k of ["styles", "desc"]) if (e[k]) for (const [a, b] of Object.entries(RENOMMES)) if (e[k][a] !== undefined) { if (e[k][b] === undefined) e[k][b] = e[k][a]; delete e[k][a]; n++; }
+  for (const f of Object.values(e.films || {})) for (const k of ["tags", "non"]) if (f[k]) f[k] = uniq(f[k].map(r));
+  return n;
+}
 const NIVEAUX = ["", "Grand public", "Facile d'accès", "Un peu exigeant", "Pour cinéphiles", "Pour cinéphiles confirmés"];
 const nomNote = () => W.edits.nomNote || "Note Louison";
 const niveau = (f) => +(ed(f.cle).ci || f.ci || 0);
@@ -246,7 +326,7 @@ function proximite(a, b) {
   const inter = (x, y) => (x || []).filter((v) => (y || []).includes(v)).length;
   s += 3 * inter(a.r, b.r);
   const g = inter(a.g, b.g); s += g ? g / Math.max(a.g.length, b.g.length) : 0;
-  s += 0.8 * inter(ed(a.cle).tags, ed(b.cle).tags);
+  s += 0.8 * inter(tagsDe(a), tagsDe(b));
   s += 0.6 * inter(a.ac, b.ac);
   s += 0.25 * Math.min(4, inter(a.mc, b.mc));
   if (a.a && b.a && Math.abs(a.a - b.a) < 8) s += 0.2;
@@ -390,8 +470,8 @@ function filtrer(films) {
     if ((dmin || dmax) && !f.d) return false;
     if (dmin && f.d < dmin) return false;
     if (dmax && f.d > dmax) return false;
-    if (F.tags.length && !F.tags.every((t) => (e.tags || []).includes(t))) return false;          // toutes les étiquettes cochées
-    if (F.sans.length && F.sans.some((t) => (e.tw || []).includes(t))) return false;              // aucun avertissement exclu
+    if (F.tags.length) { const tg = tagsDe(f); if (!F.tags.every((t) => tg.includes(t))) return false; }   // toutes les étiquettes cochées
+    if (F.sans.length) { const tw = twDe(f); if (F.sans.some((t) => tw.includes(t))) return false; }       // aucun avertissement exclu
     if (F.pf.length && !F.pf.some((p) => pfDe(f).includes(p))) return false;                      // sur au moins une plateforme cochée
     if (F.niveau && niveau(f) > +F.niveau) return false;                                          // pas trop pointu
     if (F.masquerVus && W.vus[f.cle] != null) return false;
@@ -419,8 +499,8 @@ function trier(films, m) {
 
 function panneauFiltres(films) {
   const F = W.filtres, tri = (a, b) => a.localeCompare(b, "fr");
-  const tags = [...new Set(films.flatMap((f) => ed(f.cle).tags || []))].sort(tri);
-  const tws = [...new Set(films.flatMap((f) => ed(f.cle).tw || []))].sort(tri);
+  const tags = [...new Set(films.flatMap(tagsDe))].sort(tri);
+  const tws = [...new Set(films.flatMap(twDe))].sort(tri);
   const presentes = new Set(films.flatMap(pfDe));
   const pfs = PF_PRINCIPALES.map(([n]) => n).filter((n) => presentes.has(n));
   const nb = F.tags.length + F.sans.length + F.pf.length;
@@ -522,7 +602,7 @@ function ouvrirFiche(cle, edition) {
         ${niveau(f) ? `<div class="ci-ligne">${jauge(niveau(f))}<span>${NIVEAUX[niveau(f)]}</span></div>` : ""}
         ${edition ? `<div class="edition-fiche" data-edit-film="${h(cle)}">${champsFilm(cle)}
           <div class="actions-fiche"><button class="bouton plein" data-enregistrer-fiche>Enregistrer</button><button class="bouton petit" data-annuler-fiche>Fermer l'édition</button></div></div>` : `
-        ${(e.tags || []).length ? `<div class="puces">${e.tags.map((t) => puce(t)).join("")}</div>` : ""}
+        ${tagsDe(f).length ? `<div class="puces">${tagsDe(f).map((t) => puce(t)).join("")}</div>` : ""}
         ${motPerso ? `<p class="mot perso-mot"><span class="mini">Pour toi</span>${h(motPerso)}</p>` : ""}
         ${e.mot || f.cmt ? `<p class="mot">${h(e.mot || f.cmt)}</p>` : ""}
         ${(e.pour || []).length || (e.contre || []).length ? `<div class="pour-contre">
@@ -530,7 +610,7 @@ function ouvrirFiche(cle, edition) {
           <div><h3>Points négatifs</h3><ul>${liste(e.contre)}</ul></div></div>` : ""}
         ${editeurActif() ? `<p><button class="bouton petit" data-editer-fiche>✎ Modifier (messages, points forts…)</button></p>` : ""}`}
         ${f.s ? `<p class="sous" style="margin:10px 0">${h(f.s)}</p>` : ""}
-        ${(e.tw || []).length ? `<div class="tw-cache"><button class="puce tw" data-tw>${svgIcone("attention")}Avertissements (${e.tw.length})</button><div class="puces" hidden style="margin-top:8px">${e.tw.map((t) => puce(t, { tw: true })).join("")}</div></div>` : ""}
+        ${twDe(f).length ? `<div class="tw-cache"><button class="puce tw" data-tw>${svgIcone("attention")}Avertissements (${twDe(f).length})</button><div class="puces" hidden style="margin-top:8px">${twDe(f).map((t) => puce(t, { tw: true })).join("")}</div></div>` : ""}
         ${pf ? `<div class="fournisseurs" style="margin-top:14px"><span class="mini">Sur</span>${pf}</div>` : ""}
         <div class="actions-fiche">${liens}</div>
         <div class="actions-fiche">
@@ -791,6 +871,7 @@ async function connecterEditeur() {
     const r = await api("GET", "/contents/data/edits.json");
     W.sha = r.sha;
     W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, JSON.parse(deb64(r.content)));
+    if (corrigerNoms()) W.modifie = true;
   } catch (e) {
     if (!/introuvable/.test(e.message)) throw e;
     W.sha = "";                                   // pas encore de fichier : il sera créé au premier enregistrement
@@ -818,7 +899,9 @@ function vueEditeur(params) {
     return;
   }
   const onglet = params.get("o") || "films";
-  const nav = `<div class="filtres"><a class="puce${onglet === "films" ? " actif" : ""}" href="#/editeur?o=films">Films</a>
+  const aRelire = W.donnees.films.filter((f) => !f.hors && !ed(f.cle).rev);
+  const nav = `<div class="filtres"><a class="puce${onglet === "relire" ? " actif" : ""}" href="#/editeur?o=relire">À relire${aRelire.length ? ` (${aRelire.length})` : ""}</a>
+    <a class="puce${onglet === "films" ? " actif" : ""}" href="#/editeur?o=films">Films</a>
     <a class="puce${onglet === "personnes" ? " actif" : ""}" href="#/editeur?o=personnes">Personnes</a>
     <a class="puce${onglet === "reglages" ? " actif" : ""}" href="#/editeur?o=reglages">Réglages</a>
     <span style="flex:1"></span><button class="bouton petit" data-deconnexion>Se déconnecter</button></div>`;
@@ -827,6 +910,15 @@ function vueEditeur(params) {
   if (params.get("film")) { $("#vue").innerHTML = nav + editeurFilm(params.get("film")) + barre; return; }
   if (params.get("p")) { $("#vue").innerHTML = nav + editeurPersonne(params.get("p")) + barre; return; }
   if (onglet === "reglages") { $("#vue").innerHTML = nav + editeurReglages() + barre; return; }
+  if (onglet === "relire") {
+    // les films pas encore relus, les plus récents dans la liste d'abord (nouveaux films publiés par Silencio)
+    const ordre = aRelire.slice().sort((a, b) => (a.rang ?? 999) - (b.rang ?? 999));
+    $("#vue").innerHTML = nav + `<h1 class="titre-page">À relire</h1>
+      <p class="sous">Les mots-clés et avertissements en pointillés sont posés automatiquement (genres, durée, mots-clés TMDB). Touche-en un pour le refuser, ajoute ce qui manque, puis « C'est bon ».</p>
+      ${ordre.length ? `<p><button class="bouton petit" data-relu-tout>Tout marquer comme relu</button></p>${ordre.slice(0, 40).map(ligneRelire).join("")}${ordre.length > 40 ? `<p class="mini">Et ${ordre.length - 40} autres : ils apparaissent au fur et à mesure.</p>` : ""}`
+        : `<p class="vide">Tout est relu. Les nouveaux films de la liste arriveront ici.</p>`}` + barre;
+    return;
+  }
   if (onglet === "personnes") {
     const ps = Object.entries(W.edits.personnes);
     $("#vue").innerHTML = nav + `<h1 class="titre-page">Personnes</h1>
@@ -841,14 +933,33 @@ function vueEditeur(params) {
     <div class="filtres"><input class="recherche" data-q-editeur placeholder="Chercher" value="${h(params.get("q") || "")}"></div>
     <p class="mini">Ctrl + clic (ou Maj + clic pour une plage) pour choisir plusieurs films et les modifier d'un coup.</p>
     ${films.map((f) => { const e = ed(f.cle); return `<div class="ligne-edit${(W.sel || new Set()).has(f.cle) ? " choisi" : ""}" data-sel="${h(f.cle)}">${f.p ? `<img src="${IMG}w92${h(f.p)}" alt="">` : "<span></span>"}
-      <div><b>${h(f.t)}</b> <span class="mini">${h(f.a || "")}</span><div class="mini">${[...(e.tags || []), ...(e.tw || []).map((t) => "⚠ " + t)].map(h).join(", ") || "—"}</div></div>
+      <div><b>${h(f.t)}</b> <span class="mini">${h(f.a || "")}</span><div class="mini">${[...tagsDe(f), ...twDe(f).map((t) => "⚠ " + t)].map(h).join(", ") || "—"}</div></div>
       <a class="bouton petit" href="#/editeur?film=${encodeURIComponent(f.cle)}">Modifier</a></div>`; }).join("")}` + barre;
 }
 
-function champListe(nom, valeurs, proposes, etiquette) {
-  const tous = [...new Set([...proposes, ...valeurs])];
-  return `<label class="etiq">${etiquette}</label><div class="puces" data-groupe="${nom}">
-    ${tous.map((t) => puce(t, { balise: "button", tw: nom === "tw", actif: valeurs.includes(t), attrs: `data-bascule="${h(t)}"` })).join("")}
+// une ligne de la page « À relire » : affiche, titre, mots-clés et avertissements (auto en pointillés)
+function ligneRelire(f) {
+  const e = ed(f.cle);
+  const puces = (nom) => {
+    const auto = autoDe(f, nom), mains = e[nom] || [], prop = nom === "tw" ? propTw() : propTags();
+    const reste = prop.filter((x) => !mains.includes(x) && !auto.includes(x));
+    return `<div class="puces" data-groupe="${nom}">${mains.map((t) => puce(t, { balise: "button", tw: nom === "tw", actif: true, attrs: `data-bascule="${h(t)}" title="Touche pour l'enlever"` })).join("")}
+      ${auto.map((t) => puce(t, { balise: "button", tw: nom === "tw", actif: true, attrs: `data-bascule="${h(t)}" data-auto="1" title="Automatique : touche pour le refuser"` })).join("")}
+      <select class="ajout-puce" data-ajout-puce="${nom}"><option value="">+ ${nom === "tw" ? "avertissement" : "mot-clé"}</option>${reste.map((x) => `<option>${h(x)}</option>`).join("")}</select></div>`;
+  };
+  return `<div class="ligne-relire" data-relire data-edit-film="${h(f.cle)}">${f.p ? `<img src="${IMG}w92${h(f.p)}" alt="">` : "<span></span>"}
+    <div><a href="#/editeur?film=${encodeURIComponent(f.cle)}"><b>${h(f.t)}</b></a> <span class="mini">${h([f.a, (f.r || [])[0]].filter(Boolean).join(" · "))}</span>
+      ${puces("tags")}${puces("tw")}</div>
+    <button class="bouton petit" data-relu="${h(f.cle)}">C'est bon</button></div>`;
+}
+function champListe(nom, valeurs, proposes, etiquette, f) {
+  const auto = f ? autoDe(f, nom) : [], e = f ? ed(f.cle) : {};
+  const refuses = f ? (nom === "tw" ? e.twNon : e.non) || [] : [];
+  const tous = [...new Set([...proposes, ...valeurs, ...auto])];
+  const etat = (t) => auto.includes(t) ? ` data-auto="1" title="Posé automatiquement : touche pour le refuser"`
+    : refuses.some((x) => norm(x) === norm(t)) ? ` data-refuse="1" title="Refusé : touche pour le remettre"` : "";
+  return `<label class="etiq">${etiquette}${auto.length ? ` · <span class="auto-leg">pointillés = automatique</span>` : ""}</label><div class="puces" data-groupe="${nom}">
+    ${tous.map((t) => puce(t, { balise: "button", tw: nom === "tw", actif: valeurs.includes(t) || auto.includes(t), attrs: `data-bascule="${h(t)}"${etat(t)}` })).join("")}
     <input class="champ" style="width:160px;min-height:30px;padding:4px 10px" placeholder="+ autre" data-libre="${nom}"></div>`;
 }
 function editeurFilm(cle) {
@@ -877,8 +988,8 @@ function champsFilm(cle) {
     </div>
     <label class="etiq">Niveau cinéphile${f.ci ? ` · calculé : ${f.ci}` : ""}</label>
     <div class="puces" data-niveau-film>${[1, 2, 3, 4, 5].map((n) => `<button class="puce${(e.ci || f.ci) === n ? " actif" : ""}" data-ci="${n}" title="${NIVEAUX[n]}">${n} · ${NIVEAUX[n]}</button>`).join("")}${e.ci ? `<button class="puce" data-ci="0">Revenir au calcul</button>` : ""}</div>
-    ${champListe("tags", e.tags || [], propTags(), "Étiquettes")}
-    ${champListe("tw", e.tw || [], propTw(), "Avertissements")}`;
+    ${champListe("tags", e.tags || [], propTags(), "Mots-clés", f.cle ? f : null)}
+    ${champListe("tw", e.tw || [], propTw(), "Avertissements", f.cle ? f : null)}`;
 }
 
 function editeurReglages() {
@@ -980,8 +1091,12 @@ function appliquerSelection(champ, v) {
     if (tous) p.spe = (p.spe || []).filter((c) => !cles.includes(c));
     toast(`${tous ? "Retirés de" : "Ajoutés à"} la page de ${p.nom}`);
   } else {
-    const tous = cles.every((c) => (ed(c)[champ] || []).includes(v));    // tous l'ont déjà : on l'enlève à tous
-    cles.forEach((c) => { const e = editFilm(c); e[champ] = tous ? (e[champ] || []).filter((x) => x !== v) : [...new Set([...(e[champ] || []), v])]; });
+    const eff = (c) => { const f = W.parCle.get(c); return f ? (champ === "tw" ? twDe(f) : tagsDe(f)) : ed(c)[champ] || []; };
+    const kNon = champ === "tw" ? "twNon" : "non";
+    const tous = cles.every((c) => eff(c).includes(v));    // tous l'ont déjà : on l'enlève à tous (et on refuse l'automatique)
+    cles.forEach((c) => { const e = editFilm(c);
+      if (tous) { e[champ] = (e[champ] || []).filter((x) => x !== v); e[kNon] = [...new Set([...(e[kNon] || []), v])]; }
+      else { e[champ] = [...new Set([...(e[champ] || []), v])]; e[kNon] = (e[kNon] || []).filter((x) => norm(x) !== norm(v)); } });
     toast(`${v} : ${tous ? "retiré de" : "ajouté à"} ${cles.length} film${cles.length > 1 ? "s" : ""}`);
   }
   W.modifie = true;
@@ -1092,9 +1207,25 @@ document.addEventListener("click", async (ev) => {
   }
   if (t.matches("[data-bascule]")) {
     const groupe = t.closest("[data-groupe]").dataset.groupe, cle = t.closest("[data-edit-film]").dataset.editFilm;
-    const e = editFilm(cle), v = t.dataset.bascule;
-    e[groupe] = (e[groupe] || []).includes(v) ? e[groupe].filter((x) => x !== v) : [...(e[groupe] || []), v];
-    t.classList.toggle("actif"); marquer(); return;
+    const e = editFilm(cle), v = t.dataset.bascule, kNon = groupe === "tw" ? "twNon" : "non";
+    if (t.dataset.auto) e[kNon] = [...new Set([...(e[kNon] || []), v])];                 // refuser un automatique
+    else if (t.dataset.refuse) e[kNon] = (e[kNon] || []).filter((x) => norm(x) !== norm(v));   // le remettre
+    else e[groupe] = (e[groupe] || []).includes(v) ? e[groupe].filter((x) => x !== v) : [...(e[groupe] || []), v];
+    marquer();
+    const zone = t.closest("[data-relire]");
+    if (zone) { zone.outerHTML = ligneRelire(W.parCle.get(cle)); return; }
+    const bloc = t.closest("[data-groupe]"), f = W.parCle.get(cle);
+    bloc.previousElementSibling.remove(); bloc.outerHTML = champListe(groupe, e[groupe] || [], groupe === "tw" ? propTw() : propTags(), groupe === "tw" ? "Avertissements" : "Mots-clés", f);
+    return;
+  }
+  if (t.matches("[data-relu]")) {
+    editFilm(t.dataset.relu).rev = 1; marquer();
+    t.closest("[data-relire]").remove();
+    return;
+  }
+  if (t.matches("[data-relu-tout]")) {
+    if (!confirm("Marquer tous les films comme relus ? Leurs mots-clés automatiques restent affichés.")) return;
+    W.donnees.films.forEach((f) => { if (!f.hors) editFilm(f.cle).rev = 1; }); marquer(); return rendre();
   }
   if (t.matches("[data-ajout-personne]")) {
     const nom = $("#nouvelle").value.trim(); if (!nom) return;
@@ -1207,6 +1338,12 @@ document.addEventListener("change", (ev) => {
   }
   if (t.matches("select[data-f]")) { W.filtres[t.dataset.f] = t.value; rendre(); }
   if (t.matches("[data-sel-champ]")) { appliquerSelection(t.dataset.selChamp, t.value); t.value = ""; return; }
+  if (t.matches("[data-ajout-puce]")) {
+    const ligne = t.closest("[data-relire]"), cle = ligne.dataset.editFilm, k = t.dataset.ajoutPuce, v = t.value;
+    if (!v) return;
+    const e = editFilm(cle); e[k] = [...new Set([...(e[k] || []), v])]; marquer();
+    ligne.outerHTML = ligneRelire(W.parCle.get(cle)); return;
+  }
   if (t.matches("[data-import]") && t.files[0]) importer(t.files[0], t.dataset.import).catch(() => toast("Fichier illisible"));
 });
 window.addEventListener("hashchange", () => { rendre(); barreSelection(); });

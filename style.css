@@ -170,8 +170,8 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 .panneau-filtres > summary { list-style: none; cursor: pointer; }
 .panneau-filtres > summary::-webkit-details-marker { display: none; }
 .panneau-filtres[open] > summary { margin-bottom: 10px; }
-.groupe-f { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: start; margin: 8px 0; }
-.groupe-f .etiq { margin: 7px 0 0; }
+.groupe-f { display: block; margin: 14px 0 0; }
+.groupe-f .etiq { display: block; margin: 0 0 8px; font-size: 13px; color: var(--texte-3); }
 .case-puce { cursor: pointer; }
 .case-puce input { position: absolute; opacity: 0; pointer-events: none; }
 .case-puce input:focus-visible + .puce { outline: 2px solid #fff; outline-offset: 2px; }
@@ -238,3 +238,19 @@ label.etiq { display: block; font-size: 12.5px; color: var(--texte-3); margin: 1
 .fourchette { height: 40px; background: var(--carte); }
 body:has(#barre-sel) #toast { bottom: 150px; }
 @media (min-width: 900px) { #barre-sel { flex-wrap: nowrap; } }
+
+/* v7 : mots-clés automatiques (mode éditeur) */
+.puce[data-auto] { border-style: dashed; }
+.puce[data-refuse] { opacity: .45; text-decoration: line-through; }
+.auto-leg { color: var(--texte-3); }
+.ligne-relire { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--ligne); }
+.ligne-relire > img { width: 46px; border-radius: var(--r); }
+.ligne-relire a { color: inherit; text-decoration: none; }
+.ligne-relire .puces { margin-top: 8px; }
+.ajout-puce { height: 30px; padding: 0 8px; background: transparent; border: 1px dashed var(--ligne-2); border-radius: 999px; color: var(--texte-2); font-size: 13px; }
+/* un automatique reste en pointillés, non rempli : on voit d'un coup d'œil ce qui est à confirmer */
+.puce.actif[data-auto] { background: transparent; color: #fff; border: 1px dashed rgba(255,255,255,.7); }
+.puce.coloree.actif[data-auto] { color: var(--c); border-color: var(--c); }
+.puce.tw.actif[data-auto] { color: #ffb3ad; border-color: rgba(224,72,62,.8); }
+.puce.tw.actif:not([data-auto]) { background: #e0483e; border-color: #e0483e; color: #fff; }
+.puce.tw.actif:not([data-auto]) .ic { color: #fff; }
