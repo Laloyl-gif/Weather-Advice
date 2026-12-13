@@ -5526,23 +5526,11 @@
   }
  },
  "personnes": {
-  "test": {
-   "nom": "Test",
-   "films": [
-    "m:1299655"
-   ],
-   "spe": [
-    "m:1299655"
-   ],
-   "salut": "Salut test",
-   "mot": "tu trouveras les films que je te conseil"
-  },
-  "test2": {
-   "nom": "test 2",
+  "aubane": {
+   "nom": "Aubane",
    "films": [],
-   "salut": "salut test 2",
-   "mot": "Test 2",
-   "spe": []
+   "salut": "Salutation compagnon chercheur de bon film !",
+   "mot": "Hésite pas à me solliciter si tu cherches des films en particulier pour que je puisse te faire des recommandations personnalisés."
   }
  },
  "tags": [],
