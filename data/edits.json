@@ -3838,6 +3838,26 @@
   "Grand réalisateur": {
    "i": "clap",
    "c": "#fed801"
+  },
+  "Musiques splendides": {
+   "c": "#b3d154",
+   "i": "musique"
+  },
+  "Intérêt publique": {
+   "c": "#c23d76",
+   "i": "bulle"
+  },
+  "Grandes performances d'acteurs": {
+   "i": "masque",
+   "c": "#f7d1fe"
+  },
+  "Rapide": {
+   "i": "eclair",
+   "c": "#fbf8bb"
+  },
+  "Humour beauf": {
+   "c": "#bf5a0f",
+   "i": "biere"
   }
  },
  "propTags": [
@@ -3859,7 +3879,9 @@
   "Mood",
   "Musiques splendides",
   "Intérêt publique",
-  "Grandes performances d'acteurs"
+  "Grandes performances d'acteurs",
+  "Rapide",
+  "Humour beauf"
  ],
  "propTw": [
   "Violence",
