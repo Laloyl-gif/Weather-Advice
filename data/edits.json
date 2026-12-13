@@ -164,7 +164,8 @@
     "Mise en scène",
     "Musiques mémorables",
     "Ambiance"
-   ]
+   ],
+   "rev": 1
   },
   "m:9426": {
    "tags": [
@@ -227,7 +228,11 @@
     "Film muet en noir et blanc il faut s'y attendre",
     "un peu simpliste"
    ],
-   "mot": "The Artist est pour une de mes plus belles surprises de 2026, oui c'est un film muet en noir et blanc sorti en 2011, mais qu'est ce que c'est ingénieux, bien joué, bien rythmé.\n\nC'est un film qui fait tout très bien, et qui tente quelque chose d'original, une déclaration d'amour au film muet qui nous fait sourire par sa beauté. Et qui est aussi très émouvant par moment.\n\nJean Dujardin est exceptionnel et je défendrais son oscar toujours (surtout qu'il y avait pas beaucoup de concurrence cette année la, rare sont les performances qui m'ont autant donné d'émotions différenteS avec un grand S."
+   "mot": "The Artist est pour une de mes plus belles surprises de 2026, oui c'est un film muet en noir et blanc sorti en 2011, mais qu'est ce que c'est ingénieux, bien joué, bien rythmé.\n\nC'est un film qui fait tout très bien, et qui tente quelque chose d'original, une déclaration d'amour au film muet qui nous fait sourire par sa beauté. Et qui est aussi très émouvant par moment.\n\nJean Dujardin est exceptionnel et je défendrais son oscar toujours (surtout qu'il y avait pas beaucoup de concurrence cette année la, rare sont les performances qui m'ont autant donné d'émotions différenteS avec un grand S.",
+   "non": [
+    "Grand réalisateur"
+   ],
+   "rev": 1
   },
   "m:389": {
    "tags": [
@@ -704,7 +709,12 @@
     "Passionnant",
     "Suspense",
     "Grand réalisateur"
-   ]
+   ],
+   "tw": [
+    "Violence psychologique",
+    "Personne controversée"
+   ],
+   "rev": 1
   },
   "m:274": {
    "tags": [
@@ -1014,8 +1024,10 @@
    "tags": [
     "Culte",
     "Feel-good",
-    "Drôle"
-   ]
+    "Drôle",
+    "Bouleversant"
+   ],
+   "rev": 1
   },
   "m:185": {
    "tags": [
@@ -1210,8 +1222,15 @@
   "m:558": {
    "tags": [
     "Culte",
-    "Drôle"
-   ]
+    "Drôle",
+    "Passionnant",
+    "Mood",
+    "Rapide"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:1725": {
    "tags": [
@@ -1237,8 +1256,14 @@
   },
   "m:557": {
    "tags": [
-    "Culte"
-   ]
+    "Culte",
+    "Passionnant",
+    "Mood"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:245891": {
    "tags": [
@@ -1352,7 +1377,11 @@
     "Grand réalisateur",
     "Pas pour tout le monde",
     "Mood"
-   ]
+   ],
+   "tw": [
+    "Thèmes sexuels"
+   ],
+   "rev": 1
   },
   "m:80": {
    "tags": [
@@ -1433,7 +1462,11 @@
     "Drôle",
     "Original",
     "Mood"
-   ]
+   ],
+   "non": [
+    "Grand réalisateur"
+   ],
+   "rev": 1
   },
   "m:334": {
    "tags": [
@@ -1621,7 +1654,11 @@
     "Visuellement fou",
     "Mood",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "tw": [
+    "Thèmes sexuels"
+   ],
+   "rev": 1
   },
   "m:682012": {
    "tags": [
@@ -1853,7 +1890,14 @@
     "Passionnant",
     "Suspense",
     "Intérêt public"
-   ]
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "non": [
+    "Pas pour tout le monde"
+   ],
+   "rev": 1
   },
   "m:1495": {
    "tags": [
@@ -1916,7 +1960,12 @@
     "Passionnant",
     "Grand réalisateur",
     "Mood"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Violence psychologique"
+   ],
+   "rev": 1
   },
   "m:38142": {
    "tags": [
@@ -2084,7 +2133,11 @@
     "Grand réalisateur",
     "Original",
     "Musiques splendides"
-   ]
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:134": {
    "tags": [
@@ -2219,7 +2272,8 @@
    "tags": [
     "Feel-good",
     "Drôle"
-   ]
+   ],
+   "rev": 1
   },
   "m:1175942": {
    "tags": [
@@ -2383,7 +2437,8 @@
     "Grand réalisateur",
     "Pas pour tout le monde",
     "Original"
-   ]
+   ],
+   "rev": 1
   },
   "m:141": {
    "tags": [
@@ -2429,7 +2484,8 @@
     "Suspense",
     "Pas pour tout le monde",
     "Original"
-   ]
+   ],
+   "rev": 1
   },
   "m:638": {
    "tags": [
@@ -2479,7 +2535,13 @@
     "Pas pour tout le monde",
     "Original",
     "Mood"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Agression sexuelle",
+    "Violence psychologique"
+   ],
+   "rev": 1
   },
   "m:13363": {
    "tags": [
@@ -2508,7 +2570,16 @@
     "Pas pour tout le monde",
     "Original",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Violence psychologique",
+    "Thèmes sexuels"
+   ],
+   "non": [
+    "Grand réalisateur"
+   ],
+   "rev": 1
   },
   "m:2291": {
    "tags": [
@@ -2532,7 +2603,13 @@
     "Pas pour tout le monde",
     "Choquant",
     "Original"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Agression sexuelle",
+    "Violence psychologique"
+   ],
+   "rev": 1
   },
   "m:470": {
    "tags": [
@@ -2894,7 +2971,8 @@
     "Grand réalisateur",
     "Original",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "rev": 1
   },
   "m:9428": {
    "tags": [
@@ -2928,7 +3006,8 @@
     "Passionnant",
     "Suspense",
     "Grand réalisateur"
-   ]
+   ],
+   "rev": 1
   },
   "m:873": {
    "tags": [
@@ -3126,8 +3205,19 @@
   },
   "m:299536": {
    "tags": [
-    "Visuellement fou"
-   ]
+    "Visuellement fou",
+    "Culte",
+    "Passionnant",
+    "Suspense",
+    "Original"
+   ],
+   "non": [
+    "Grand réalisateur"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:335984": {
    "tags": [
@@ -3136,7 +3226,11 @@
     "Suspense",
     "Grand réalisateur",
     "Mood"
-   ]
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:315162": {
    "tags": [
@@ -3144,7 +3238,11 @@
     "Drôle",
     "Suspense",
     "Rapide"
-   ]
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:399174": {
    "tags": [
@@ -3167,7 +3265,8 @@
     "Mood",
     "Musiques splendides",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "rev": 1
   },
   "m:194662": {
    "tags": [
@@ -3224,7 +3323,8 @@
     "Suspense",
     "Original",
     "Musiques splendides"
-   ]
+   ],
+   "rev": 1
   },
   "m:2567": {
    "tags": [
@@ -3263,8 +3363,15 @@
   },
   "m:284052": {
    "tags": [
-    "Visuellement fou"
-   ]
+    "Visuellement fou",
+    "Passionnant",
+    "Suspense",
+    "Original"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:23150": {
    "tags": [
@@ -3318,7 +3425,8 @@
     "Grand réalisateur",
     "Original",
     "Intérêt public"
-   ]
+   ],
+   "rev": 1
   },
   "m:23154": {
    "tags": [
@@ -3338,7 +3446,12 @@
     "Pas pour tout le monde",
     "Choquant",
     "Original"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Violence psychologique"
+   ],
+   "rev": 1
   },
   "m:1029955": {
    "tags": [
@@ -3391,7 +3504,12 @@
     "Choquant",
     "Intérêt public",
     "Grandes performances d'acteurs"
-   ]
+   ],
+   "tw": [
+    "Violence",
+    "Violence psychologique"
+   ],
+   "rev": 1
   },
   "m:6977": {
    "tags": [
@@ -3464,8 +3582,14 @@
    "tags": [
     "Passionnant",
     "Grand réalisateur",
-    "Musiques splendides"
-   ]
+    "Musiques splendides",
+    "Culte",
+    "Visuellement fou"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:1675": {
    "tags": [
@@ -3507,7 +3631,11 @@
     "Suspense",
     "Original",
     "Intérêt public"
-   ]
+   ],
+   "non": [
+    "Grand réalisateur"
+   ],
+   "rev": 1
   },
   "m:1339713": {
    "tags": [
@@ -3612,7 +3740,8 @@
    "tags": [
     "Passionnant",
     "Musiques splendides"
-   ]
+   ],
+   "rev": 1
   },
   "m:974576": {
    "tags": [
@@ -3730,8 +3859,13 @@
     "Passionnant",
     "Suspense",
     "Grand réalisateur",
-    "Original"
-   ]
+    "Original",
+    "Rapide"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:179150": {
    "tags": [
@@ -3739,7 +3873,8 @@
     "Drôle",
     "Suspense",
     "Original"
-   ]
+   ],
+   "rev": 1
   },
   "m:802": {
    "tags": [
@@ -3780,8 +3915,11 @@
   "m:22954": {
    "tags": [
     "Passionnant",
-    "Grand réalisateur"
-   ]
+    "Grand réalisateur",
+    "Feel-good",
+    "Suspense"
+   ],
+   "rev": 1
   },
   "m:4944": {
    "tags": [
@@ -3847,7 +3985,8 @@
     "Suspense",
     "Pas pour tout le monde",
     "Original"
-   ]
+   ],
+   "rev": 1
   },
   "m:5516": {
    "tags": [
@@ -3923,7 +4062,11 @@
     "Drôle",
     "Pas pour tout le monde",
     "Original"
-   ]
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
   },
   "m:359724": {
    "tags": [
@@ -3985,8 +4128,12 @@
   "m:290098": {
    "tags": [
     "Grand réalisateur",
-    "Choquant"
-   ]
+    "Choquant",
+    "Mindfuck",
+    "Étrange",
+    "Passionnant"
+   ],
+   "rev": 1
   },
   "m:11545": {
    "tags": [
@@ -4090,6 +4237,31 @@
     "Culte",
     "Visuellement fou",
     "Passionnant"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
+  },
+  "m:284054": {
+   "tags": [
+    "Passionnant",
+    "Suspense",
+    "Original",
+    "Musiques splendides"
+   ],
+   "tw": [
+    "Violence"
+   ],
+   "rev": 1
+  },
+  "m:1726": {
+   "tags": [
+    "Culte",
+    "Passionnant",
+    "Drôle",
+    "Suspense",
+    "Mood"
    ],
    "tw": [
     "Violence"
