@@ -254,3 +254,10 @@ body:has(#barre-sel) #toast { bottom: 150px; }
 .puce.tw.actif[data-auto] { color: #ffb3ad; border-color: rgba(224,72,62,.8); }
 .puce.tw.actif:not([data-auto]) { background: #e0483e; border-color: #e0483e; color: #fff; }
 .puce.tw.actif:not([data-auto]) .ic { color: #fff; }
+/* v8 : avis des autres visiteurs, partage */
+.avis-amis { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ligne); }
+.avis-amis h3 { margin: 0 0 8px; font-size: 15px; }
+.avis-ami { margin: 8px 0; }
+.avis-ami b { margin-right: 8px; }
+.avis-ami p { margin: 4px 0 0; color: var(--texte-2); font-size: 14px; }
+.case-partage { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texte-2); }

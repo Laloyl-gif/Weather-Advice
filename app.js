@@ -212,7 +212,20 @@ async function charger() {
   if (e) W.edits = Object.assign({ films: {}, personnes: {}, tags: [], tw: [] }, e, { films: e.films || {}, personnes: e.personnes || {} });
   if (e && corrigerNoms() && lire(CLE_JETON)) W.modifie = true;     // l'éditeur enregistrera l'orthographe corrigée
   W.parCle = new Map(W.donnees.films.map((f) => [f.cle, f]));
+  W.details = null; W.memoPred = null;
   noterNouveautes();
+}
+// v8 : site allégé. Synopsis, avis, bande-annonce, image de fond et lien IMDb sont dans data/details.json, lu une fois
+// (en douce, juste après l'ouverture du site, ou à la première fiche ouverte)
+let detailsEnCours = null;
+function chargerDetails() {
+  if (W.details || !W.donnees.details) return Promise.resolve(W.details);
+  return detailsEnCours ||= lireDistant("data/details.json", Date.now()).then((d) => {
+    W.details = d || {};
+    for (const [c, x] of Object.entries(W.details)) { const f = W.parCle.get(c); if (f) Object.assign(f, x); }
+    detailsEnCours = null;
+    return W.details;
+  }).catch(() => { detailsEnCours = null; return null; });
 }
 function noterNouveautes() {
   const avant = lireJSON("wa_connus", null), auj = Date.now();
@@ -333,7 +346,16 @@ function proximite(a, b) {
   return s;
 }
 
+// v8 : le modèle et les notes prédites ne se recalculent que quand tes notes changent (pas à chaque filtre ou tri)
+let modeleMemo = { cle: null, m: null };
 function modele() {
+  const cle = JSON.stringify(W.vus) + "|" + W.parCle.size;
+  if (modeleMemo.cle === cle) return modeleMemo.m;
+  W.memoPred = new Map();
+  modeleMemo = { cle, m: calculerModele() };
+  return modeleMemo.m;
+}
+function calculerModele() {
   const notes = Object.entries(W.vus).filter(([c, n]) => n > 0 && W.parCle.has(c)).map(([c, n]) => ({ f: W.parCle.get(c), n }));
   if (notes.length < 3) return null;
   const biais = notes.reduce((s, x) => s + x.n - pub(x.f), 0) / (notes.length + 2);
@@ -352,6 +374,13 @@ function modele() {
 
 function predire(f, m) {
   if (!m) return null;
+  const memo = W.memoPred?.get(f.cle);
+  if (memo) return memo;
+  const r = predireCalcul(f, m);
+  W.memoPred?.set(f.cle, r);
+  return r;
+}
+function predireCalcul(f, m) {
   const base = pub(f) + m.biais;
   let num = 0, den = 0;
   const voisins = [];
@@ -369,6 +398,12 @@ function predire(f, m) {
   // de quoi expliquer la note (fiche › « Pourquoi cette note prédite ? »)
   return { p, detail: { pub: pub(f), biais: m.biais, proches, louison, accord: m.accord, n: m.notes.length, voisins: voisins.slice(0, 4) } };
 }
+// v8 : ce qu'en ont dit les autres visiteurs (ceux qui ont accepté de le montrer, case dans Mes films)
+function avisAmis(cle) {
+  const l = ((W.donnees.avis || {})[cle] || []).filter((x) => x.s !== quiEst());
+  if (!l.length) return "";
+  return `<div class="avis-amis"><h3>Les autres l'ont vu</h3>${l.map((x) => `<div class="avis-ami"><b>${h(x.q)}</b>${x.n ? `<span class="etoiles-lecture">${etoiles(x.n)}</span>` : `<span class="mini">vu</span>`}${x.a ? `<p>« ${h(x.a)} »</p>` : ""}</div>`).join("")}</div>`;
+}
 const signe = (x) => (x >= 0 ? "+" : "−") + virg(Math.abs(x));
 function pourquoiPredite(f, pr) {
   const d = pr.detail;
@@ -384,7 +419,7 @@ function pourquoiPredite(f, pr) {
 }
 
 /* ------------------------------------------------------------------ visiteur : qui il est, ses envies, ses avis, l'envoi à l'auteur */
-const CLE_ENVIES = "wa_envies", CLE_AVIS = "wa_avis", CLE_POUR = "wa_pour", CLE_ETAT = "wa_etat_envoye";
+const CLE_ENVIES = "wa_envies", CLE_AVIS = "wa_avis", CLE_POUR = "wa_pour", CLE_ETAT = "wa_etat_envoye", CLE_PARTAGE = "wa_partage";
 W.envies = lireJSON(CLE_ENVIES, {});     // cle → 1 (à voir) ou -1 (reco spéciale retirée par le visiteur)
 W.avis = lireJSON(CLE_AVIS, {});         // cle → petit avis
 const POUR_URL = new URLSearchParams(location.search).get("pour") || "";
@@ -430,7 +465,7 @@ function envoyerEtat(delai = 3000) {
     const env = Object.keys(W.envies).filter((c) => W.envies[c] === 1 && W.parCle.has(c)).slice(0, 150);
     const morceaux = [];
     for (let i = 0; i < Math.max(1, vus.length); i += 220) morceaux.push(vus.slice(i, i + 220));   // un message ntfy reste sous 4 Ko
-    morceaux.forEach((m, i) => poster({ e: "etat", i, nb: morceaux.length, vus: m.join(","), env: i ? "" : env.join(",") }));
+    morceaux.forEach((m, i) => poster({ e: "etat", i, nb: morceaux.length, vus: m.join(","), env: i ? "" : env.join(","), pub: lire(CLE_PARTAGE) === "1" ? 1 : 0 }));
     poser(CLE_ETAT, new Date().toISOString().slice(0, 10));
   }, delai);
 }
@@ -572,6 +607,7 @@ function fermerNoteur() { const z = $("#noteur"); z.hidden = true; z.innerHTML =
 /* ------------------------------------------------------------------ fiche */
 function ouvrirFiche(cle, edition) {
   const f = W.parCle.get(cle) || filmProvisoire(cle);
+  if (f && !W.details && W.donnees.details) chargerDetails().then(() => { if (!$("#fenetre").hidden && $("#fenetre").dataset.cle === cle && !$("#fenetre [data-edit-film]")) ouvrirFiche(cle); });
   if (!f) return;
   const e = ed(cle), m = modele(), vu = W.vus[cle], pr = vu == null ? predire(f, m) : null;
   const slug = quiEst(), motPerso = slug && (e.mots || {})[slug], spe = speciaux().has(cle);
@@ -619,15 +655,28 @@ function ouvrirFiche(cle, edition) {
             : `<button class="bouton petit${estEnvie(cle) ? " actif" : ""}" data-envie>${svgIcone("signet", 14)}${estEnvie(cle) ? "À voir ✓" : "À voir"}</button>`}
         </div>
         ${vu != null ? `<input class="champ" data-avis="${h(cle)}" placeholder="Un petit avis ? (facultatif)" maxlength="280" value="${h(W.avis[cle] || "")}">` : ""}
+        ${avisAmis(cle)}
         ${pr ? pourquoiPredite(f, pr) : ""}
       </div>
     </div></article>`;
+  // v8 : le bouton Retour du téléphone ferme la fiche (au lieu de quitter le site)
+  if ($("#fenetre").hidden && !history.state?.waFiche) { try { history.pushState({ waFiche: 1 }, ""); } catch { /* rien */ } }
   $("#fenetre").hidden = false;
   $("#fenetre").dataset.cle = cle;
   $("#fenetre").dataset.edition = edition ? "1" : "";
   document.body.style.overflow = "hidden";
 }
-function fermerFiche() { $("#fenetre").hidden = true; $("#fenetre").innerHTML = ""; document.body.style.overflow = ""; rendre(); }
+function fermerFiche(depuisHistorique) {
+  if (!depuisHistorique && history.state?.waFiche) { W.fermetureVoulue = true; history.back(); return; }   // le popstate ci-dessous ferme
+  $("#fenetre").hidden = true; $("#fenetre").innerHTML = ""; document.body.style.overflow = ""; rendre();
+}
+window.addEventListener("popstate", () => {
+  const fen = $("#fenetre");
+  if (fen.hidden || fen.querySelector("[data-bienvenue]")) return;
+  const voulue = W.fermetureVoulue; W.fermetureVoulue = false;
+  if (!voulue && fen.dataset.edition && W.modifie && !confirm("Fermer sans enregistrer ?")) { try { history.pushState({ waFiche: 1 }, ""); } catch { /* rien */ } return; }
+  fermerFiche(true);
+});
 
 function noter(cle, n10) {
   if (n10 == null) { delete W.vus[cle]; envoyerEtat(); }
@@ -658,6 +707,7 @@ function vueVus(params) {
       <label class="bouton">Importer Letterboxd (.zip)<input type="file" accept=".zip,.csv" data-import="lb" hidden></label>
       <label class="bouton">Importer IMDb (.csv)<input type="file" accept=".csv" data-import="imdb" hidden></label>
       <button class="bouton" data-code="creer">Copier mon code</button>
+      ${quiEst() ? `<label class="case-partage"><input type="checkbox" data-partage ${lire(CLE_PARTAGE) === "1" ? "checked" : ""}> Montrer mes notes et mes avis aux autres visiteurs (avec mon prénom)</label>` : ""}
       <button class="bouton" data-code="saisir">J'ai un code</button>
     </div>
     ${vus.length ? `<div class="grille" style="margin-top:18px">${vus.sort((a, b) => b.n - a.n).map((x) => carte(x.f, null)).join("")}</div>` : `<p class="vide">Aucun film coché. Touche ✓ sur une affiche.</p>`}
@@ -1309,6 +1359,7 @@ document.addEventListener("input", (ev) => {
 });
 document.addEventListener("change", (ev) => {
   const t = ev.target;
+  if (t.matches("[data-partage]")) { poser(CLE_PARTAGE, t.checked ? "1" : "0"); envoyerEtat(500); toast(t.checked ? "Tes notes et avis seront visibles des autres visiteurs" : "Tes notes et avis restent privés"); return; }
   if (t.matches("[data-avis]")) {
     const cle = t.dataset.avis;
     if (t.value.trim()) W.avis[cle] = t.value.trim().slice(0, 280); else delete W.avis[cle];
@@ -1346,7 +1397,11 @@ document.addEventListener("change", (ev) => {
   }
   if (t.matches("[data-import]") && t.files[0]) importer(t.files[0], t.dataset.import).catch(() => toast("Fichier illisible"));
 });
-window.addEventListener("hashchange", () => { rendre(); barreSelection(); });
+window.addEventListener("hashchange", () => {
+  const fen = $("#fenetre");          // changer de page ferme la fiche ouverte
+  if (!fen.hidden && fen.dataset.cle && !fen.querySelector("[data-bienvenue]")) { fen.hidden = true; fen.innerHTML = ""; delete fen.dataset.cle; document.body.style.overflow = ""; }
+  rendre(); barreSelection();
+});
 document.addEventListener("load", (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement) || !img.matches("[data-cadrer]")) return;
@@ -1368,6 +1423,7 @@ window.addEventListener("beforeunload", (ev) => { if (W.modifie) { ev.preventDef
     try { await connecterEditeur(); } catch (e) { if (location.hash.startsWith("#/editeur")) toast(e.message); }
   }
   rendre();
+  (window.requestIdleCallback || setTimeout)(() => chargerDetails(), { timeout: 3000 });   // les fiches, en douce
   if (lire(CLE_ETAT) !== new Date().toISOString().slice(0, 10)) envoyerEtat(4000);
   if (!lire(CLE_BIENVENUE) && !location.hash.startsWith("#/editeur")) bienvenue();
 })();
@@ -1402,3 +1458,6 @@ function pointFort(img) {
   }
   return { x: Math.round(bx / L * 100), y: Math.round(Math.max(0, by / H * 100 - 8)) };
 }
+// v8 : site hors ligne. Un petit service worker garde le site et les dernières données : il s'ouvre tout de suite,
+// même sans réseau, puis se met à jour (voir sw.js)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
